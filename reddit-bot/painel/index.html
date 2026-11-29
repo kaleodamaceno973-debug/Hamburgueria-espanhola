@@ -95,9 +95,11 @@
     <div id="list"></div>
 
     <div id="fallback" hidden>
-      <div class="note">⚠️ O Reddit não deixou buscar automaticamente agora. Sem problema: toque nas buscas abaixo, abra um post interessante, copie o texto dele e use a aba <b>✍️ Gerar mensagem</b>.</div>
-      <div class="links" id="links"></div>
+      <div class="note">⚠️ O Reddit não deixou buscar automaticamente pelo navegador. Use os <b>atalhos diretos</b> logo abaixo 👇</div>
     </div>
+    <h2 style="font-size:1.1rem;margin:22px 0 4px">⚡ Atalhos diretos para clientes</h2>
+    <p class="sub" style="margin-bottom:6px">Cada botão abre no Reddit a lista das pessoas <b>mais recentes</b> pedindo site. Abra um post, copie o texto e use a aba <b>✍️ Gerar mensagem</b>.</p>
+    <div class="links" id="links"></div>
   </section>
 
   <section id="tab-gerar" hidden>
@@ -174,7 +176,32 @@ function requests() {
   ];
 }
 
+// Plano B: JSONP (funciona mesmo quando o navegador bloqueia o fetch por CORS).
+let jsonpOk = true;
+function jsonp(path) {
+  return new Promise((resolve) => {
+    const cb = `__r${Math.random().toString(36).slice(2)}`;
+    const el = document.createElement("script");
+    const done = (v) => { delete window[cb]; el.remove(); clearTimeout(t); resolve(v); };
+    const t = setTimeout(() => done(null), 8000);
+    window[cb] = (j) => done((j?.data?.children || []).map((c) => c.data));
+    el.onerror = () => done(null);
+    el.src = `https://www.reddit.com${path}&raw_json=1&jsonp=${cb}`;
+    document.head.append(el);
+  });
+}
+let fetchOk = true;
 async function get(path) {
+  if (!fetchOk) return jsonpOk ? jsonp(path) : null;
+  const r = await getFetch(path);
+  if (r) return r;
+  fetchOk = false;            // fetch falhou: tenta JSONP
+  const j = await jsonp(path);
+  if (!j) jsonpOk = false;
+  return j;
+}
+
+async function getFetch(path) {
   for (let i = 0; i < 2; i++) {
     try {
       const r = await fetch(`https://www.reddit.com${path}&raw_json=1`);
@@ -214,11 +241,24 @@ async function search() {
   render();
 }
 
-function showFallback() {
-  const q = ['"necesito una página web"', '"busco desarrollador web"', '"página web" restaurante', '"página web" hamburguesería', '"página web" pizzería', '"mi web" no funciona', '"cuánto cuesta una página web"'];
-  $("links").innerHTML = q.map((x) => `<a href="https://www.reddit.com/search/?q=${encodeURIComponent(x)}&sort=new" target="_blank" rel="noopener">🔎 ${x.replace(/"/g, "")}</a>`).join("");
-  $("fallback").hidden = false;
+const DIRECT = [
+  ["🍔 Hamburguerias precisando de site", '(hamburguesería OR hamburgueseria OR burger) (web OR "página web")'],
+  ["🍕 Pizzarias precisando de site", '(pizzería OR pizzeria) (web OR "página web")'],
+  ["🍽️ Restaurantes precisando de site", 'restaurante ("necesito una web" OR "página web" OR "pedidos online" OR "carta digital")'],
+  ["🆕 \"Necesito una página web\"", '"necesito una página web" OR "necesito una web" OR "necesito una pagina web"'],
+  ["👨‍💻 \"Busco desarrollador web\"", '"busco desarrollador web" OR "busco diseñador web" OR "busco programador web"'],
+  ["💶 \"Cuánto cuesta una web\"", '"cuánto cuesta una página web" OR "cuanto cuesta una web" OR "presupuesto página web"'],
+  ["🛠️ Site com problema", '"mi web no funciona" OR "mi página web no funciona" OR "mi web va lenta"'],
+  ["🇪🇸 Só Espanha (r/spain, r/es, r/autonomos…)", 'web OR "página web"', "spain+es+askspain+autonomos+Madrid+Barcelona+valencia+Sevilla+malaga"],
+  ["🌎 Empreendedores (r/emprendedores…)", 'web OR "página web"', "emprendedores+Emprendedores_es+PequenosNegocios+negocios+pymes+Emprendimiento"],
+];
+function directUrl([, q, subs]) {
+  return subs
+    ? `https://www.reddit.com/r/${subs}/search/?q=${encodeURIComponent(q)}&restrict_sr=1&sort=new&t=month`
+    : `https://www.reddit.com/search/?q=${encodeURIComponent(q)}&sort=new&t=month`;
 }
+function showFallback() { $("fallback").hidden = false; }
+$("links").innerHTML = DIRECT.map((d) => `<a href="${directUrl(d)}" target="_blank" rel="noopener">${d[0]} →</a>`).join("");
 
 // ---------- Lista ----------
 // Abre a mensagem privada do Reddit já com a pessoa e o texto preenchidos.
