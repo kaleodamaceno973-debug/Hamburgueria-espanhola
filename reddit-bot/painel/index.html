@@ -98,7 +98,7 @@
       <div class="note">⚠️ O Reddit não deixou buscar automaticamente pelo navegador. Use os <b>atalhos diretos</b> logo abaixo 👇</div>
     </div>
     <h2 style="font-size:1.1rem;margin:22px 0 4px">⚡ Atalhos diretos para clientes</h2>
-    <p class="sub" style="margin-bottom:6px">Cada botão abre no Reddit a lista das pessoas <b>mais recentes</b> pedindo site. Abra um post, copie o texto e use a aba <b>✍️ Gerar mensagem</b>.</p>
+    <p class="sub" style="margin-bottom:6px">Cada botão abre no Reddit a lista das pessoas <b>mais recentes</b> pedindo site. Abra um post, copie o texto e use a aba <b>✍️ Gerar mensagem</b>. Os atalhos abrem a versão clássica do Reddit, que mostra os posts <b>no idioma original (espanhol)</b>, sem tradução automática.</p>
     <div class="links" id="links"></div>
   </section>
 
@@ -204,7 +204,8 @@ async function get(path) {
 async function getFetch(path) {
   for (let i = 0; i < 2; i++) {
     try {
-      const r = await fetch(`https://www.reddit.com${path}&raw_json=1`);
+      const host = i === 0 ? "https://www.reddit.com" : "https://old.reddit.com";
+      const r = await fetch(`${host}${path}&raw_json=1`);
       if (r.status === 429) { await sleep(4000); continue; }
       if (!r.ok) return null;
       const j = await r.json();
@@ -227,7 +228,12 @@ async function search() {
     await sleep(700);
   }
   btn.disabled = false; btn.textContent = "🔎 Buscar de novo";
-  if (!ok) { $("status").textContent = "Não consegui acessar o Reddit daqui."; showFallback(); return; }
+  if (!ok) {
+    $("status").textContent = "O Reddit bloqueou a busca automática. Use os atalhos abaixo 👇";
+    showFallback();
+    $("links").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
 
   const minTime = Date.now() / 1000 - MAX_AGE_DAYS * 86400;
   const found = [];
@@ -254,15 +260,15 @@ const DIRECT = [
 ];
 function directUrl([, q, subs]) {
   return subs
-    ? `https://www.reddit.com/r/${subs}/search/?q=${encodeURIComponent(q)}&restrict_sr=1&sort=new&t=month`
-    : `https://www.reddit.com/search/?q=${encodeURIComponent(q)}&sort=new&t=month`;
+    ? `https://old.reddit.com/r/${subs}/search?q=${encodeURIComponent(q)}&restrict_sr=1&sort=new&t=month`
+    : `https://old.reddit.com/search?q=${encodeURIComponent(q)}&sort=new&t=month`;
 }
 function showFallback() { $("fallback").hidden = false; }
 $("links").innerHTML = DIRECT.map((d) => `<a href="${directUrl(d)}" target="_blank" rel="noopener">${d[0]} →</a>`).join("");
 
 // ---------- Lista ----------
 // Abre a mensagem privada do Reddit já com a pessoa e o texto preenchidos.
-const dmUrl = (l) => `https://www.reddit.com/message/compose/?to=${encodeURIComponent(l.author)}`
+const dmUrl = (l) => `https://old.reddit.com/message/compose/?to=${encodeURIComponent(l.author)}`
   + `&subject=${encodeURIComponent("Sobre tu web")}&message=${encodeURIComponent(l.message)}`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -306,7 +312,7 @@ $("list").addEventListener("click", (e) => {
   const c = e.target.closest("[data-copy]"); const s = e.target.closest("[data-sent]");
   const co = e.target.closest("[data-copyopen]"); const dm = e.target.closest("[data-dm]");
   if (c) copy(leads.find((l) => l.id === c.dataset.copy).message);
-  if (co) { const l = leads.find((x) => x.id === co.dataset.copyopen); copy(l.message); window.open(l.url, "_blank", "noopener"); }
+  if (co) { const l = leads.find((x) => x.id === co.dataset.copyopen); copy(l.message); window.open(l.url.replace("www.reddit.com", "old.reddit.com"), "_blank", "noopener"); }
   if (dm) copy(leads.find((l) => l.id === dm.dataset.dm).message); // cópia de segurança
   if (s) {
     const id = s.dataset.sent;
