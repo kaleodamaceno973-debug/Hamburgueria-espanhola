@@ -247,21 +247,22 @@ async function search() {
   render();
 }
 
+// Todas as buscas ficam SÓ dentro de subreddits em espanhol e excluem palavras em português.
+const NOT_PT = ' NOT preciso NOT você NOT voce NOT "não" NOT obrigado NOT brasil';
+const ES_SUBS = SUBREDDITS.join("+");
+const SPAIN_ONLY = "spain+es+askspain+autonomos+Madrid+Barcelona+valencia+Sevilla+malaga+Bilbao+Zaragoza+Granada+Alicante+canarias+Asturias";
 const DIRECT = [
-  ["🍔 Hamburguerias precisando de site", '(hamburguesería OR hamburgueseria OR burger) (web OR "página web")'],
-  ["🍕 Pizzarias precisando de site", '(pizzería OR pizzeria) (web OR "página web")'],
-  ["🍽️ Restaurantes precisando de site", 'restaurante ("necesito una web" OR "página web" OR "pedidos online" OR "carta digital")'],
-  ["🆕 \"Necesito una página web\"", '"necesito una página web" OR "necesito una web" OR "necesito una pagina web"'],
-  ["👨‍💻 \"Busco desarrollador web\"", '"busco desarrollador web" OR "busco diseñador web" OR "busco programador web"'],
-  ["💶 \"Cuánto cuesta una web\"", '"cuánto cuesta una página web" OR "cuanto cuesta una web" OR "presupuesto página web"'],
-  ["🛠️ Site com problema", '"mi web no funciona" OR "mi página web no funciona" OR "mi web va lenta"'],
-  ["🇪🇸 Só Espanha (r/spain, r/es, r/autonomos…)", 'web OR "página web"', "spain+es+askspain+autonomos+Madrid+Barcelona+valencia+Sevilla+malaga"],
-  ["🌎 Empreendedores (r/emprendedores…)", 'web OR "página web"', "emprendedores+Emprendedores_es+PequenosNegocios+negocios+pymes+Emprendimiento"],
+  ["🍔 Hamburgueserías buscando web", '(hamburguesería OR hamburgueseria OR hamburguesas) (web OR "página web" OR "pedidos online")', ES_SUBS],
+  ["🍕 Pizzerías buscando web", '(pizzería OR pizzas) (web OR "página web" OR "pedidos online")', ES_SUBS],
+  ["🍽️ Restaurantes buscando web", '(restaurante OR bar OR cafetería) ("necesito una web" OR "página web" OR "pedidos online" OR "carta digital")', ES_SUBS],
+  ["🆕 \"Necesito una página web\"", '"necesito una página web" OR "necesito una web" OR "necesito una pagina web" OR "necesito web"', ES_SUBS],
+  ["👨‍💻 \"Busco desarrollador web\"", '"busco desarrollador" OR "busco diseñador web" OR "busco programador" OR "quién me hace una web"', ES_SUBS],
+  ["💶 \"Cuánto cuesta una web\"", '"cuánto cuesta una página web" OR "cuanto cuesta una web" OR "presupuesto" web', ES_SUBS],
+  ["🛠️ Web con problemas", '"mi web" OR "mi página web" (lenta OR "no funciona" OR caída OR error)', ES_SUBS],
+  ["🇪🇸💶 Só Espanha (paga em euro)", 'web OR "página web" OR "desarrollador web"', SPAIN_ONLY],
 ];
 function directUrl([, q, subs]) {
-  return subs
-    ? `https://old.reddit.com/r/${subs}/search?q=${encodeURIComponent(q)}&restrict_sr=1&sort=new&t=month`
-    : `https://old.reddit.com/search?q=${encodeURIComponent(q)}&sort=new&t=month`;
+  return `https://old.reddit.com/r/${subs}/search?q=${encodeURIComponent(q + NOT_PT)}&restrict_sr=1&sort=new&t=month`;
 }
 function showFallback() { $("fallback").hidden = false; }
 $("links").innerHTML = DIRECT.map((d) => `<a href="${directUrl(d)}" target="_blank" rel="noopener">${d[0]} →</a>`).join("");
