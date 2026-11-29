@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "17 */2 * * *" # a cada 2 horas
   workflow_dispatch:
-  push:
-    branches: [claude/boa-noite-2lobun]
-    paths: ["reddit-bot/**", ".github/workflows/reddit-bot.yml"]
 
 permissions:
   issues: write

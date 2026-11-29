@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buscador de Clientes</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1d1b18; --muted: #6b665d; --line: #e5e0d6;
+    --accent: #d4471f; --accent-ink: #fff; --ok: #1f7a4d; --es: #b3261e; --chip: #f1ece3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141311; --card: #1e1c19; --ink: #f2efe9; --muted: #a39d92; --line: #34302a;
+      --accent: #ff6a3d; --accent-ink: #1a0d07; --ok: #4fc58a; --es: #ff7b72; --chip: #2a2723;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141311; --card: #1e1c19; --ink: #f2efe9; --muted: #a39d92; --line: #34302a;
+    --accent: #ff6a3d; --accent-ink: #1a0d07; --ok: #4fc58a; --es: #ff7b72; --chip: #2a2723;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 20px 16px 80px; }
+  h1 { font-size: 1.5rem; margin: 4px 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: .95rem; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); font-weight: 600; font-size: .95rem; }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .big { width: 100%; padding: 16px; font-size: 1.1rem; font-weight: 700; border: 0; border-radius: 14px;
+    background: var(--accent); color: var(--accent-ink); }
+  .big:disabled { opacity: .6; }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 12px 0 4px; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .status { color: var(--muted); font-size: .9rem; min-height: 1.3em; }
+  .stats { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .9rem; }
+  .stat b { font-size: 1.1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin: 12px 0; }
+  .card.sent { opacity: .5; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chip { background: var(--chip); border-radius: 99px; padding: 3px 10px; font-size: .78rem; font-weight: 600; }
+  .chip.es { background: var(--es); color: #fff; }
+  .card h3 { font-size: 1.02rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: .8rem; margin-bottom: 8px; overflow-wrap: anywhere; }
+  .snippet { color: var(--muted); font-size: .9rem; border-left: 3px solid var(--line); padding-left: 10px; margin: 8px 0; overflow-wrap: anywhere; }
+  .msg { background: var(--chip); border-radius: 12px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .btn { padding: 11px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); font-weight: 600; font-size: .88rem; text-align: center; text-decoration: none; }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.done { color: var(--ok); }
+  .empty, .note { text-align: center; color: var(--muted); padding: 18px 8px; }
+  .note { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; font-size: .92rem; }
+  textarea, select { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); padding: 12px; font: inherit; }
+  textarea { min-height: 140px; resize: vertical; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: .95rem; }
+  .links a { display: block; padding: 12px; margin: 8px 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+    padding: 10px 18px; border-radius: 99px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎯 Buscador de Clientes</h1>
+  <p class="sub">Pessoas que falam espanhol precisando de site no Reddit. 🇪🇸💶 Espanha aparece primeiro.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="buscar">🔎 Buscar</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="gerar">✍️ Gerar mensagem</button>
+  </div>
+
+  <section id="tab-buscar">
+    <button class="big" id="go">🔎 Buscar clientes agora</button>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="status" id="status">Toque no botão. Leva uns 30 segundos.</div>
+
+    <div class="stats" id="stats" hidden>
+      <div class="stat">Encontrados: <b id="s-total">0</b></div>
+      <div class="stat">🇪🇸 Espanha: <b id="s-es">0</b></div>
+      <div class="stat">✅ Enviados hoje: <b id="s-today">0</b></div>
+    </div>
+    <div id="tip" class="note" hidden>💡 Você já enviou bastante hoje. Para proteger sua conta do Reddit, o ideal é parar em 10–15 por dia e continuar amanhã.</div>
+
+    <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="hideSent" checked> Esconder os que já enviei</label>
+    <div id="list"></div>
+
+    <div id="fallback" hidden>
+      <div class="note">⚠️ O Reddit não deixou buscar automaticamente agora. Sem problema: toque nas buscas abaixo, abra um post interessante, copie o texto dele e use a aba <b>✍️ Gerar mensagem</b>.</div>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+
+  <section id="tab-gerar" hidden>
+    <p class="sub">Achou um post sozinho? Cole o texto dele aqui e eu escrevo a mensagem em espanhol.</p>
+    <label for="paste">Texto do post</label>
+    <textarea id="paste" placeholder="Cole aqui o título e o texto do post…"></textarea>
+    <label for="nicheSel">Tipo de negócio</label>
+    <select id="nicheSel">
+      <option value="auto">Detectar automaticamente</option>
+      <option value="burger">🍔 Hamburgueria</option>
+      <option value="pizza">🍕 Pizzaria</option>
+      <option value="restaurante">🍽️ Restaurante / comida</option>
+      <option value="sorvete">🍦 Sorveteria</option>
+      <option value="geral">💼 Outro negócio</option>
+    </select>
+    <label for="sitSel">Situação</label>
+    <select id="sitSel">
+      <option value="auto">Detectar automaticamente</option>
+      <option value="sem_site">🆕 Precisa de um site</option>
+      <option value="site_quebrado">🛠️ Site com problemas</option>
+      <option value="site_antigo">🎨 Site antigo / quer renovar</option>
+    </select>
+    <div style="height:14px"></div>
+    <button class="big" id="gen">✍️ Gerar mensagem</button>
+    <div id="genOut" hidden>
+      <div class="msg" id="genMsg"></div>
+      <div class="btns" style="grid-template-columns:1fr 1fr">
+        <button class="btn primary" id="genCopy">📋 Copiar</button>
+        <button class="btn" id="genOther">🔄 Outra versão</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { SUBREDDITS, SEARCH_QUERIES, MAX_AGE_DAYS, INTENT, NICHES } from "../config.mjs";
+import { analyze, SIT_PT, NICHE_PT } from "../analyze.mjs";
+import { buildMessage } from "../messages.mjs";
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const today = () => new Date().toISOString().slice(0, 10);
+let sent = store.get("sent", {});          // id -> data
+let leads = store.get("lastLeads", []);
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("📋 Mensagem copiada!");
+}
+
+// ---------- Abas ----------
+document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x === b));
+  $("tab-buscar").hidden = b.dataset.tab !== "buscar";
+  $("tab-gerar").hidden = b.dataset.tab !== "gerar";
+});
+
+// ---------- Busca no Reddit (pelo próprio celular) ----------
+const chunk = (arr, n) => arr.reduce((a, x, i) => (i % n ? a[a.length - 1].push(x) : a.push([x]), a), []);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function requests() {
+  const groups = chunk(SUBREDDITS, 9).map((g) => g.join("+"));
+  return [
+    ...groups.map((g) => `/r/${g}/new.json?limit=100`),
+    ...groups.map((g) => `/r/${g}/search.json?q=web%20OR%20p%C3%A1gina%20OR%20pagina&restrict_sr=1&sort=new&t=month&limit=100`),
+    ...SEARCH_QUERIES.map((q) => `/search.json?q=${encodeURIComponent(q)}&sort=new&t=month&limit=100`),
+  ];
+}
+
+async function get(path) {
+  for (let i = 0; i < 2; i++) {
+    try {
+      const r = await fetch(`https://www.reddit.com${path}&raw_json=1`);
+      if (r.status === 429) { await sleep(4000); continue; }
+      if (!r.ok) return null;
+      const j = await r.json();
+      return (j?.data?.children || []).map((c) => c.data);
+    } catch { await sleep(800); }
+  }
+  return null;
+}
+
+async function search() {
+  const btn = $("go"); btn.disabled = true; btn.textContent = "⏳ Procurando…";
+  $("fallback").hidden = true;
+  const reqs = requests(); const posts = new Map(); let ok = 0;
+  for (let i = 0; i < reqs.length; i++) {
+    $("status").textContent = `Procurando… ${i + 1} de ${reqs.length}`;
+    $("bar").style.width = `${((i + 1) / reqs.length) * 100}%`;
+    const res = await get(reqs[i]);
+    if (res) { ok++; res.forEach((p) => posts.set(p.id, p)); }
+    if (i === 2 && ok === 0) break; // bloqueado: não insiste
+    await sleep(700);
+  }
+  btn.disabled = false; btn.textContent = "🔎 Buscar de novo";
+  if (!ok) { $("status").textContent = "Não consegui acessar o Reddit daqui."; showFallback(); return; }
+
+  const minTime = Date.now() / 1000 - MAX_AGE_DAYS * 86400;
+  const found = [];
+  for (const p of posts.values()) {
+    if (p.created_utc < minTime) continue;
+    const l = analyze(p); if (l) found.push(l);
+  }
+  found.sort((a, b) => b.spain - a.spain || b.score - a.score || b.created - a.created);
+  leads = found; store.set("lastLeads", leads);
+  $("status").textContent = `Pronto! Li ${posts.size} posts e achei ${found.length} cliente(s). (${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })})`;
+  render();
+}
+
+function showFallback() {
+  const q = ['"necesito una página web"', '"busco desarrollador web"', '"página web" restaurante', '"página web" hamburguesería', '"página web" pizzería', '"mi web" no funciona', '"cuánto cuesta una página web"'];
+  $("links").innerHTML = q.map((x) => `<a href="https://www.reddit.com/search/?q=${encodeURIComponent(x)}&sort=new" target="_blank" rel="noopener">🔎 ${x.replace(/"/g, "")}</a>`).join("");
+  $("fallback").hidden = false;
+}
+
+// ---------- Lista ----------
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function render() {
+  const hide = $("hideSent").checked;
+  const sentToday = Object.values(sent).filter((d) => d === today()).length;
+  $("stats").hidden = !leads.length && !sentToday;
+  $("s-total").textContent = leads.length;
+  $("s-es").textContent = leads.filter((l) => l.spain).length;
+  $("s-today").textContent = sentToday;
+  $("tip").hidden = sentToday < 15;
+
+  const show = leads.filter((l) => !(hide && sent[l.id]));
+  if (!show.length) {
+    $("list").innerHTML = leads.length
+      ? `<div class="empty">🎉 Você já respondeu todos! Volte mais tarde e busque de novo.</div>`
+      : "";
+    return;
+  }
+  $("list").innerHTML = show.map((l) => `
+    <article class="card ${sent[l.id] ? "sent" : ""}">
+      <div class="chips">
+        ${l.spain ? `<span class="chip es">🇪🇸 Espanha · 💶 euro</span>` : `<span class="chip">🌎 América Latina</span>`}
+        <span class="chip">${NICHE_PT[l.niche]}</span>
+        <span class="chip">${SIT_PT[l.situation]}</span>
+      </div>
+      <h3>${esc(l.title)}</h3>
+      <div class="meta">r/${esc(l.subreddit)} · u/${esc(l.author)} · ${new Date(l.created * 1000).toLocaleDateString("pt-BR")}</div>
+      ${l.snippet ? `<div class="snippet">${esc(l.snippet)}${l.snippet.length >= 280 ? "…" : ""}</div>` : ""}
+      <div class="msg">${esc(l.message)}</div>
+      <div class="btns">
+        <button class="btn primary" data-copy="${esc(l.id)}">📋 Copiar</button>
+        <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">🔗 Abrir post</a>
+        <button class="btn ${sent[l.id] ? "done" : ""}" data-sent="${esc(l.id)}">${sent[l.id] ? "✅ Enviado" : "☑️ Já enviei"}</button>
+      </div>
+    </article>`).join("");
+}
+
+$("list").addEventListener("click", (e) => {
+  const c = e.target.closest("[data-copy]"); const s = e.target.closest("[data-sent]");
+  if (c) copy(leads.find((l) => l.id === c.dataset.copy).message);
+  if (s) {
+    const id = s.dataset.sent;
+    if (sent[id]) delete sent[id]; else { sent[id] = today(); toast("✅ Marcado como enviado"); }
+    store.set("sent", sent); render();
+  }
+});
+$("hideSent").onchange = render;
+$("go").onclick = search;
+
+// ---------- Gerar mensagem a partir de texto colado ----------
+let variant = 0;
+function generate() {
+  const text = ` ${$("paste").value.toLowerCase()} `;
+  if (!text.trim()) { toast("Cole o texto do post primeiro"); return; }
+  let niche = $("nicheSel").value, situation = $("sitSel").value;
+  if (niche === "auto") { niche = "geral"; for (const [k, w] of Object.entries(NICHES)) if (w.some((x) => text.includes(x))) { niche = k; break; } }
+  if (situation === "auto") situation = INTENT.site_quebrado.some((x) => text.includes(x)) ? "site_quebrado"
+    : INTENT.site_antigo.some((x) => text.includes(x)) ? "site_antigo" : "sem_site";
+  const msg = buildMessage({ id: `${text.slice(0, 200)}#${variant}`, niche, situation });
+  $("genMsg").textContent = msg; $("genOut").hidden = false;
+}
+$("gen").onclick = () => { variant = 0; generate(); };
+$("genOther").onclick = () => { variant++; generate(); };
+$("genCopy").onclick = () => copy($("genMsg").textContent);
+
+render();
+</script>
+</body>
+</html>
