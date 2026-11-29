@@ -37,17 +37,58 @@ async function getToken() {
 }
 
 const stats = { ok: 0, fail: 0, codes: {} };
+let mode = null; // { kind: "json" | "rss", base }
+
+// Converte um feed RSS/Atom do Reddit em posts no mesmo formato da API.
+const decode = (s) => (s || "")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+  .replace(/&#39;/g, "'").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+export function parseRss(xml) {
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => {
+    const tag = (t) => (e.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1] || "";
+    const link = (e.match(/<link href="([^"]+)"/) || [])[1] || "";
+    const html = decode(tag("content"));
+    const body = decode(html.replace(/<[^>]+>/g, " ")).replace(/submitted by.*$/s, "");
+    const permalink = link.replace(/^https?:\/\/[^/]+/, "");
+    return {
+      id: decode(tag("id")).replace(/^t3_/, ""),
+      title: decode(tag("title")),
+      selftext: body,
+      subreddit: (permalink.match(/^\/r\/([^/]+)/) || [])[1] || "",
+      author: decode(tag("name")).replace(/^\/u\//, ""),
+      permalink,
+      created_utc: Date.parse(tag("updated") || tag("published")) / 1000,
+    };
+  }).filter((p) => p.id.length > 0 && p.permalink.includes("/comments/"));
+}
+
+function buildUrl(p) {
+  if (mode.kind === "rss") {
+    const [pathPart, qs] = p.split("?");
+    return `${mode.base}${pathPart.replace(/\.json$/, ".rss")}${qs ? "?" + qs : ""}`;
+  }
+  return `${mode.base}${p}${p.includes("?") ? "&" : "?"}raw_json=1`;
+}
+
+async function fetchOnce(url) {
+  return fetch(url, {
+    headers: {
+      "User-Agent": UA,
+      Accept: mode?.kind === "rss" ? "application/atom+xml,application/xml" : "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+}
+
 async function redditGet(p) {
-  const base = token ? "https://oauth.reddit.com" : "https://www.reddit.com";
-  const url = `${base}${p}${p.includes("?") ? "&" : "?"}raw_json=1`;
+  const url = buildUrl(p);
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, {
-        headers: { "User-Agent": UA, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      });
+      const res = await fetchOnce(url);
       if (res.status === 429) { await sleep(20000); continue; }
       if (!res.ok) { stats.fail++; stats.codes[res.status] = (stats.codes[res.status] || 0) + 1; return []; }
       stats.ok++;
+      if (mode.kind === "rss") return parseRss(await res.text());
       const json = await res.json();
       return (json?.data?.children || []).map((c) => c.data);
     } catch (e) {
@@ -58,11 +99,35 @@ async function redditGet(p) {
   return [];
 }
 
+// Testa vários jeitos de acessar o Reddit e usa o primeiro que funcionar.
+async function chooseMode() {
+  if (token) return { kind: "json", base: "https://oauth.reddit.com" };
+  const options = [
+    { kind: "json", base: "https://www.reddit.com" },
+    { kind: "json", base: "https://old.reddit.com" },
+    { kind: "json", base: "https://api.reddit.com" },
+    { kind: "rss", base: "https://www.reddit.com" },
+    { kind: "rss", base: "https://old.reddit.com" },
+  ];
+  for (const o of options) {
+    mode = o;
+    try {
+      const res = await fetchOnce(buildUrl("/r/spain/new.json?limit=5"));
+      console.log(`   teste ${o.kind} ${o.base}: ${res.status}`);
+      if (res.ok) return o;
+    } catch (e) { console.log(`   teste ${o.kind} ${o.base}: erro ${e.message}`); }
+    await sleep(2000);
+  }
+  return null;
+}
+
 async function collectPosts() {
   if (process.env.MOCK_FILE) return JSON.parse(fs.readFileSync(process.env.MOCK_FILE, "utf8"));
   token = await getToken();
+  mode = await chooseMode();
+  if (!mode) { console.log("🚫 Nenhum acesso ao Reddit funcionou."); return []; }
+  console.log(`✅ Usando ${mode.kind.toUpperCase()} em ${mode.base}${token ? " (API oficial)" : ""}`);
   const delay = token ? 700 : 6500; // respeita o limite do Reddit
-  console.log(token ? "🔑 Usando a API oficial do Reddit." : "🌐 Usando acesso público (sem chave).");
   const all = [];
   for (const sub of SUBREDDITS) {
     all.push(...(await redditGet(`/r/${sub}/new.json?limit=100`)));
