@@ -48,3 +48,7 @@ public/uploads/
 .uploads/
 /test-results/
 prisma/demo.db
+
+# robô do Reddit
+reddit-bot/out/
+reddit-bot/.state/

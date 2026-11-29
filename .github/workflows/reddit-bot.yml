@@ -1,0 +1,61 @@
+name: Robô buscador de clientes (Reddit)
+
+on:
+  schedule:
+    - cron: "17 */2 * * *" # a cada 2 horas
+  workflow_dispatch:
+  push:
+    branches: [claude/boa-noite-2lobun]
+    paths: ["reddit-bot/**", ".github/workflows/reddit-bot.yml"]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: reddit-bot
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lembrar posts já avisados
+        uses: actions/cache@v4
+        with:
+          path: reddit-bot/.state
+          key: reddit-seen-${{ github.run_id }}
+          restore-keys: reddit-seen-
+
+      - name: Procurar clientes
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: node reddit-bot/bot.mjs
+
+      - name: Avisar por e-mail (cria uma issue)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          COUNT=$(cat reddit-bot/out/count.txt)
+          if [ "$(cat reddit-bot/out/blocked.txt)" = "1" ]; then
+            echo "::error::O Reddit bloqueou o acesso sem chave. Configure REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET."
+            exit 1
+          fi
+          if [ "$COUNT" -gt 0 ]; then
+            { echo "@$OWNER 👋"; echo; cat reddit-bot/out/report.md; } > body.md
+            gh label create clientes --color 0E8A16 --description "Clientes encontrados pelo robô" 2>/dev/null || true
+            gh issue create \
+              --title "🎯 $COUNT cliente(s) novo(s) no Reddit — $(date -u +'%d/%m %H:%M') UTC" \
+              --body-file body.md --label clientes
+          else
+            echo "Nenhum cliente novo nesta rodada."
+          fi
