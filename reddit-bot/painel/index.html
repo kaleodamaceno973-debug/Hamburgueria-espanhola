@@ -53,6 +53,7 @@
     color: var(--ink); font-weight: 600; font-size: .88rem; text-align: center; text-decoration: none; }
   .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .btn.done { color: var(--ok); }
+  .big-btn { display: block; padding: 14px; margin-bottom: 8px; font-size: .98rem; }
   .empty, .note { text-align: center; color: var(--muted); padding: 18px 8px; }
   .note { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; font-size: .92rem; }
   textarea, select { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
@@ -81,6 +82,7 @@
     <button class="big" id="go">🔎 Buscar clientes agora</button>
     <div class="progress"><div id="bar"></div></div>
     <div class="status" id="status">Toque no botão. Leva uns 30 segundos.</div>
+    <div class="note" style="margin-top:10px">💬 O botão <b>"Mandar mensagem"</b> abre o Reddit com a pessoa e o texto já preenchidos. Você só toca em <b>Enviar</b>. Se o texto não aparecer, é só colar, porque ele já fica copiado.</div>
 
     <div class="stats" id="stats" hidden>
       <div class="stat">Encontrados: <b id="s-total">0</b></div>
@@ -219,6 +221,9 @@ function showFallback() {
 }
 
 // ---------- Lista ----------
+// Abre a mensagem privada do Reddit já com a pessoa e o texto preenchidos.
+const dmUrl = (l) => `https://www.reddit.com/message/compose/?to=${encodeURIComponent(l.author)}`
+  + `&subject=${encodeURIComponent("Sobre tu web")}&message=${encodeURIComponent(l.message)}`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function render() {
@@ -248,9 +253,10 @@ function render() {
       <div class="meta">r/${esc(l.subreddit)} · u/${esc(l.author)} · ${new Date(l.created * 1000).toLocaleDateString("pt-BR")}</div>
       ${l.snippet ? `<div class="snippet">${esc(l.snippet)}${l.snippet.length >= 280 ? "…" : ""}</div>` : ""}
       <div class="msg">${esc(l.message)}</div>
+      <a class="btn primary big-btn" href="${dmUrl(l)}" target="_blank" rel="noopener" data-dm="${esc(l.id)}">💬 Mandar mensagem para u/${esc(l.author)}</a>
       <div class="btns">
-        <button class="btn primary" data-copy="${esc(l.id)}">📋 Copiar</button>
-        <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">🔗 Abrir post</a>
+        <button class="btn" data-copyopen="${esc(l.id)}">📋 Copiar e abrir post</button>
+        <button class="btn" data-copy="${esc(l.id)}">📋 Só copiar</button>
         <button class="btn ${sent[l.id] ? "done" : ""}" data-sent="${esc(l.id)}">${sent[l.id] ? "✅ Enviado" : "☑️ Já enviei"}</button>
       </div>
     </article>`).join("");
@@ -258,7 +264,10 @@ function render() {
 
 $("list").addEventListener("click", (e) => {
   const c = e.target.closest("[data-copy]"); const s = e.target.closest("[data-sent]");
+  const co = e.target.closest("[data-copyopen]"); const dm = e.target.closest("[data-dm]");
   if (c) copy(leads.find((l) => l.id === c.dataset.copy).message);
+  if (co) { const l = leads.find((x) => x.id === co.dataset.copyopen); copy(l.message); window.open(l.url, "_blank", "noopener"); }
+  if (dm) copy(leads.find((l) => l.id === dm.dataset.dm).message); // cópia de segurança
   if (s) {
     const id = s.dataset.sent;
     if (sent[id]) delete sent[id]; else { sent[id] = today(); toast("✅ Marcado como enviado"); }
