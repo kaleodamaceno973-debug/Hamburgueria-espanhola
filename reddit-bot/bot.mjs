@@ -65,7 +65,7 @@ export function parseRss(xml) {
 function buildUrl(p) {
   if (mode.kind === "rss") {
     const [pathPart, qs] = p.split("?");
-    return `${mode.base}${pathPart.replace(/\.json$/, ".rss")}${qs ? "?" + qs : ""}`;
+    return `${mode.base}${pathPart.replace(/\.json$/, "/.rss")}${qs ? "?" + qs : ""}`;
   }
   return `${mode.base}${p}${p.includes("?") ? "&" : "?"}raw_json=1`;
 }
