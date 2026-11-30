@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solvera Energía · Placas solares en Valencia</title>
+<meta name="description" content="Instalación de placas solares, baterías y cargadores para coche eléctrico en Valencia. Estudio gratuito y ahorro de hasta el 70% en tu factura de luz.">
+<meta name="theme-color" content="#08231a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffb547'/%3E%3Cg stroke='%2386e05b' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__sun"><span></span></div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+</div>
+
+<!-- Navegación -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="brand" aria-label="Solvera Energía, inicio">
+    <svg class="brand__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="var(--sun)"/><g stroke="var(--lime)" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8"/></g></svg>
+    <span class="brand__text"><b>Solvera</b><small>Energía solar · Valencia</small></span>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#ahorro">Calculadora</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a href="#contacto" class="btn btn--lime nav__cta">Estudio gratis <span class="arrow">→</span></a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero__fallback" aria-hidden="true"></div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <div class="hero__inner container">
+    <p class="eyebrow hero__eyebrow"><span class="dot"></span>Energía solar en la Comunidad Valenciana</p>
+    <h1 class="hero__title">
+      <span class="line"><span>El sol de Valencia,</span></span>
+      <span class="line"><span class="grad">convertido en ahorro.</span></span>
+    </h1>
+    <p class="hero__lead">Instalamos placas solares, baterías y cargadores para tu hogar o empresa. Reduce tu factura de luz hasta un <b>70%</b> desde el primer mes, con una instalación llave en mano.</p>
+    <div class="hero__ctas">
+      <a href="#contacto" class="btn btn--lime">Pide tu estudio gratis <span class="arrow">→</span></a>
+      <a href="#como-funciona" class="btn btn--ghost"><span class="play">▶</span> Descubre cómo funciona</a>
+    </div>
+  </div>
+
+  <div class="hero__badge glass"><span class="leaf">✔</span> Más de <b>2.500</b> hogares confían en nosotros</div>
+
+  <div class="hero__stats container">
+    <div class="stat glass"><span class="stat__ico">⚡</span><b><span data-count="70">0</span>%</b><small>Menos en tu factura</small></div>
+    <div class="stat glass"><span class="stat__ico">☀️</span><b><span data-count="25">0</span> años</b><small>Garantía en placas</small></div>
+    <div class="stat glass"><span class="stat__ico">🛡️</span><b><span data-count="100">0</span>%</b><small>Instalación certificada</small></div>
+  </div>
+
+  <a href="#marquee" class="hero__scroll" aria-label="Bajar"><span></span></a>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" id="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Autoconsumo</span><i>✺</i><span>Baterías</span><i>✺</i><span>Cargadores para coche eléctrico</span><i>✺</i><span>Subvenciones</span><i>✺</i><span>Mantenimiento</span><i>✺</i><span>Empresas y naves</span><i>✺</i>
+    <span>Autoconsumo</span><i>✺</i><span>Baterías</span><i>✺</i><span>Cargadores para coche eléctrico</span><i>✺</i><span>Subvenciones</span><i>✺</i><span>Mantenimiento</span><i>✺</i><span>Empresas y naves</span><i>✺</i>
+  </div>
+</div>
+
+<!-- NOSOTROS -->
+<section class="about section" id="nosotros">
+  <div class="container about__grid">
+    <div class="about__media">
+      <figure class="art art--house parallax" data-speed="-0.08">
+        <img src="img/casa.jpg" alt="Casa con placas solares al atardecer" loading="lazy" onerror="this.remove()">
+        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4d6e"/><stop offset=".65" stop-color="#f6a95b"/><stop offset="1" stop-color="#ffd59a"/></linearGradient></defs><rect width="400" height="260" fill="url(#skyA)"/><circle cx="300" cy="150" r="36" fill="#ffe3a3" opacity=".9"/><path d="M0 190 90 150 170 180 260 140 400 185V260H0Z" fill="#2f5a3a"/><path d="M0 215h400v45H0z" fill="#1d3b27"/><path d="M95 205V150l75-45 75 45v55Z" fill="#f2efe8"/><path d="M80 155l90-60 90 60-12 8-78-50-78 50Z" fill="#2a2f3a"/><g fill="#1c3f8f" stroke="#9fb7e8" stroke-width="1"><path d="M110 140l26-18 0 14-26 18Z"/><path d="M140 120l26-18v14l-26 18Z"/><path d="M174 120l26 18v14l-26-18Z"/><path d="M204 140l26 18v-2l-26-18Z"/></g><rect x="150" y="165" width="40" height="40" fill="#ffcf73"/><rect x="200" y="165" width="25" height="22" fill="#ffcf73"/></svg>
+      </figure>
+      <figure class="art art--field parallax" data-speed="0.06">
+        <img src="img/campo.jpg" alt="Campo de placas solares" loading="lazy" onerror="this.remove()">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f2"/><stop offset="1" stop-color="#e8f6ff"/></linearGradient><pattern id="cells" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#1b3d8c"/><path d="M0 0h12M0 0v8" stroke="#8fb0ea" stroke-width=".6"/></pattern></defs><rect width="400" height="200" fill="url(#skyB)"/><path d="M0 110 120 80 230 105 330 75 400 95V200H0Z" fill="#6aa86a"/><g fill="url(#cells)"><path d="M10 150 90 120h90l-80 30Z"/><path d="M120 165 200 135h90l-80 30Z"/><path d="M230 180 310 150h90l-80 30Z"/><path d="M-20 190 60 160h90l-80 30Z"/></g></svg>
+      </figure>
+      <figure class="art art--tech parallax" data-speed="-0.04">
+        <img src="img/instalador.jpg" alt="Instalador colocando placas solares" loading="lazy" onerror="this.remove()">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3df"/><stop offset="1" stop-color="#cdeaff"/></linearGradient><pattern id="cells2" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#183a86"/><path d="M0 0h16M0 0v10" stroke="#a6c1f0" stroke-width=".7"/></pattern></defs><rect width="400" height="200" fill="url(#skyC)"/><path d="M0 120 400 60V200H0Z" fill="url(#cells2)"/><circle cx="250" cy="70" r="12" fill="#ffd23f"/><path d="M238 70h24l-3-8h-18Z" fill="#f2b705"/><path d="M243 82h14l6 40h-26Z" fill="#c9e265"/><path d="M243 122l-8 28M257 122l10 26" stroke="#2c3e50" stroke-width="7" stroke-linecap="round"/><path d="M243 92l-20 22M257 92l22 14" stroke="#c9e265" stroke-width="7" stroke-linecap="round"/></svg>
+      </figure>
+    </div>
+
+    <div class="about__copy">
+      <p class="eyebrow">Quiénes somos</p>
+      <h2 class="title split">Energía solar <span class="grad">sencilla, rentable</span> y hecha en Valencia.</h2>
+      <p class="lead reveal">En Solvera creemos que el sol es el mejor recurso que tenemos. Por eso diseñamos instalaciones a medida para que tu casa o tu negocio produzca su propia energía, sin papeleos y sin sorpresas: nos encargamos de todo, desde el estudio hasta la legalización.</p>
+      <a href="#como-funciona" class="btn btn--dark reveal">Ver cómo funciona <span class="arrow">→</span></a>
+
+      <div class="features">
+        <article class="feature tilt"><span class="feature__ico">🏅</span><h3>Instaladores certificados</h3><p>Equipo propio con más de 10 años de experiencia en autoconsumo.</p></article>
+        <article class="feature tilt"><span class="feature__ico">🌿</span><h3>Equipos de primera</h3><p>Placas Tier 1 e inversores de las mejores marcas del mercado.</p></article>
+        <article class="feature tilt"><span class="feature__ico">🛠️</span><h3>Instalación en 1 día</h3><p>Montaje rápido, limpio y sin obras en la mayoría de viviendas.</p></article>
+        <article class="feature tilt"><span class="feature__ico">⏱️</span><h3>Ahorro a largo plazo</h3><p>Más de 25 años produciendo energía gratis desde tu tejado.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLL DISCOVER -->
+<section class="discover" id="como-funciona">
+  <div class="discover__pin">
+    <div class="container discover__head">
+      <p class="eyebrow eyebrow--light">Cómo funciona</p>
+      <h2 class="title title--light">Del sol <span class="grad">a tu enchufe</span>.</h2>
+    </div>
+
+    <div class="container discover__stage">
+      <div class="discover__scene">
+        <svg viewBox="0 0 1000 620" id="scene" role="img" aria-label="Animación: el sol carga las placas, la energía pasa al inversor y a la batería y la casa se ilumina">
+          <defs>
+            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a14"/><stop offset="1" stop-color="#0d3326"/></linearGradient>
+            <linearGradient id="daySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6fa3"/><stop offset=".7" stop-color="#7fc6ea"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>
+            <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffc95a"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+            <pattern id="pcell" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#173c8a"/><path d="M0 0h14M0 0v10" stroke="#9db8ee" stroke-width=".8"/></pattern>
+            <linearGradient id="batFill" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3fbf5f"/><stop offset="1" stop-color="#9be86a"/></linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <rect width="1000" height="620" fill="url(#nightSky)"/>
+          <rect id="sDay" width="1000" height="620" fill="url(#daySky)" opacity="0"/>
+          <g id="sStars" fill="#fff" opacity=".7"><circle cx="80" cy="60" r="1.6"/><circle cx="210" cy="120" r="1.2"/><circle cx="420" cy="50" r="1.5"/><circle cx="640" cy="90" r="1.2"/><circle cx="880" cy="40" r="1.8"/><circle cx="760" cy="160" r="1.1"/><circle cx="330" cy="170" r="1"/></g>
+
+          <g id="sSun"><circle cx="0" cy="0" r="120" fill="url(#sunGlow)"/><circle cx="0" cy="0" r="42" fill="#ffd56b"/></g>
+
+          <g id="sRays" stroke="#ffd56b" stroke-width="3" stroke-linecap="round" opacity="0" stroke-dasharray="10 14">
+            <path d="M720 150 470 285"/><path d="M740 175 540 300"/><path d="M700 130 400 270"/>
+          </g>
+
+          <path d="M0 470 160 420 330 455 520 410 700 450 860 415 1000 440V620H0Z" fill="#123d2c"/>
+          <path d="M0 520h1000v100H0z" fill="#0c2e21"/>
+
+          <!-- casa -->
+          <g id="sHouse">
+            <path d="M300 520V375l150-95 150 95v145Z" fill="#e9e4da"/>
+            <path d="M270 382 450 262l180 120-18 12-162-108-162 108Z" fill="#2b3140"/>
+            <g id="sPanels">
+              <path class="pn" d="M318 368 352 345v24l-34 23Z" fill="url(#pcell)" stroke="#cfe0ff" stroke-width="1.5"/>
+              <path class="pn" d="M356 342 390 319v24l-34 23Z" fill="url(#pcell)" stroke="#cfe0ff" stroke-width="1.5"/>
+              <path class="pn" d="M394 316 428 293v24l-34 23Z" fill="url(#pcell)" stroke="#cfe0ff" stroke-width="1.5"/>
+              <path class="pn" d="M472 293 506 316v24l-34-23Z" fill="url(#pcell)" stroke="#cfe0ff" stroke-width="1.5"/>
+              <path class="pn" d="M510 319 544 342v24l-34-23Z" fill="url(#pcell)" stroke="#cfe0ff" stroke-width="1.5"/>
+              <path class="pn" d="M548 345 582 368v24l-34-23Z" fill="url(#pcell)" stroke="#cfe0ff" stroke-width="1.5"/>
+            </g>
+            <g id="sWindows" fill="#24313a">
+              <rect x="340" y="420" width="60" height="50" rx="3"/>
+              <rect x="500" y="420" width="60" height="50" rx="3"/>
+              <rect x="425" y="440" width="50" height="80" rx="3"/>
+            </g>
+            <g id="sLights" fill="#ffd57a" opacity="0" filter="url(#glow)">
+              <rect x="340" y="420" width="60" height="50" rx="3"/>
+              <rect x="500" y="420" width="60" height="50" rx="3"/>
+            </g>
+          </g>
+
+          <!-- flujo de energía -->
+          <path id="sFlow" d="M600 360 C 680 360 690 430 700 455 L 700 470" fill="none" stroke="#9be86a" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+          <path id="sFlow2" d="M760 495 C 800 495 820 495 840 495" fill="none" stroke="#9be86a" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+          <path id="sFlow3" d="M690 520 C 650 560 560 560 560 520" fill="none" stroke="#ffd56b" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+
+          <!-- inversor -->
+          <g id="sInverter">
+            <rect x="660" y="465" width="100" height="62" rx="10" fill="#f4f6f2"/>
+            <rect x="674" y="478" width="44" height="14" rx="3" fill="#123d2c"/>
+            <circle cx="738" cy="485" r="6" id="sLed" fill="#3a4a42"/>
+            <text x="710" y="515" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#123d2c" font-weight="600">INVERSOR</text>
+          </g>
+          <!-- batería -->
+          <g id="sBattery">
+            <rect x="840" y="440" width="70" height="110" rx="12" fill="#f4f6f2"/>
+            <rect x="862" y="430" width="26" height="12" rx="3" fill="#f4f6f2"/>
+            <rect x="850" y="450" width="50" height="90" rx="7" fill="#1b2c24"/>
+            <rect id="sBatFill" x="850" y="540" width="50" height="0" rx="7" fill="url(#batFill)"/>
+            <text id="sBatTxt" x="875" y="575" text-anchor="middle" font-size="13" font-family="Inter, sans-serif" fill="#cfe9c2" font-weight="600">0%</text>
+          </g>
+        </svg>
+
+        <div class="meter glass" id="meter">
+          <small>Ahorro estimado al año</small>
+          <b><span id="meterVal">0</span> €</b>
+        </div>
+      </div>
+
+      <ol class="steps" id="steps">
+        <li class="step is-active"><span class="step__n">01</span><div><h3>Captación</h3><p>Al amanecer, las placas empiezan a convertir la luz del sol en electricidad.</p></div></li>
+        <li class="step"><span class="step__n">02</span><div><h3>Conversión</h3><p>El inversor transforma esa energía en corriente lista para tu casa.</p></div></li>
+        <li class="step"><span class="step__n">03</span><div><h3>Almacenamiento</h3><p>Lo que no consumes se guarda en tu batería para usarlo por la noche.</p></div></li>
+        <li class="step"><span class="step__n">04</span><div><h3>Ahorro</h3><p>Tu casa se ilumina con energía propia y tu factura baja mes a mes.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="discover__progress" aria-hidden="true"><i id="discoverBar"></i></div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services section" id="servicios">
+  <div class="services__panel">
+    <div class="container services__head">
+      <div>
+        <p class="eyebrow eyebrow--light">Nuestros servicios</p>
+        <h2 class="title title--light split">Aprovecha el sol <span class="grad">a tu medida</span>.</h2>
+      </div>
+      <p class="lead lead--light reveal">Desde un piso con terraza hasta una nave industrial: diseñamos la instalación que mejor se adapta a tu consumo y a tu tejado.</p>
+    </div>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel__track" id="track">
+        <article class="svc tilt">
+          <div class="svc__art svc__art--1"></div>
+          <div class="svc__body"><span class="pill">★ 4,9</span><h3>Autoconsumo residencial</h3><p>Placas para tu vivienda con monitorización desde el móvil.</p><div class="svc__foot"><span class="price"><small>desde</small> 3.990 €</span><a href="#contacto" class="btn btn--outline">Pedir estudio →</a></div></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__art svc__art--2"></div>
+          <div class="svc__body"><span class="pill">★ 4,8</span><h3>Baterías solares</h3><p>Usa por la noche la energía que produces durante el día.</p><div class="svc__foot"><span class="price"><small>desde</small> 2.490 €</span><a href="#contacto" class="btn btn--outline">Pedir estudio →</a></div></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__art svc__art--3"></div>
+          <div class="svc__body"><span class="pill">★ 5,0</span><h3>Empresas y naves</h3><p>Reduce costes fijos y mejora la imagen sostenible de tu negocio.</p><div class="svc__foot"><span class="price"><small>a medida</small> Consultar</span><a href="#contacto" class="btn btn--outline">Pedir estudio →</a></div></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__art svc__art--4"></div>
+          <div class="svc__body"><span class="pill">★ 4,9</span><h3>Cargador coche eléctrico</h3><p>Carga tu coche con energía solar, en casa y sin esperas.</p><div class="svc__foot"><span class="price"><small>desde</small> 890 €</span><a href="#contacto" class="btn btn--outline">Pedir estudio →</a></div></div>
+        </article>
+        <article class="svc tilt">
+          <div class="svc__art svc__art--5"></div>
+          <div class="svc__body"><span class="pill">★ 4,8</span><h3>Mantenimiento</h3><p>Limpieza, revisión y seguimiento para rendir al 100% siempre.</p><div class="svc__foot"><span class="price"><small>desde</small> 99 €/año</span><a href="#contacto" class="btn btn--outline">Pedir estudio →</a></div></div>
+        </article>
+      </div>
+      <div class="carousel__ctrl container">
+        <button class="round" id="prev" aria-label="Anterior">←</button>
+        <div class="carousel__dots" id="dots"></div>
+        <button class="round round--lime" id="next" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calc section" id="ahorro">
+  <div class="container calc__grid">
+    <div>
+      <p class="eyebrow">Calculadora de ahorro</p>
+      <h2 class="title split">¿Cuánto puedes <span class="grad">ahorrar</span>?</h2>
+      <p class="lead reveal">Mueve la barra con lo que pagas de luz al mes y te mostramos una estimación al momento.</p>
+
+      <div class="calc__control reveal">
+        <label for="bill">Tu factura mensual</label>
+        <output id="billOut">90 €</output>
+        <input type="range" id="bill" min="30" max="400" step="5" value="90">
+        <div class="calc__scale"><span>30 €</span><span>400 €</span></div>
+      </div>
+      <div class="segmented reveal" role="radiogroup" aria-label="Tipo de instalación">
+        <button class="is-on" data-type="home" role="radio" aria-checked="true">🏠 Vivienda</button>
+        <button data-type="biz" role="radio" aria-checked="false">🏢 Empresa</button>
+      </div>
+    </div>
+
+    <div class="calc__card">
+      <div class="ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" class="ring__bg"/><circle cx="100" cy="100" r="84" class="ring__fg" id="ringFg"/></svg>
+        <div class="ring__txt"><small>Ahorro anual</small><b id="rSave">0 €</b></div>
+      </div>
+      <ul class="calc__list">
+        <li><span>Potencia recomendada</span><b id="rKwp">–</b></li>
+        <li><span>Inversión aproximada</span><b id="rCost">–</b></li>
+        <li><span>Amortización</span><b id="rPay">–</b></li>
+        <li><span>CO₂ evitado al año</span><b id="rCo2">–</b></li>
+      </ul>
+      <a href="#contacto" class="btn btn--lime btn--block" id="calcCta">Quiero este ahorro <span class="arrow">→</span></a>
+      <p class="fine">Estimación orientativa. El estudio gratuito calcula tu caso real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process section" id="proceso">
+  <div class="container">
+    <p class="eyebrow center">Proceso</p>
+    <h2 class="title center split">De la primera llamada a <span class="grad">tu primer kWh</span>.</h2>
+    <div class="timeline" id="timeline">
+      <div class="timeline__line"><i id="tlFill"></i></div>
+      <article class="tl"><span class="tl__dot">1</span><h3>Estudio gratuito</h3><p>Analizamos tu factura y tu tejado, en persona o con imagen satélite.</p></article>
+      <article class="tl"><span class="tl__dot">2</span><h3>Propuesta clara</h3><p>Precio cerrado, ahorro estimado y ayudas que te corresponden.</p></article>
+      <article class="tl"><span class="tl__dot">3</span><h3>Instalación</h3><p>Montaje en 1–2 días por nuestro equipo propio y certificado.</p></article>
+      <article class="tl"><span class="tl__dot">4</span><h3>Legalización</h3><p>Tramitamos permisos, compensación de excedentes y subvenciones.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="projects section" id="proyectos">
+  <div class="container">
+    <div class="projects__head">
+      <div>
+        <p class="eyebrow">Proyectos</p>
+        <h2 class="title split">Tejados que ya <span class="grad">trabajan</span> para sus dueños.</h2>
+      </div>
+      <div class="counters">
+        <div><b data-count="2500">0</b><small>instalaciones</small></div>
+        <div><b data-count="18">0</b><small>MW instalados</small></div>
+        <div><b data-count="9">0</b><small>kt CO₂ evitadas</small></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="g g--a tilt"><img src="img/proyecto-1.jpg" alt="Vivienda unifamiliar en Godella" loading="lazy" onerror="this.remove()"><div class="g__art g__art--1"></div><figcaption><b>Vivienda en Godella</b><span>6,5 kWp · batería 10 kWh</span></figcaption></figure>
+      <figure class="g g--b tilt"><img src="img/proyecto-2.jpg" alt="Nave industrial en Paterna" loading="lazy" onerror="this.remove()"><div class="g__art g__art--2"></div><figcaption><b>Nave en Paterna</b><span>120 kWp · autoconsumo</span></figcaption></figure>
+      <figure class="g g--c tilt"><img src="img/proyecto-3.jpg" alt="Chalet en Jávea" loading="lazy" onerror="this.remove()"><div class="g__art g__art--3"></div><figcaption><b>Chalet en Jávea</b><span>8 kWp · cargador VE</span></figcaption></figure>
+      <figure class="g g--d tilt"><img src="img/proyecto-4.jpg" alt="Restaurante en Valencia" loading="lazy" onerror="this.remove()"><div class="g__art g__art--4"></div><figcaption><b>Restaurante en Ruzafa</b><span>15 kWp · ahorro 62%</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="reviews section" id="opiniones">
+  <div class="container">
+    <p class="eyebrow center">Opiniones</p>
+    <h2 class="title center split">Lo que dicen <span class="grad">nuestros clientes</span>.</h2>
+  </div>
+  <div class="reviews__row">
+    <div class="reviews__track">
+      <blockquote class="review"><p>“En tres meses la factura bajó de 140 € a 38 €. Lo gestionaron todo ellos, hasta la subvención.”</p><footer><span class="av">LM</span><b>Lucía M.</b><small>Torrent</small></footer></blockquote>
+      <blockquote class="review"><p>“Instalación limpia y en un solo día. La app para ver la producción es una pasada.”</p><footer><span class="av">JR</span><b>Javier R.</b><small>Burjassot</small></footer></blockquote>
+      <blockquote class="review"><p>“Para nuestra nave ha sido la mejor inversión de los últimos años. Se paga sola.”</p><footer><span class="av">AP</span><b>Ana P.</b><small>Paterna</small></footer></blockquote>
+      <blockquote class="review"><p>“Cargo el coche con el sol de mi tejado. No vuelvo atrás.”</p><footer><span class="av">DC</span><b>Daniel C.</b><small>Valencia</small></footer></blockquote>
+      <blockquote class="review"><p>“Muy claros con el precio desde el principio. Cero sorpresas.”</p><footer><span class="av">MS</span><b>Marta S.</b><small>Gandia</small></footer></blockquote>
+      <blockquote class="review" aria-hidden="true"><p>“En tres meses la factura bajó de 140 € a 38 €. Lo gestionaron todo ellos, hasta la subvención.”</p><footer><span class="av">LM</span><b>Lucía M.</b><small>Torrent</small></footer></blockquote>
+      <blockquote class="review" aria-hidden="true"><p>“Instalación limpia y en un solo día. La app para ver la producción es una pasada.”</p><footer><span class="av">JR</span><b>Javier R.</b><small>Burjassot</small></footer></blockquote>
+      <blockquote class="review" aria-hidden="true"><p>“Para nuestra nave ha sido la mejor inversión de los últimos años. Se paga sola.”</p><footer><span class="av">AP</span><b>Ana P.</b><small>Paterna</small></footer></blockquote>
+      <blockquote class="review" aria-hidden="true"><p>“Cargo el coche con el sol de mi tejado. No vuelvo atrás.”</p><footer><span class="av">DC</span><b>Daniel C.</b><small>Valencia</small></footer></blockquote>
+      <blockquote class="review" aria-hidden="true"><p>“Muy claros con el precio desde el principio. Cero sorpresas.”</p><footer><span class="av">MS</span><b>Marta S.</b><small>Gandia</small></footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section" id="faq">
+  <div class="container faq__grid">
+    <div>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 class="title split">Todo lo que <span class="grad">necesitas saber</span>.</h2>
+      <p class="lead reveal">¿Tienes otra duda? Escríbenos por WhatsApp y te respondemos en el día.</p>
+    </div>
+    <div class="faq__list">
+      <details class="qa reveal"><summary>¿Hay subvenciones para placas solares?</summary><p>Sí. Según tu municipio puedes acceder a deducciones en el IRPF y bonificaciones en el IBI y el ICIO. Te indicamos cuáles te corresponden y las tramitamos por ti.</p></details>
+      <details class="qa reveal"><summary>¿Cuánto tarda la instalación?</summary><p>En una vivienda normal, entre 1 y 2 días. La legalización la gestionamos nosotros en paralelo.</p></details>
+      <details class="qa reveal"><summary>¿Qué pasa con la energía que no uso?</summary><p>Puedes guardarla en una batería o verterla a la red y recibir una compensación en tu factura.</p></details>
+      <details class="qa reveal"><summary>¿Necesitan mantenimiento las placas?</summary><p>Muy poco: una limpieza y revisión anual es suficiente. Lo incluimos en nuestro plan de mantenimiento.</p></details>
+      <details class="qa reveal"><summary>¿Puedo financiar la instalación?</summary><p>Sí, ofrecemos financiación en cuotas que muchas veces son menores que el ahorro mensual en tu factura.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="container contact__grid">
+    <div>
+      <p class="eyebrow eyebrow--light">Estudio gratuito</p>
+      <h2 class="title title--light split">Empieza a ahorrar <span class="grad">este mes</span>.</h2>
+      <p class="lead lead--light reveal">Déjanos tus datos y te enviamos tu estudio personalizado en menos de 24 horas. Sin compromiso.</p>
+      <ul class="contact__info reveal">
+        <li>📍 Av. del Puerto 120, 46023 Valencia</li>
+        <li>🕘 Lunes a viernes · 9:00 – 19:00</li>
+        <li>✉️ hola@solvera-energia.es</li>
+      </ul>
+    </div>
+    <form class="form glass" id="form" novalidate>
+      <div class="field"><label for="fName">Nombre</label><input id="fName" name="nombre" autocomplete="name" required placeholder="Tu nombre"></div>
+      <div class="field"><label for="fTown">Municipio</label><input id="fTown" name="municipio" autocomplete="address-level2" required placeholder="Ej. Valencia"></div>
+      <div class="field"><label for="fBill">Factura mensual aproximada</label><input id="fBill" name="factura" inputmode="numeric" placeholder="Ej. 90 €"></div>
+      <div class="field"><label for="fType">Tipo de instalación</label>
+        <select id="fType" name="tipo"><option>Vivienda</option><option>Empresa</option><option>Batería</option><option>Cargador coche eléctrico</option></select></div>
+      <button class="btn btn--lime btn--block" type="submit">Enviar por WhatsApp <span class="arrow">→</span></button>
+      <p class="fine fine--light" id="formMsg" role="status">Te responderemos por WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <a href="#inicio" class="brand brand--light"><svg class="brand__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="var(--sun)"/><g stroke="var(--lime)" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8"/></g></svg><span class="brand__text"><b>Solvera</b><small>Energía solar · Valencia</small></span></a>
+    <nav class="footer__links" aria-label="Pie"><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#ahorro">Calculadora</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a></nav>
+    <p class="footer__demo">Web de demostración · Empresa, datos y opiniones ficticios · Diseño y desarrollo: <b>Kaleu</b></p>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

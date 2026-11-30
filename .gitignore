@@ -52,3 +52,6 @@ prisma/demo.db
 # robô do Reddit
 reddit-bot/out/
 reddit-bot/.state/
+
+# zip de la demo
+*.zip
