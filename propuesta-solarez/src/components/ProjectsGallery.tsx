@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/solarez';
+import { PromoReviews } from './PromoReviews';
 import { CATEGORY_LABEL, TRABAJOS_URL, WORK_VIDEOS } from '../data/videos';
 import { LazyVideo } from './LazyVideo';
 import { sfx } from '../lib/sfx';
@@ -150,7 +151,9 @@ export function ProjectsGallery() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <PromoReviews />
+
+        <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
           <MagneticButton href={TRABAJOS_URL} target="_blank" rel="noopener" variant="primary">
             Ver todos los trabajos en vídeo
           </MagneticButton>

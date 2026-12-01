@@ -2,8 +2,9 @@
  * Motor de sonido de la web (Web Audio API, sin archivos de audio).
  * Todos los sonidos se sintetizan al vuelo: ligeros, nítidos y "satisfactorios".
  *
- * - Desactivado por defecto: solo suena si el usuario lo elige (puerta de entrada
- *   o botón de altavoz). La preferencia se guarda en localStorage.
+ * - Activado por defecto (se puede silenciar con el botón de altavoz; se guarda en localStorage).
+ * - Los navegadores no dejan sonar nada antes del primer gesto: el primer toque/clic/tecla
+ *   desbloquea el audio y suena la intro.
  * - El AudioContext se crea dentro de un gesto del usuario (requisito de Safari/Chrome).
  */
 
@@ -29,12 +30,13 @@ let fxSend: GainNode | null = null;
 let noiseBuffer: AudioBuffer | null = null;
 let enabled = readPref();
 let lastTick = 0;
+let lastIntro = 0;
 
 function readPref(): boolean {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'on';
+    return localStorage.getItem(STORAGE_KEY) !== 'off';
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -208,8 +210,16 @@ export const sfx = {
     listeners.forEach((l) => l(on));
   },
 
+  /** true cuando el audio ya está desbloqueado (hubo un gesto del usuario). */
+  ready: () => !!ctx && ctx.state === 'running',
+
   play(name: SfxName, value?: number, force = false) {
     if (!enabled && !force) return;
+    if (name === 'intro') {
+      const now = performance.now();
+      if (now - lastIntro < 2500) return; // nunca dos intros seguidas
+      lastIntro = now;
+    }
     const c = ensureContext();
     if (!c || !master) return;
     if (name === 'tick') {
@@ -254,7 +264,25 @@ export function installGlobalSfx() {
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let lastHover: Element | null = null;
 
+  // Primer gesto: desbloquear el audio y sonar la intro (una sola vez)
+  let unlocked = false;
+  const unlock = (e: Event) => {
+    if (unlocked) return;
+    unlocked = true;
+    ['pointerdown', 'keydown', 'touchend'].forEach((n) => document.removeEventListener(n, unlock, true));
+    if (!enabled) return;
+    ensureContext();
+    sfx.play('intro');
+    if (e.type === 'pointerdown') skipNextPop = true;
+  };
+  let skipNextPop = false;
+  ['pointerdown', 'keydown', 'touchend'].forEach((n) => document.addEventListener(n, unlock, true));
+
   const onDown = (e: PointerEvent) => {
+    if (skipNextPop) {
+      skipNextPop = false;
+      return;
+    }
     const el = (e.target as Element | null)?.closest?.(interactive);
     if (!el || el.closest('[data-sfx-off]')) return;
     const name = (el.getAttribute('data-sfx') as SfxName | null) ?? 'pop';
@@ -280,5 +308,6 @@ export function installGlobalSfx() {
     document.removeEventListener('pointerdown', onDown, true);
     document.removeEventListener('pointerover', onOver, true);
     document.removeEventListener('input', onInput, true);
+    ['pointerdown', 'keydown', 'touchend'].forEach((n) => document.removeEventListener(n, unlock, true));
   };
 }

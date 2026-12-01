@@ -79,12 +79,15 @@ export function SolarDiscoverySection() {
       });
     });
 
+    // Móvil/tablet: la escena también se queda fija mientras avanzan los pasos
     mm.add('(max-width: 1023px)', () => {
       ScrollTrigger.create({
         trigger: section,
-        start: 'top 65%',
-        end: 'bottom 45%',
+        start: 'top top',
+        end: '+=1800',
+        pin: true,
         scrub: 0.4,
+        anticipatePin: 1,
         onUpdate: (self) => {
           setProgress(self.progress);
         },
@@ -137,20 +140,20 @@ export function SolarDiscoverySection() {
     <section
       ref={sectionRef}
       id="como-funciona"
-      className="relative bg-forest text-ink-light py-16 lg:py-0 lg:min-h-screen flex flex-col justify-center overflow-hidden border-y border-line-dark"
+      className="relative bg-forest text-ink-light min-h-[100svh] lg:min-h-screen flex flex-col justify-center overflow-hidden border-y border-line-dark pt-16 pb-4 lg:py-0"
     >
-      <div className="mx-auto max-w-7xl w-full px-5 sm:px-8 py-6 lg:py-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      <div className="mx-auto max-w-7xl w-full px-4 sm:px-8 py-2 lg:py-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 lg:gap-4 mb-4 lg:mb-8">
           <div>
             <p className="text-xs sm:text-sm font-semibold text-lime mb-2">
               Cómo funciona vuestro autoconsumo
             </p>
-            <h2 className="font-display font-extrabold text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.08]">
+            <h2 className="font-display font-extrabold text-[clamp(1.45rem,3.2vw,2.75rem)] leading-[1.08]">
               Del primer rayo de sol al ahorro en casa.
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <span className="text-xs text-ink-light-muted">
               {reducedMotion
                 ? 'Vista completa'
@@ -159,7 +162,7 @@ export function SolarDiscoverySection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-center">
           {/* Interactive SVG Storytelling Canvas */}
           <div className="lg:col-span-7">
             <div className="relative overflow-hidden rounded-[22px] border border-line-dark bg-forest-mid shadow-deep">
@@ -187,7 +190,7 @@ export function SolarDiscoverySection() {
                 </defs>
 
                 {/* Night background */}
-                <rect width="640" height="390" fill="#05130f" />
+                <rect width="640" height="390" fill="#0b1222" />
                 {/* Dawn / Day sky overlay */}
                 <rect
                   width="640"
@@ -229,9 +232,9 @@ export function SolarDiscoverySection() {
                   strokeLinecap="round"
                   opacity={raysT * 0.85}
                 >
-                  <line x1={sunX} y1={sunY + 18} x2="215" y2="178" />
-                  <line x1={sunX} y1={sunY + 18} x2="255" y2="188" />
-                  <line x1={sunX} y1={sunY + 18} x2="295" y2="198" />
+                  <line x1={sunX} y1={sunY + 18} x2="196" y2="183" />
+                  <line x1={sunX} y1={sunY + 18} x2="268" y2="183" />
+                  <line x1={sunX} y1={sunY + 18} x2="340" y2="183" />
                 </g>
 
                 {/* Modern Andalusian House */}
@@ -249,31 +252,40 @@ export function SolarDiscoverySection() {
                   />
                   {/* Pitched Roof */}
                   <polygon
-                    points="126,214 268,132 410,214"
+                    points="126,214 182,152 354,152 410,214"
                     fill="#2b3140"
                     stroke="#1d222d"
                     strokeWidth="2"
                   />
 
-                  {/* Solar Panels appearing one by one on right slope / front roof */}
+                  {/* Cumbrera */}
+                  <line x1="182" y1="152" x2="354" y2="152" stroke="#454c5e" strokeWidth="3" strokeLinecap="round" />
+
+                  {/* Placas solares sobre el faldón (siguen la perspectiva del tejado) */}
                   {[0, 1, 2, 3].map((i) => {
-                    const px = 192 + i * 38;
-                    const py = 186 - (3 - i) * 7 + i * 10;
+                    // Bordes del faldón: arriba y=160 (x 175→361), abajo y=206 (x 133→403)
+                    const yT = 162;
+                    const yB = 204;
+                    const xAt = (y: number, f: number) => {
+                      const k = (y - 152) / 62; // 0 en la cumbrera, 1 en el alero
+                      const l = 182 - 56 * k + 12;
+                      const r = 354 + 56 * k - 12;
+                      return l + (r - l) * f;
+                    };
+                    const gap = 0.012;
+                    const f0 = i / 4 + gap;
+                    const f1 = (i + 1) / 4 - gap;
                     const alpha = panelAlphas[i];
+                    const pts = `${xAt(yT, f0)},${yT} ${xAt(yT, f1)},${yT} ${xAt(yB, f1)},${yB} ${xAt(yB, f0)},${yB}`;
+                    const midY = (yT + yB) / 2;
                     return (
-                      <g
-                        key={i}
-                        opacity={alpha}
-                        transform={`translate(0, ${(1 - alpha) * -10})`}
-                      >
-                        <polygon
-                          points={`${px},${py} ${px + 32},${py + 18} ${
-                            px + 18
-                          },${py + 28} ${px - 14},${py + 10}`}
-                          fill="#1b3f8c"
-                          stroke="#b9cdf5"
-                          strokeWidth="1.6"
-                        />
+                      <g key={i} opacity={alpha} transform={`translate(0, ${(1 - alpha) * -12})`}>
+                        <polygon points={pts} fill="#1b3f8c" stroke="#b9cdf5" strokeWidth="1.4" strokeLinejoin="round" />
+                        {/* rejilla de células */}
+                        <line x1={xAt(midY, f0)} y1={midY} x2={xAt(midY, f1)} y2={midY} stroke="#b9cdf5" strokeOpacity="0.45" strokeWidth="0.8" />
+                        <line x1={xAt(yT, (f0 + f1) / 2)} y1={yT} x2={xAt(yB, (f0 + f1) / 2)} y2={yB} stroke="#b9cdf5" strokeOpacity="0.45" strokeWidth="0.8" />
+                        {/* brillo */}
+                        <polygon points={`${xAt(yT, f0)},${yT} ${xAt(yT, f0 + (f1 - f0) * 0.45)},${yT} ${xAt(midY, f0)},${midY}`} fill="#ffffff" fillOpacity={0.14 + raysT * 0.2} />
                       </g>
                     );
                   })}
@@ -319,15 +331,15 @@ export function SolarDiscoverySection() {
 
                 {/* Glowing energy path from roof to inverter */}
                 <path
-                  d="M320 202 L435 202 L435 256"
+                  d="M392 204 L436 204 L436 256"
                   fill="none"
-                  stroke="#1f4d3b"
+                  stroke="#2c2c30"
                   strokeWidth="4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
-                  d="M320 202 L435 202 L435 256"
+                  d="M392 204 L436 204 L436 256"
                   fill="none"
                   stroke="url(#energyLine)"
                   strokeWidth="4"
@@ -344,14 +356,14 @@ export function SolarDiscoverySection() {
                     height="56"
                     rx="7"
                     fill="#141415"
-                    stroke="#3f7c64"
+                    stroke="#6b4a2e"
                     strokeWidth="2"
                   />
                   <circle
                     cx="22"
                     cy="20"
                     r="5"
-                    fill={inverterLedOn ? '#e8661d' : '#254a3b'}
+                    fill={inverterLedOn ? '#e8661d' : '#3a3a3d'}
                   />
                   <line
                     x1="12"
@@ -366,7 +378,7 @@ export function SolarDiscoverySection() {
                     x="22"
                     y="70"
                     textAnchor="middle"
-                    fill="#b8ccc2"
+                    fill="#d9d2c6"
                     fontSize="10"
                     fontFamily="Inter, sans-serif"
                   >
@@ -380,7 +392,7 @@ export function SolarDiscoverySection() {
                   y1="284"
                   x2="504"
                   y2="284"
-                  stroke={batteryT > 0.02 ? '#e8661d' : '#254a3b'}
+                  stroke={batteryT > 0.02 ? '#e8661d' : '#3a3a3d'}
                   strokeWidth="3"
                 />
 
@@ -392,14 +404,14 @@ export function SolarDiscoverySection() {
                     width="24"
                     height="6"
                     rx="2"
-                    fill="#3f7c64"
+                    fill="#6b4a2e"
                   />
                   <rect
                     width="52"
                     height="82"
                     rx="8"
-                    fill="#092119"
-                    stroke="#3f7c64"
+                    fill="#141415"
+                    stroke="#6b4a2e"
                     strokeWidth="2"
                   />
                   {/* Battery Fill */}
@@ -426,7 +438,7 @@ export function SolarDiscoverySection() {
                     x="26"
                     y="98"
                     textAnchor="middle"
-                    fill="#b8ccc2"
+                    fill="#d9d2c6"
                     fontSize="10"
                     fontFamily="Inter, sans-serif"
                   >
@@ -448,7 +460,7 @@ export function SolarDiscoverySection() {
                   <text
                     x="16"
                     y="24"
-                    fill="#b8ccc2"
+                    fill="#d9d2c6"
                     fontSize="10.5"
                     fontFamily="Inter, sans-serif"
                   >
@@ -470,7 +482,13 @@ export function SolarDiscoverySection() {
           </div>
 
           {/* 4 Discovery Steps + Progress */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-5 space-y-3 lg:space-y-4">
+            {/* Puntos de progreso (móvil) */}
+            <div className="flex items-center gap-2 lg:hidden" aria-hidden="true">
+              {DISCOVERY_STEPS.map((st, i) => (
+                <span key={st.id} className={`h-1.5 rounded-full transition-all duration-300 ${i === activeStepIdx ? 'w-8 bg-lime' : i < activeStepIdx ? 'w-3 bg-amber' : 'w-3 bg-white/15'}`} />
+              ))}
+            </div>
             {DISCOVERY_STEPS.map((step, idx) => {
               const isActive = idx === activeStepIdx;
               const isDone = progress >= step.threshold;
@@ -479,7 +497,7 @@ export function SolarDiscoverySection() {
                   key={step.id}
                   type="button"
                   onClick={() => setProgress(Math.min(1, step.threshold + 0.16))}
-                  className={`w-full text-left rounded-[22px] border p-5 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime ${
+                  className={`${isActive ? 'block' : 'hidden lg:block'} w-full text-left rounded-[22px] border p-4 lg:p-5 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime ${
                     isActive
                       ? 'border-lime bg-forest-mid shadow-deep'
                       : isDone
@@ -508,21 +526,21 @@ export function SolarDiscoverySection() {
               );
             })}
 
-            <div className="pt-2">
-              <div className="flex items-center justify-between text-xs text-ink-light-muted mb-2">
+            <div className="pt-1 lg:pt-2">
+              <div className="hidden lg:flex items-center justify-between text-xs text-ink-light-muted mb-2">
                 <span>Progreso del ciclo solar</span>
                 <span className="tabular-nums font-medium text-lime">
                   {Math.round(progress * 100)}%
                 </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-forest-mid overflow-hidden">
+              <div className="hidden lg:block h-2 w-full rounded-full bg-forest-mid overflow-hidden">
                 <div
                   style={{ width: `${Math.round(progress * 100)}%` }}
                   className="h-full bg-gradient-to-r from-lime to-amber transition-[width] duration-75"
                 />
               </div>
 
-              <div className="mt-6">
+              <div className="hidden lg:block mt-6">
                 <MagneticButton
                   href={getWhatsAppUrl()}
                   target="_blank"

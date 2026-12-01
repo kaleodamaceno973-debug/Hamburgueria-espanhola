@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Volume2, VolumeX } from 'lucide-react';
 import { sfx } from '../lib/sfx';
 import { CompassMark, SolarezLogoStacked } from './SolarezLogo';
 
@@ -25,15 +24,16 @@ export function onEntered(fn: () => void) {
 }
 
 /**
- * Pantalla de entrada: carga la experiencia y deja elegir con o sin sonido.
- * Al entrar, el sol "explota" en un destello dorado que descubre el hero.
+ * Pantalla de entrada automática: carga la experiencia y entra sola (sin botones).
+ * El sol "explota" en un destello dorado que descubre el hero. El sonido está activado
+ * por defecto y arranca con el primer toque (los navegadores no permiten antes).
  */
 export function EntryGate() {
   const [visible, setVisible] = useState(true);
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
-  const primaryRef = useRef<HTMLButtonElement>(null);
+  const enteredRef = useRef(false);
 
   // Progreso de carga (espera al vídeo del hero o 3,5 s como máximo)
   useEffect(() => {
@@ -70,16 +70,18 @@ export function EntryGate() {
     };
   }, []);
 
+  // En cuanto termina de cargar, entra sola
   useEffect(() => {
     if (!ready) return;
-    primaryRef.current?.focus({ preventScroll: true });
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) gsap.from('.gate-choice', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' });
+    const t = window.setTimeout(() => enter(), 350);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
-  const enter = (withSound: boolean) => {
-    sfx.setEnabled(withSound, false);
-    if (withSound) sfx.play('intro');
+  const enter = () => {
+    if (enteredRef.current) return;
+    enteredRef.current = true;
+    if (sfx.ready()) sfx.play('intro'); // solo si el audio ya está desbloqueado por un toque
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const done = () => {
       document.documentElement.style.overflow = '';
@@ -114,6 +116,7 @@ export function EntryGate() {
       role="dialog"
       aria-modal="true"
       aria-label="Bienvenida a SOLAREZ ENERGY"
+      onPointerDown={() => progress > 60 && enter()}
       className="fixed inset-0 z-[200] overflow-hidden bg-[radial-gradient(ellipse_at_50%_120%,#2a160a_0%,#0a0a0b_55%,#030303_100%)] text-ink-light"
     >
       {/* Estrellas */}
@@ -136,38 +139,12 @@ export function EntryGate() {
         <SolarezLogoStacked />
         <p className="mt-4 text-sm text-ink-light-muted">La perfección no es un detalle, <span className="text-lime font-semibold">es nuestro estándar.</span></p>
 
-        {!ready ? (
-          <div className="mt-8 w-56">
-            <div className="h-1 overflow-hidden rounded-full bg-white/10">
-              <div className="h-full rounded-full bg-gradient-to-r from-lime to-amber" style={{ width: `${progress}%` }} />
-            </div>
-            <p className="mt-2.5 font-display text-xs tabular-nums text-ink-light/60">{Math.round(progress)}%</p>
+        <div className="mt-8 w-56">
+          <div className="h-1 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full rounded-full bg-gradient-to-r from-lime to-amber" style={{ width: `${progress}%` }} />
           </div>
-        ) : (
-          <div className="mt-8 flex w-full max-w-sm flex-col items-center gap-3">
-            <button
-              ref={primaryRef}
-              type="button"
-              data-sfx-off
-              onClick={() => enter(true)}
-              className="gate-choice group relative inline-flex w-full min-h-[56px] items-center justify-center gap-3 overflow-hidden rounded-full bg-lime px-7 font-display text-base font-bold text-ink-dark shadow-[0_18px_40px_-12px_rgba(232,102,29,0.6)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent group-hover:translate-x-full transition-transform duration-700" />
-              <Volume2 className="h-5 w-5" aria-hidden="true" />
-              Entrar con sonido
-            </button>
-            <button
-              type="button"
-              data-sfx-off
-              onClick={() => enter(false)}
-              className="gate-choice inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-medium text-ink-light/70 hover:text-ink-light"
-            >
-              <VolumeX className="h-4 w-4" aria-hidden="true" />
-              Entrar sin sonido
-            </button>
-            <p className="gate-choice mt-1 text-[11px] text-ink-light/45">Recomendado con sonido 🎧</p>
-          </div>
-        )}
+          <p className="mt-2.5 font-display text-xs tabular-nums text-ink-light/60">{Math.round(progress)}%</p>
+        </div>
       </div>
 
       <div aria-hidden="true" className="gate-flash pointer-events-none absolute inset-0 bg-[radial-gradient(circle,#fff8e1_0%,#ffd27a_60%,#ffb547_100%)] opacity-0" />

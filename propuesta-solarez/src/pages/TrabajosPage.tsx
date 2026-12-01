@@ -8,6 +8,7 @@ import { SoundToggle } from '../components/SoundToggle';
 import { DemoNotice } from '../components/DemoNotice';
 import { LazyVideo } from '../components/LazyVideo';
 import { SolarezLogo } from '../components/SolarezLogo';
+import { PromoReviews } from '../components/PromoReviews';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -415,6 +416,13 @@ export function TrabajosPage() {
               </span>
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* Vídeo de reseñas de SOLAREZ */}
+      <section id="opiniones" className="border-t border-line-dark">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+          <PromoReviews compact />
         </div>
       </section>
 
