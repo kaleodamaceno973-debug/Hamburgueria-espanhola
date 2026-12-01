@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --inaa-forest: #0A3D2E;
+  --inaa-forest-dark: #06281E;
+  --inaa-green: #15803D;
+  --inaa-sun: #EAB308;
+  --inaa-ink: #0F172A;
+  --inaa-bg: #F7F8F5;
+  --inaa-wa: #25D366;
+}
+
+@theme {
+  --color-forest: #0A3D2E;
+  --color-forest-dark: #06281E;
+  --color-natural: #15803D;
+  --color-sun: #EAB308;
+  --color-ink: #0F172A;
+  --color-cream: #F7F8F5;
+  --color-wa: #25D366;
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F7F8F5;
+    color: #0F172A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #F7F8F5;
+    color: #0F172A;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: #EAB308;
+    color: #06281E;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-inaa-soft {
+  box-shadow: 0 20px 44px -18px rgba(10, 61, 46, 0.14);
+}
+
+@keyframes ken-burns-slow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-slow 24s ease-in-out infinite;
+}
+
+@keyframes pipe-flow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-pipe-flow {
+  animation: pipe-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-pipe-flow {
+    animation: none;
+  }
+}
