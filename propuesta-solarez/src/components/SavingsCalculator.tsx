@@ -181,7 +181,7 @@ export function SavingsCalculator({ onApplyToContact }: SavingsCalculatorProps) 
                 />
                 <defs>
                   <linearGradient id="calcRingGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="hsl(101 69% 62%)" />
+                    <stop offset="0%" stopColor="hsl(22 85% 52%)" />
                     <stop offset="100%" stopColor="hsl(36 100% 64%)" />
                   </linearGradient>
                 </defs>

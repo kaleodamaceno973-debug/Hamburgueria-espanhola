@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Volume2, VolumeX } from 'lucide-react';
 import { sfx } from '../lib/sfx';
+import { CompassMark, SolarezLogoStacked } from './SolarezLogo';
 
 declare global {
   interface Window {
@@ -113,7 +114,7 @@ export function EntryGate() {
       role="dialog"
       aria-modal="true"
       aria-label="Bienvenida a SOLAREZ ENERGY"
-      className="fixed inset-0 z-[200] overflow-hidden bg-[radial-gradient(ellipse_at_50%_120%,#1c4a33_0%,#08231a_55%,#04140e_100%)] text-ink-light"
+      className="fixed inset-0 z-[200] overflow-hidden bg-[radial-gradient(ellipse_at_50%_120%,#2a160a_0%,#0a0a0b_55%,#030303_100%)] text-ink-light"
     >
       {/* Estrellas */}
       <div aria-hidden="true" className="gate-stars absolute inset-0 opacity-60" />
@@ -121,19 +122,19 @@ export function EntryGate() {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-amber/25 via-amber/5 to-transparent" />
 
       {/* Sol */}
-      <div aria-hidden="true" className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2">
-        <div className="gate-sun relative h-28 w-28 sm:h-36 sm:w-36 rounded-full bg-[radial-gradient(circle,#fff4cf_0%,#ffc95f_45%,#ff9a3c_100%)]">
-          <span className="gate-glow pointer-events-none absolute inset-[-120%] rounded-full bg-[radial-gradient(circle,rgba(255,190,90,0.55)_0%,rgba(255,170,70,0.18)_35%,transparent_65%)]" />
-          <span className="gate-ring absolute inset-[-28%] rounded-full border border-amber/40" />
-          <span className="gate-ring gate-ring-2 absolute inset-[-60%] rounded-full border border-amber/20" />
+      <div aria-hidden="true" className="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2">
+        <div className="gate-sun relative h-36 w-36 sm:h-44 sm:w-44">
+          <span className="gate-glow pointer-events-none absolute inset-[-90%] rounded-full bg-[radial-gradient(circle,rgba(232,102,29,0.45)_0%,rgba(236,170,60,0.12)_38%,transparent_65%)]" />
+          <span className="gate-ring absolute inset-[-10%] rounded-full border border-[#e8661d]/40" />
+          <span className="gate-ring gate-ring-2 absolute inset-[-40%] rounded-full border border-[#e8661d]/20" />
+          <CompassMark className="gate-compass relative h-full w-full" />
         </div>
       </div>
 
       <div className="gate-ui absolute inset-x-0 bottom-[8%] sm:bottom-[12%] flex flex-col items-center px-6 text-center">
-        <p className="font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.4em] text-lime mb-3">Energía solar · Jaén</p>
-        <h1 className="font-display text-[clamp(2rem,7vw,4rem)] font-extrabold leading-none tracking-[-0.04em]">
-          SOLAREZ <span className="text-gradient-solar">ENERGY</span>
-        </h1>
+        <h1 className="sr-only">SOLAREZ ENERGY</h1>
+        <SolarezLogoStacked />
+        <p className="mt-4 text-sm text-ink-light-muted">La perfección no es un detalle, <span className="text-lime font-semibold">es nuestro estándar.</span></p>
 
         {!ready ? (
           <div className="mt-8 w-56">
@@ -149,7 +150,7 @@ export function EntryGate() {
               type="button"
               data-sfx-off
               onClick={() => enter(true)}
-              className="gate-choice group relative inline-flex w-full min-h-[56px] items-center justify-center gap-3 overflow-hidden rounded-full bg-lime px-7 font-display text-base font-bold text-ink-dark shadow-[0_18px_40px_-12px_rgba(134,224,91,0.7)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+              className="gate-choice group relative inline-flex w-full min-h-[56px] items-center justify-center gap-3 overflow-hidden rounded-full bg-lime px-7 font-display text-base font-bold text-ink-dark shadow-[0_18px_40px_-12px_rgba(232,102,29,0.6)] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
             >
               <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent group-hover:translate-x-full transition-transform duration-700" />
               <Volume2 className="h-5 w-5" aria-hidden="true" />

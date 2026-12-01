@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/solarez';
 import { TRABAJOS_URL } from '../data/videos';
 import { SoundToggle } from './SoundToggle';
+import { SolarezLogo } from './SolarezLogo';
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -53,17 +54,10 @@ export function Navbar() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
           <a
             href="#inicio"
+            aria-label="SOLAREZ ENERGY, inicio"
             className="group flex items-center gap-2.5 font-display text-base sm:text-lg font-bold tracking-tight text-ink-light whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime rounded-sm"
           >
-            <svg viewBox="0 0 40 40" className="h-8 w-8 transition-transform duration-700 group-hover:rotate-90" aria-hidden="true">
-              <circle cx="20" cy="20" r="8" fill="#ffb547" />
-              <g stroke="#86e05b" strokeWidth="3" strokeLinecap="round">
-                <path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8" />
-              </g>
-            </svg>
-            <span>
-              SOLAREZ<span className="text-lime"> ENERGY</span>
-            </span>
+            <SolarezLogo />
           </a>
 
           <nav

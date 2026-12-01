@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --forest-deep: 160 63% 8%;
-  --forest-mid: 158 56% 13%;
-  --forest-elevated: 158 46% 17%;
-  --lime: 101 69% 62%;
-  --lime-hover: 101 69% 54%;
-  --amber: 36 100% 64%;
-  --cream: 84 22% 95%;
-  --cream-card: 84 20% 98%;
-  --ink-dark: 160 60% 9%;
-  --ink-dark-muted: 160 22% 34%;
-  --ink-light: 84 22% 96%;
-  --ink-light-muted: 156 18% 74%;
-  --border-dark: 158 36% 22%;
-  --border-light: 158 16% 84%;
+  /* Identidad SOLAREZ ENERGY: negro grafito, naranja y dorado */
+  --forest-deep: 240 5% 4%;        /* #0a0a0b fondo principal */
+  --forest-mid: 240 4% 8%;         /* #141415 */
+  --forest-elevated: 240 3% 12%;   /* #1e1e20 */
+  --lime: 22 85% 52%;              /* #e8661d naranja de marca (botones, acentos) */
+  --lime-hover: 22 90% 58%;
+  --amber: 38 84% 58%;             /* #ecaa3c dorado del logo */
+  --cream: 40 14% 94%;             /* #f2f0ec */
+  --cream-card: 40 20% 98%;
+  --ink-dark: 240 6% 8%;
+  --ink-dark-muted: 240 4% 36%;
+  --ink-light: 40 10% 93%;
+  --ink-light-muted: 40 4% 66%;    /* gris claro del banner */
+  --border-dark: 240 4% 17%;
+  --border-light: 40 10% 84%;
   --danger: 0 78% 58%;
 }
 
@@ -73,8 +74,8 @@
   background-image: linear-gradient(
     115deg,
     hsl(var(--lime)) 0%,
-    hsl(var(--amber)) 55%,
-    hsl(var(--lime)) 100%
+    hsl(30 92% 56%) 50%,
+    hsl(var(--amber)) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -84,9 +85,9 @@
 .text-gradient-solar-light {
   background-image: linear-gradient(
     115deg,
-    hsl(var(--forest-mid)) 0%,
-    hsl(132 58% 34%) 48%,
-    hsl(30 92% 44%) 100%
+    hsl(22 85% 46%) 0%,
+    hsl(28 90% 50%) 55%,
+    hsl(38 84% 48%) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -98,18 +99,18 @@
 }
 
 .glass-dark {
-  background: hsla(160, 63%, 8%, 0.56);
+  background: hsla(240, 5%, 5%, 0.58);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid hsla(84, 22%, 96%, 0.14);
 }
 
 .shadow-deep {
-  box-shadow: 0 24px 60px -18px hsla(160, 70%, 3%, 0.45);
+  box-shadow: 0 24px 60px -18px hsla(0, 0%, 0%, 0.55);
 }
 
 .shadow-soft-light {
-  box-shadow: 0 20px 50px -18px hsla(160, 45%, 10%, 0.12);
+  box-shadow: 0 20px 50px -18px hsla(0, 0%, 0%, 0.14);
 }
 
 .no-scrollbar {
@@ -180,3 +181,6 @@ main { overflow-x: hidden; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .gate-stars, .gate-ring, .gate-glow { animation: none; }
 }
+.gate-compass { animation: gate-spin 40s linear infinite; }
+@keyframes gate-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .gate-compass { animation: none; } }

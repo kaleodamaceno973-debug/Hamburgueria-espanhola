@@ -49,7 +49,7 @@ export function SolarLoader() {
           >
             <svg viewBox="0 0 48 48" className="h-9 w-9" aria-hidden="true">
               <circle cx="24" cy="24" r="10" fill="hsl(36 100% 64%)" />
-              <g stroke="hsl(101 69% 62%)" strokeWidth="2.5" strokeLinecap="round">
+              <g stroke="hsl(22 85% 52%)" strokeWidth="2.5" strokeLinecap="round">
                 <line x1="24" y1="4" x2="24" y2="9" />
                 <line x1="24" y1="39" x2="24" y2="44" />
                 <line x1="4" y1="24" x2="9" y2="24" />

@@ -182,7 +182,7 @@ export function SolarDiscoverySection() {
                   </radialGradient>
                   <linearGradient id="energyLine" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#ffb547" />
-                    <stop offset="100%" stopColor="#86e05b" />
+                    <stop offset="100%" stopColor="#e8661d" />
                   </linearGradient>
                 </defs>
 
@@ -343,7 +343,7 @@ export function SolarDiscoverySection() {
                     width="44"
                     height="56"
                     rx="7"
-                    fill="#0f3527"
+                    fill="#141415"
                     stroke="#3f7c64"
                     strokeWidth="2"
                   />
@@ -351,14 +351,14 @@ export function SolarDiscoverySection() {
                     cx="22"
                     cy="20"
                     r="5"
-                    fill={inverterLedOn ? '#86e05b' : '#254a3b'}
+                    fill={inverterLedOn ? '#e8661d' : '#254a3b'}
                   />
                   <line
                     x1="12"
                     y1="36"
                     x2="32"
                     y2="36"
-                    stroke="#86e05b"
+                    stroke="#e8661d"
                     strokeOpacity={inverterLedOn ? 0.85 : 0.2}
                     strokeWidth="2"
                   />
@@ -380,7 +380,7 @@ export function SolarDiscoverySection() {
                   y1="284"
                   x2="504"
                   y2="284"
-                  stroke={batteryT > 0.02 ? '#86e05b' : '#254a3b'}
+                  stroke={batteryT > 0.02 ? '#e8661d' : '#254a3b'}
                   strokeWidth="3"
                 />
 
@@ -415,7 +415,7 @@ export function SolarDiscoverySection() {
                     x="26"
                     y="48"
                     textAnchor="middle"
-                    fill={batteryPct > 45 ? '#08231a' : '#f4f6f1'}
+                    fill={batteryPct > 45 ? '#0a0a0b' : '#f4f6f1'}
                     fontSize="13"
                     fontWeight="700"
                     fontFamily="Sora, sans-serif"
@@ -440,9 +440,9 @@ export function SolarDiscoverySection() {
                     width="212"
                     height="66"
                     rx="14"
-                    fill="#08231a"
+                    fill="#0a0a0b"
                     fillOpacity="0.82"
-                    stroke="#86e05b"
+                    stroke="#e8661d"
                     strokeOpacity="0.35"
                   />
                   <text
@@ -457,7 +457,7 @@ export function SolarDiscoverySection() {
                   <text
                     x="16"
                     y="50"
-                    fill="#86e05b"
+                    fill="#e8661d"
                     fontSize="24"
                     fontWeight="700"
                     fontFamily="Sora, sans-serif"

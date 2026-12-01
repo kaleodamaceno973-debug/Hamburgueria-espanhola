@@ -7,6 +7,7 @@ import { sfx, installGlobalSfx } from '../lib/sfx';
 import { SoundToggle } from '../components/SoundToggle';
 import { DemoNotice } from '../components/DemoNotice';
 import { LazyVideo } from '../components/LazyVideo';
+import { SolarezLogo } from '../components/SolarezLogo';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -350,12 +351,8 @@ export function TrabajosPage() {
       {/* Cabecera */}
       <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-black/70 to-transparent">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8">
-          <a href="/" className="flex items-center gap-2.5 font-display text-base font-bold text-white sm:text-lg">
-            <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
-              <circle cx="20" cy="20" r="8" fill="#ffb547" />
-              <g stroke="#86e05b" strokeWidth="3" strokeLinecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8" /></g>
-            </svg>
-            <span className="hidden sm:inline">SOLAREZ<span className="text-lime"> ENERGY</span></span>
+          <a href="/" aria-label="SOLAREZ ENERGY, volver a la web" className="flex items-center">
+            <SolarezLogo compact />
           </a>
           <div className="flex items-center gap-2.5">
             <a href="/" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 px-4 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/10">
@@ -430,7 +427,7 @@ export function TrabajosPage() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-ink-light/80">Estudio gratuito y sin compromiso. Os respondemos por WhatsApp en el día.</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center gap-2 rounded-full bg-lime px-8 font-display text-base font-bold text-ink-dark shadow-[0_18px_40px_-12px_rgba(134,224,91,0.7)] transition-transform hover:scale-105">
+            <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center gap-2 rounded-full bg-lime px-8 font-display text-base font-bold text-ink-dark shadow-[0_18px_40px_-12px_rgba(232,102,29,0.6)] transition-transform hover:scale-105">
               Pedir estudio gratuito <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
             </a>
             <a href="/#calculadora" className="inline-flex min-h-[56px] items-center gap-2 rounded-full border border-white/30 px-7 font-display text-base font-semibold text-white hover:bg-white/10">

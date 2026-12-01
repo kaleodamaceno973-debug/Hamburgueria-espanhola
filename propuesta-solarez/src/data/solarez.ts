@@ -73,14 +73,14 @@ export const HERO_FALLBACK_IMAGE = {
 };
 
 export const MARQUEE_SERVICES = [
-  'Autoconsumo Residencial',
-  'Naves Industriales y Pymes',
-  'Baterías Inteligentes',
-  'Cargadores Coche Eléctrico',
-  'Subvenciones IBI e IRPF',
-  'Compensación de Excedentes',
-  'PPA y Alquiler de Cubierta',
-  'Bombeo Solar Agrícola',
+  'Autoconsumo residencial y PYMES',
+  'PPA',
+  'Alquiler de cubierta',
+  'Electricidad',
+  'Recarga VE',
+  'Baterías',
+  'Aerotermia',
+  'Bombeo solar agrícola',
 ];
 
 export const ABOUT_IMAGES = [

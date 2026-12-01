@@ -217,7 +217,7 @@ export function HeroSection() {
       </div>
 
       {/* Luz cinematográfica */}
-      <div aria-hidden="true" className="hero-flare pointer-events-none absolute z-[1] right-[-10%] top-[-15%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(255,196,110,0.55),rgba(255,150,60,0.18)_40%,transparent_70%)] mix-blend-screen" />
+      <div aria-hidden="true" className="hero-flare pointer-events-none absolute z-[1] right-[-10%] top-[-15%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(255,150,70,0.5),rgba(232,102,29,0.16)_40%,transparent_70%)] mix-blend-screen" />
       <div aria-hidden="true" className="hero-rays pointer-events-none absolute z-[1] inset-0 mix-blend-screen opacity-60" />
       <canvas ref={dustRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] h-full w-full" />
 
@@ -237,15 +237,15 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
             </span>
-            Energía solar en {COMPANY_INFO.city} y toda Andalucía
+            Energía solar en {COMPANY_INFO.city} · Autoconsumo, PPA y recarga VE
           </p>
 
-          <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.98] text-[clamp(2.7rem,7vw,6.2rem)] text-ink-light mb-6 drop-shadow-[0_10px_40px_rgba(0,0,0,0.35)]">
+          <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.98] text-[clamp(2.4rem,6.2vw,5.6rem)] text-ink-light mb-6 drop-shadow-[0_10px_40px_rgba(0,0,0,0.35)]">
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line-inner block">El sol de Jaén,</span>
+              <span className="hero-line-inner block text-ink-light/90">La perfección no es un detalle,</span>
             </span>
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line-inner block text-gradient-solar">trabajando para vosotros.</span>
+              <span className="hero-line-inner block text-gradient-solar">es nuestro estándar.</span>
             </span>
           </h1>
 
