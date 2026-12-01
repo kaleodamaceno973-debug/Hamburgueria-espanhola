@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+:root {
+  --sierra-amber: #F59E0B;
+  --sierra-earth: #D97706;
+  --sierra-olive: #16261C;
+  --sierra-noir: #0E1712;
+  --sierra-slate: #4A554E;
+  --sierra-cream: #FAF9F5;
+  --sierra-wa: #25D366;
+}
+
+@theme {
+  --color-amber-sun: #F59E0B;
+  --color-earth-orange: #D97706;
+  --color-olive-deep: #16261C;
+  --color-noir: #0E1712;
+  --color-olive-gray: #4A554E;
+  --color-cream: #FAF9F5;
+  --color-wa: #25D366;
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #0E1712;
+    color: #16261C;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #FAF9F5;
+    color: #4A554E;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: #F59E0B;
+    color: #0E1712;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sunset-gradient {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #16261C 100%);
+}
+
+.sunset-bar-gradient {
+  background: linear-gradient(90deg, #FCD34D 0%, #F59E0B 50%, #D97706 100%);
+}
+
+@keyframes nav-title-flash {
+  0% {
+    text-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+  30% {
+    text-shadow: 0 0 26px rgba(245, 158, 11, 0.72);
+    transform: translateY(-2px);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(245, 158, 11, 0);
+    transform: translateY(0);
+  }
+}
+
+.nav-title-highlight {
+  animation: nav-title-flash 1.25s ease-out;
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes ken-burns-trailer {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.animate-ken-burns-trailer {
+  animation: ken-burns-trailer 6.5s ease-out forwards;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.btn-amber-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-amber-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  animation: sheen-sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes dust-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0);
+    opacity: 0.75;
+  }
+}
+
+.dust-particle {
+  animation: dust-float 7s ease-in-out infinite;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left var(--marquee-duration, 32s) linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right var(--marquee-duration, 34s) linear infinite;
+}
+
+@keyframes pipe-water-flow {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-water-flow {
+  animation: pipe-water-flow 0.9s linear infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes battery-shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-battery-shine {
+  animation: battery-shine 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns-trailer,
+  .btn-amber-sheen::after,
+  .dust-particle,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-water-flow,
+  .animate-star-twinkle,
+  .animate-battery-shine {
+    animation: none !important;
+  }
+}
