@@ -114,9 +114,21 @@ Texto "SOLAR" en amarillo/dorado degradado (peso fino-medio) + "ENERGY" en negro
     Escribe respuestas breves, prudentes y sin prometer cifras exactas.
     Caja final crema con borde amarillo: "¿No encuentras tu respuesta? Nuestros ingenieros analizan tu caso gratis." Botones "Solicitar Estudio Gratuito" (amarillo) y "💬 WhatsApp Directo" (verde #25D366).
 
-19. **Visítanos en Fuengirola**: "**Solarenergy.bio** (Solarenergy Sur SL) · CIF: B01955145 · Calle Isla Gomera, locales 2–3, 29640 Fuengirola, Málaga, España". Teléfono **+34 687 177 127** (enlace tel: y WhatsApp) | **info@solarenergy.bio** (en amarillo). "Lunes a viernes: 09:00 – 19:00". Botón amarillo "Ver en Google Maps" y mapa embebido.
+19. **Visítanos en Fuengirola**: "**Solarenergy.bio** (Solarenergy Sur SL) · CIF: B01955145 · Calle Isla Gomera, locales 2–3, 29640 Fuengirola, Málaga, España". Teléfono **+34 687 177 127** | **info@solarenergy.bio** (ambos en amarillo y clicables). "Lunes a viernes: 09:00 – 19:00". Botón amarillo "Ver en Google Maps" y debajo un mapa de Google embebido (vista satélite, esquinas redondeadas, botón "Abrir en Maps ↗") con el pin "SolarEnergy.bio – Instalación de placas solares" en esa dirección.
 
-20. **Footer** negro con el logo, enlaces, aviso legal, política de privacidad y "Configurar cookies".
+20. **Solicita tu Estudio Gratuito** (fondo degradado gris-azulado muy suave, tarjeta blanca): "Sin compromiso. Objetivo: respuesta en un día laborable (lunes a viernes)." Campos con etiqueta encima: Nombre completo * (Ej: Juan García) · Email * (tu@email.com) · Teléfono * (600 000 000) · "Cuéntanos sobre tu proyecto" (textarea: Consumo mensual, ubicación…). Caja con borde verde discontinuo "⊕ ¿Quieres una oferta más profesional? Añade más datos aquí" + píldora amarilla "OPCIONAL" que despliega campos extra (potencia, tipo de tejado, factura). Casilla en caja crema con borde amarillo "Acepto la política de privacidad". Botón ancho con degradado amarillo → verde oliva (#FDB813 → #6FA12A) "Enviar Solicitud". Validación en vivo y mensaje de éxito animado.
+
+21. **Adiós Eléctricas** (sección negra #111111): etiqueta verde lima "UNA SOLUCIÓN ESPECIALIZADA DE SOLARENERGY.BIO", título blanco "¿Tu objetivo no es solo ahorrar, sino depender menos?", texto "Para viviendas con grandes baterías, respaldo ante cortes o desconexión total de la red, hemos creado **Adiós Eléctricas**: nuestra línea de autonomía energética y sistemas off-grid." Botón píldora verde lima **#7CF500** con texto negro "Descubre Adiós Eléctricas →". Nota pequeña gris: "Ingeniería e instalación respaldadas por SolarEnergy.bio". (El verde lima SOLO se usa en esta sección.)
+
+22. **Footer** negro #111111, columnas (apiladas en móvil):
+    - "> DATOS DE CONTACTO" (">" amarillo): 📍 SolarEnergy Sur S.L. · Calle Isla Gomera, locales 2–3 · 29640 Fuengirola, Málaga · España / ✉️ info@solarenergy.bio / 📞 +34 687 177 127 / 🆔 VAT ESB01955145 / botón Instagram.
+    - SERVICIOS: Residencial · Industrial · Precios y rentabilidad · Calculadora solar · Off-grid · Adiós Eléctricas (en amarillo).
+    - TECNOLOGÍA: Inversores Huawei · Paneles Trina Vertex · SoliTek BIPV · Aerotermia.
+    - RECURSOS: Guía solar · Certificaciones Oficiales · Ayudas y requisitos · Baterías · Contacto.
+    - LEGAL & EMPRESA: Aviso Legal · Política de Privacidad · Política de Cookies · Términos y Condiciones.
+    - Línea fina y "Copyright © 2026 SolarEnergy.bio. Todos los derechos reservados. SolarEnergy.bio es una marca comercial operada por Solarenergy Sur, S.L."
+    - Selector de idioma en píldora: **ES** (activo en amarillo) | EN | SV | DE | FI.
+    - Enlace fijo pequeño abajo a la izquierda "Configurar cookies" con banner de cookies.
 
 ## Efectos y experiencia
 - Botón flotante de WhatsApp (#25D366) siempre visible abajo a la derecha, que abre WhatsApp al +34 687 177 127.
