@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --spinsol-blue: #0242C0;
+  --spinsol-blue-hover: #01349A;
+  --spinsol-blue-deep: #012878;
+  --spinsol-yellow: #F8D500;
+  --spinsol-yellow-soft: #FFF6CC;
+  --spinsol-ink: #1A1A1A;
+  --spinsol-muted: #555555;
+  --spinsol-bg: #FFFFFF;
+  --spinsol-bg-alt: #F7F7F7;
+  --spinsol-whatsapp: #25D366;
+}
+
+@theme {
+  --color-brand-blue: #0242C0;
+  --color-brand-blue-hover: #01349A;
+  --color-brand-blue-deep: #012878;
+  --color-brand-yellow: #F8D500;
+  --color-brand-yellow-soft: #FFF6CC;
+  --color-ink-main: #1A1A1A;
+  --color-ink-body: #555555;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F7F7F7;
+  --color-wa: #25D366;
+
+  --font-display: "Bitter", Georgia, serif;
+  --font-sans: "Raleway", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FFFFFF;
+    color: #1A1A1A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #FFFFFF;
+    color: #555555;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #F8D500;
+    color: #0242C0;
+  }
+}
+
+.shadow-spinsol-soft {
+  box-shadow: 0 14px 36px -14px rgba(2, 66, 192, 0.14);
+}
+
+.shadow-spinsol-card {
+  box-shadow: 0 12px 32px -12px rgba(26, 26, 26, 0.08);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sun-horizon-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.85);
+    filter: drop-shadow(0 0 0px rgba(248, 213, 0, 0));
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.04);
+    filter: drop-shadow(0 0 28px rgba(248, 213, 0, 0.65));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 0 14px rgba(248, 213, 0, 0.4));
+  }
+}
+
+.animate-sun-horizon {
+  animation: sun-horizon-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes flow-dot-down {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sun-horizon {
+    animation: none;
+  }
+}
+
+/* Brillo que recorre los botones amarillos al pasar el ratón */
+a[class*="bg-[#F8D500]"],button[class*="bg-[#F8D500]"]{position:relative;overflow:hidden}
+a[class*="bg-[#F8D500]"]::after,button[class*="bg-[#F8D500]"]::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transition:transform .7s ease}
+a[class*="bg-[#F8D500]"]:hover::after,button[class*="bg-[#F8D500]"]:hover::after{transform:translateX(120%)}
