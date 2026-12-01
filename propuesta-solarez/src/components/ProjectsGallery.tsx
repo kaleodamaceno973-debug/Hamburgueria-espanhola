@@ -114,7 +114,7 @@ export function ProjectsGallery() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-5 auto-rows-[200px] sm:auto-rows-[260px]">
-          {WORK_VIDEOS.slice(0, 5).map((v, i) => (
+          {WORK_VIDEOS.map((v, i) => (
             <a
               key={v.id}
               href={`${TRABAJOS_URL}#${v.id}`}
@@ -128,7 +128,9 @@ export function ProjectsGallery() {
                   'col-span-1 md:col-span-5',
                   'col-span-1 md:col-span-6',
                   'col-span-1 md:col-span-6',
-                ][i]
+                  'col-span-1 md:col-span-6',
+                  'col-span-1 md:col-span-6',
+                ][i] ?? 'col-span-1 md:col-span-6'
               }`}
             >
               <LazyVideo
