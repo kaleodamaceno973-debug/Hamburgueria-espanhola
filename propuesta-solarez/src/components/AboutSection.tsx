@@ -132,22 +132,19 @@ export function AboutSection() {
               Quiénes somos
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2rem,3.8vw,3.3rem)] leading-[1.06] text-ink-dark mb-6">
-              Ingeniería solar cercana,{' '}
+              Tú tienes la necesidad,{' '}
               <span className="text-gradient-solar-light">
-                sin intermediarios.
+                nosotros te damos la solución.
               </span>
             </h2>
             <div className="space-y-4 text-base sm:text-lg text-ink-dark-muted leading-relaxed mb-8">
               <p>
-                En <strong className="text-ink-dark font-semibold">{COMPANY_INFO.name}</strong>{' '}
-                llevamos {COMPANY_INFO.yearsExperience} años ayudando a familias y
-                pymes de {COMPANY_INFO.city} y toda Andalucía a producir su propia
-                electricidad con placas solares de primeras marcas.
+                Trabajamos en toda Andalucía y acompañamos cada proyecto de principio a fin:
+                estudio previo, instalación, mantenimiento y asesoramiento personalizado.
               </p>
               <p>
-                Nuestro equipo propio se encarga de todo: visita técnica,
-                instalación limpia en 1 día, gestión de subvenciones, bonificación
-                del IBI, deducción en IRPF y activación de vuestros excedentes.
+                Apostamos por la innovación, la eficiencia y la sostenibilidad como motor de
+                cada instalación.
               </p>
             </div>
 

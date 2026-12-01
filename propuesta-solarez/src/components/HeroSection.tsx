@@ -250,8 +250,8 @@ export function HeroSection() {
           </h1>
 
           <p className="hero-fade text-base sm:text-lg text-ink-light/85 leading-relaxed max-w-2xl mb-8">
-            Placas solares de autoconsumo con equipo propio, tramitación de ayudas de IBI e IRPF y
-            compensación de excedentes. Reducid vuestra factura de la luz desde el primer mes.
+            Diseñamos sistemas fotovoltaicos a medida, tanto para particulares como para pymes.
+            Ahorra en tu factura desde el primer día y gana independencia energética sin complicaciones.
           </p>
 
           <div className="hero-fade flex flex-wrap items-center gap-3 sm:gap-4 mb-10 sm:mb-12">

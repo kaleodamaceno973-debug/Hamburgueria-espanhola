@@ -1,16 +1,14 @@
 import { useRef, useState, type MouseEvent } from 'react';
-import { ChevronLeft, ChevronRight, Star, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight, Wind, Snowflake, Sun } from 'lucide-react';
 import { SERVICES_CAROUSEL, getWhatsAppUrl } from '../data/solarez';
 import { LazyVideo } from './LazyVideo';
 import { sfx } from '../lib/sfx';
 
 const SERVICE_VIDEOS: Record<string, { src: string; poster: string }> = {
-  residencial: { src: '/videos/villa-piscina-m.mp4', poster: '/videos/villa-piscina.jpg' },
-  empresas: { src: '/videos/finca-agricola.mp4', poster: '/videos/finca-agricola.jpg' },
-  baterias: { src: '/videos/bateria-inversor.mp4', poster: '/videos/bateria-inversor.jpg' },
-  cargador: { src: '/videos/cargador-ve.mp4', poster: '/videos/cargador-ve.jpg' },
-  'instalacion-rapida': { src: '/videos/instaladores-tejado.mp4', poster: '/videos/instaladores-tejado.jpg' },
-  mantenimiento: { src: '/videos/olivar-bombeo.mp4', poster: '/videos/olivar-bombeo.jpg' },
+  autoconsumo: { src: '/videos/villa-piscina-m.mp4', poster: '/videos/villa-piscina.jpg' },
+  ppa: { src: '/videos/finca-agricola.mp4', poster: '/videos/finca-agricola.jpg' },
+  recarga: { src: '/videos/cargador-ve.mp4', poster: '/videos/cargador-ve.jpg' },
+  bombeo: { src: '/videos/olivar-bombeo.mp4', poster: '/videos/olivar-bombeo.jpg' },
 };
 
 export function ServicesCarousel() {
@@ -128,18 +126,17 @@ export function ServicesCarousel() {
                       poster={SERVICE_VIDEOS[item.id].poster}
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
+                  ) : item.image ? (
+                    <img src={item.image} alt={item.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                   ) : (
-                    <img src={item.image} alt={item.imageAlt} loading="lazy" className="h-full w-full object-cover" />
+                    <div aria-hidden="true" className="relative h-full w-full overflow-hidden bg-[radial-gradient(circle_at_30%_30%,#ecaa3c_0%,#e8661d_35%,#141415_80%)]">
+                      <Wind className="absolute left-[12%] top-[22%] h-20 w-20 text-white/85 animate-pulse" />
+                      <Snowflake className="absolute right-[16%] top-[18%] h-12 w-12 text-white/70" />
+                      <Sun className="absolute right-[26%] bottom-[16%] h-14 w-14 text-amber" />
+                    </div>
                   )}
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/50 via-transparent to-transparent" />
                   <span className="sr-only">{item.imageAlt}</span>
-                  <div className="glass-dark absolute top-4 left-4 rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-light">
-                    <Star
-                      className="h-3.5 w-3.5 fill-amber text-amber"
-                      aria-hidden="true"
-                    />
-                    <span className="tabular-nums">{item.rating}</span>
-                  </div>
                 </div>
 
                 <div className="p-6">
@@ -153,14 +150,7 @@ export function ServicesCarousel() {
               </div>
 
               <div className="px-6 pb-6 pt-3 border-t border-line-light/70 flex items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs text-ink-dark-muted block">
-                    Desde
-                  </span>
-                  <span className="font-display text-lg font-bold tabular-nums text-ink-dark">
-                    {item.priceFrom}
-                  </span>
-                </div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-ink-dark-muted">Estudio sin compromiso</span>
 
                 <a
                   href={getWhatsAppUrl(item.whatsappMessage)}

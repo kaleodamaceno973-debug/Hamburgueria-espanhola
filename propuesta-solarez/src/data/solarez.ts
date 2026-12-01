@@ -78,9 +78,8 @@ export const MARQUEE_SERVICES = [
   'Alquiler de cubierta',
   'Electricidad',
   'Recarga VE',
-  'Baterías',
+  'Bombeo solar',
   'Aerotermia',
-  'Bombeo solar agrícola',
 ];
 
 export const ABOUT_IMAGES = [
@@ -100,107 +99,97 @@ export const ABOUT_IMAGES = [
 
 export const DIFFERENTIALS: DifferentialItem[] = [
   {
-    id: 'equipo',
-    metric: '100% Propio',
-    title: 'Equipo técnico en plantilla',
-    description:
-      'Sin subcontratas ni intermediarios: nuestros ingenieros y montadores responden de principio a fin.',
+    id: 'andalucia',
+    metric: 'Andalucía',
+    title: 'Trabajamos en toda Andalucía',
+    description: 'Desde Jaén llegamos a hogares, pymes y explotaciones agrícolas de toda la comunidad.',
   },
   {
-    id: 'rapidez',
-    metric: '1 Día',
-    title: 'Instalación residencial rápida',
-    description:
-      'Montaje limpio en viviendas unifamiliares en una sola jornada con acabado arquitectónico impecable.',
+    id: 'principio-fin',
+    metric: 'De principio a fin',
+    title: 'Te acompañamos en todo',
+    description: 'Estudio previo, instalación, mantenimiento y asesoramiento personalizado en cada proyecto.',
   },
   {
-    id: 'subvenciones',
-    metric: 'IBI + IRPF',
-    title: 'Gestionamos vuestras ayudas',
-    description:
-      'Tramitamos bonificaciones de IBI, deducciones de IRPF, legalización y compensación de excedentes.',
+    id: 'cubierta',
+    metric: '0 € de inversión',
+    title: 'PPA y alquiler de cubierta',
+    description: 'Convertimos tu tejado desaprovechado en ingresos o energía sin que tengas que invertir.',
   },
   {
-    id: 'financiacion',
-    metric: 'A medida',
-    title: 'Financiación flexible',
-    description:
-      'Cuotas adaptadas para que el ahorro mensual en la factura de la luz pague vuestra instalación.',
+    id: 'innovacion',
+    metric: 'Innovación',
+    title: 'Eficiencia y sostenibilidad',
+    description: 'Apostamos por la innovación, la eficiencia y la sostenibilidad como motor de cada instalación.',
   },
 ];
 
 export const SERVICES_CAROUSEL: SolarServiceCard[] = [
   {
-    id: 'residencial',
-    rating: '4.9',
-    title: 'Autoconsumo Residencial',
+    id: 'autoconsumo',
+    rating: '',
+    title: 'Autoconsumo para hogares y empresas',
     description:
-      'Placas solares de alta eficiencia para chalets y viviendas. Bajad vuestra factura de la luz desde el primer día.',
-    priceFrom: '3.690 €',
-    image: '/src/assets/images/hero_solar_architecture_1796121537428.jpg',
-    imageAlt: 'Instalación de placas solares en vivienda unifamiliar al atardecer',
-    whatsappMessage:
-      'Hola, quiero un estudio gratuito para Autoconsumo Residencial con SOLAREZ ENERGY S.L.',
+      'Diseñamos sistemas fotovoltaicos a medida, tanto para particulares como para pymes. Ahorra en tu factura desde el primer día y gana independencia energética sin complicaciones.',
+    priceFrom: '',
+    image: '/videos/villa-piscina.jpg',
+    imageAlt: 'Vivienda con placas solares de autoconsumo',
+    whatsappMessage: 'Hola, quiero un estudio gratuito de autoconsumo solar.',
   },
   {
-    id: 'empresas',
-    rating: '5.0',
-    title: 'Empresas y Naves Industriales',
+    id: 'ppa',
+    rating: '',
+    title: 'PPA y alquiler de cubierta',
     description:
-      'Sistemas fotovoltaicos de media y alta potencia o modelos PPA para rentabilizar cubiertas industriales.',
-    priceFrom: '8.900 €',
-    image: '/src/assets/images/gallery_sobre_solarez_1796121538851.jpg',
-    imageAlt: 'Planta solar fotovoltaica de alta capacidad en Andalucía',
-    whatsappMessage:
-      'Hola, nos interesa un estudio gratuito de placas solares para Empresa o Nave Industrial.',
+      '¿Tienes un tejado desaprovechado? Nosotros lo convertimos en una fuente de ingresos o energía, sin que tengas que invertir nada. Una opción perfecta para comunidades y empresas.',
+    priceFrom: '',
+    image: '/videos/finca-agricola.jpg',
+    imageAlt: 'Cubierta y campo solar aprovechados para producir energía',
+    whatsappMessage: 'Hola, me interesa el PPA / alquiler de cubierta. ¿Me dais información?',
   },
   {
-    id: 'baterias',
-    rating: '4.9',
-    title: 'Baterías Inteligentes',
+    id: 'electricas',
+    rating: '',
+    title: 'Instalaciones eléctricas integrales',
     description:
-      'Almacenad vuestros excedentes solares del día para consumir energía gratuita durante la noche.',
-    priceFrom: '2.450 €',
+      'Ofrecemos instalaciones eléctricas completas para obra nueva, reformas o ampliaciones. Cumplimos con toda la normativa vigente y garantizamos la máxima seguridad y eficiencia.',
+    priceFrom: '',
     image: '/src/assets/images/service_homologacao_tecnica_1796121537883.jpg',
-    imageAlt: 'Inversor híbrido y sistema de gestión energética residencial',
-    whatsappMessage:
-      'Hola, me gustaría pedir estudio gratuito para instalar Baterías solares.',
+    imageAlt: 'Cuadro eléctrico e inversor instalados según normativa',
+    whatsappMessage: 'Hola, necesito presupuesto para una instalación eléctrica.',
   },
   {
-    id: 'cargador',
-    rating: '4.9',
-    title: 'Cargador Coche Eléctrico',
+    id: 'recarga',
+    rating: '',
+    title: 'Puntos de recarga para vehículos eléctricos',
     description:
-      'Puntos de recarga integrados con vuestras placas solares para cargar el vehículo usando excedentes del sol.',
-    priceFrom: '1.190 €',
-    image: '/src/assets/images/service_projeto_fotovoltaico_1796121536331.jpg',
-    imageAlt: 'Planificación técnica de punto de recarga y autoconsumo solar',
-    whatsappMessage:
-      'Hola, quiero un estudio gratuito para instalar un Cargador de coche eléctrico.',
+      'Te ayudamos a dar el salto a la movilidad eléctrica. Instalamos puntos de recarga en viviendas, parkings, oficinas y naves industriales, totalmente integrados con tu sistema eléctrico.',
+    priceFrom: '',
+    image: '/videos/cargador-ve.jpg',
+    imageAlt: 'Punto de recarga de coche eléctrico en una vivienda',
+    whatsappMessage: 'Hola, quiero instalar un punto de recarga para coche eléctrico.',
   },
   {
-    id: 'instalacion-rapida',
-    rating: '5.0',
-    title: 'Instalación Certificada',
+    id: 'bombeo',
+    rating: '',
+    title: 'Bombeo solar agrícola',
     description:
-      'Estructuras coplanares o inclinadas en aluminio anodizado, cableado solar UV y puesta en marcha en 1 día.',
-    priceFrom: '3.690 €',
-    image: '/src/assets/images/service_instalacao_solar_1796121538716.jpg',
-    imageAlt: 'Montadores especializados instalando paneles monocristalinos en cubierta',
-    whatsappMessage:
-      'Hola, quiero solicitar un estudio gratuito para instalar placas solares en casa.',
+      'Ideal para explotaciones agrícolas. Sustituimos el consumo eléctrico tradicional por energía solar, haciendo tu sistema de riego más rentable, autónomo y sostenible.',
+    priceFrom: '',
+    image: '/videos/olivar-bombeo.jpg',
+    imageAlt: 'Bombeo solar para riego en un olivar',
+    whatsappMessage: 'Hola, me interesa el bombeo solar para mi explotación agrícola.',
   },
   {
-    id: 'mantenimiento',
-    rating: '4.9',
-    title: 'Mantenimiento y Bombeo',
+    id: 'aerotermia',
+    rating: '',
+    title: 'Aerotermia y climatización eficiente',
     description:
-      'Limpieza técnica con agua osmotizada, termografía, revisión de inversores y bombeo solar agrícola.',
-    priceFrom: '180 €',
-    image: '/src/assets/images/service_manutencao_limpeza_1796121539115.jpg',
-    imageAlt: 'Técnico realizando mantenimiento y limpieza de paneles solares al amanecer',
-    whatsappMessage:
-      'Hola, necesito presupuesto para Mantenimiento de placas solares o Bombeo solar.',
+      'Instalamos sistemas de aerotermia y climatización que aprovechan la energía del aire para ofrecerte calefacción, refrigeración y agua caliente con el mínimo consumo.',
+    priceFrom: '',
+    image: '',
+    imageAlt: 'Aerotermia y climatización eficiente',
+    whatsappMessage: 'Hola, quiero información sobre aerotermia y climatización.',
   },
 ];
 

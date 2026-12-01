@@ -1,8 +1,16 @@
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/solarez';
+import { SolarezLogoStacked } from './SolarezLogo';
 
 export function Footer() {
   return (
     <footer className="bg-forest text-ink-light border-t border-line-dark py-14">
+      <div className="mx-auto max-w-3xl px-5 pb-14 mb-12 text-center border-b border-line-dark/70">
+        <SolarezLogoStacked />
+        <p className="mt-8 font-display text-xl sm:text-2xl font-bold leading-snug">
+          Deja de pagar más. Con energía solar, tus facturas bajan y el planeta gana.{' '}
+          <span className="text-gradient-solar">¡Haz el cambio con Solarez Energy!</span>
+        </p>
+      </div>
       <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div>
           <p className="font-display text-lg font-extrabold tracking-tight text-ink-light">
