@@ -8,6 +8,8 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesMarquee } from './components/ServicesMarquee';
 import { AboutSection } from './components/AboutSection';
+import { CinematicReveal } from './components/CinematicReveal';
+import { DemoNotice } from './components/DemoNotice';
 import { SolarDiscoverySection } from './components/SolarDiscoverySection';
 import { ServicesCarousel } from './components/ServicesCarousel';
 import {
@@ -65,12 +67,7 @@ export default function App() {
           Ir al contenido principal
         </a>
 
-        <div
-          role="note"
-          className="fixed bottom-5 left-5 z-40 max-w-[calc(100vw-11rem)] rounded-[16px] border border-white/15 bg-forest/85 px-3.5 py-2 text-[11px] leading-snug text-ink-light/90 backdrop-blur-md shadow-deep"
-        >
-          <strong className="text-lime">Propuesta de diseño</strong> · Web no oficial creada por Kaleu. Cifras y opiniones de ejemplo.
-        </div>
+        <DemoNotice />
         <SolarLoader />
         <Navbar />
 
@@ -78,6 +75,7 @@ export default function App() {
           <HeroSection />
           <ServicesMarquee />
           <AboutSection />
+          <CinematicReveal />
           <SolarDiscoverySection />
           <ServicesCarousel />
           <SavingsCalculator onApplyToContact={setCalculatorPrefill} />

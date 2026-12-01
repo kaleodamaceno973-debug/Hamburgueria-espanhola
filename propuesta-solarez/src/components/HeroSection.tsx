@@ -1,190 +1,266 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ShieldCheck, Sun, Zap } from 'lucide-react';
+import { ArrowDown, ShieldCheck, Sun, Zap } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/solarez';
-import { Hero3DScene } from './hero3d';
 import { MagneticButton } from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HERO_METRICS = [
+// Fotos del hero: crossfade con efecto Ken Burns
+const HERO_SLIDES = [
   {
-    id: 'saving',
-    target: -70,
-    prefix: '',
-    suffix: '%',
-    label: 'en tu factura de la luz',
-    icon: Zap,
+    src: '/src/assets/images/gallery_sobre_solarez_1796121538851.jpg',
+    alt: 'Huerto solar entre olivos de Jaén al atardecer',
+    origin: '70% 30%',
   },
   {
-    id: 'warranty',
-    target: 25,
-    prefix: '',
-    suffix: ' años',
-    label: 'de garantía en paneles',
-    icon: Sun,
-  },
-  {
-    id: 'certified',
-    target: 100,
-    prefix: '',
-    suffix: '%',
-    label: 'instalación certificada',
-    icon: ShieldCheck,
+    src: '/src/assets/images/hero_solar_architecture_1796121537428.jpg',
+    alt: 'Vivienda andaluza con placas solares en la cubierta al anochecer',
+    origin: '45% 55%',
   },
 ];
 
+const HERO_METRICS = [
+  { id: 'saving', target: -70, suffix: '%', label: 'en tu factura de la luz', icon: Zap },
+  { id: 'warranty', target: 25, suffix: ' años', label: 'de garantía en paneles', icon: Sun },
+  { id: 'certified', target: 100, suffix: '%', label: 'instalación certificada', icon: ShieldCheck },
+];
+
+// Polvo dorado flotando a contraluz (canvas 2D ligero)
+function useGoldenDust(canvasRef: React.RefObject<HTMLCanvasElement | null>, enabled: boolean) {
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !enabled) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = 0, h = 0, raf = 0, visible = true;
+    const N = window.innerWidth < 768 ? 45 : 90;
+    const parts = Array.from({ length: N }, () => ({
+      x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + 0.4,
+      vx: (Math.random() - 0.3) * 0.00025, vy: -(Math.random() * 0.0004 + 0.00012),
+      a: Math.random() * 0.6 + 0.2, t: Math.random() * Math.PI * 2,
+    }));
+    const resize = () => {
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    });
+    io.observe(canvas);
+    function draw() {
+      if (!visible) return;
+      ctx!.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.t += 0.02; p.x += p.vx; p.y += p.vy;
+        if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+        if (p.x > 1.02) p.x = -0.02;
+        const tw = 0.6 + Math.sin(p.t) * 0.4;
+        ctx!.beginPath();
+        ctx!.fillStyle = `rgba(255, 210, 140, ${p.a * tw})`;
+        ctx!.shadowColor = 'rgba(255, 190, 100, 0.9)';
+        ctx!.shadowBlur = 8;
+        ctx!.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        ctx!.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    raf = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
+  }, [canvasRef, enabled]);
+}
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const scrollProgressRef = useRef(0);
+  const dustRef = useRef<HTMLCanvasElement>(null);
   const metricRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  useGoldenDust(dustRef, !prefersReduced);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-          scrollProgressRef.current = self.progress;
-        },
+      const slides = gsap.utils.toArray<HTMLElement>('.hero-slide');
+      const imgs = gsap.utils.toArray<HTMLElement>('.hero-slide img');
+
+      if (prefersReduced) {
+        gsap.set(slides[0], { autoAlpha: 1 });
+        return;
+      }
+
+      // Crossfade + Ken Burns infinito
+      gsap.set(slides, { autoAlpha: 0 });
+      gsap.set(slides[0], { autoAlpha: 1 });
+      const loop = gsap.timeline({ repeat: -1 });
+      slides.forEach((slide, i) => {
+        const next = slides[(i + 1) % slides.length];
+        loop
+          .fromTo(imgs[i], { scale: 1.18 }, { scale: 1.02, duration: 8, ease: 'none' }, i * 7)
+          .to(next, { autoAlpha: 1, duration: 1.6, ease: 'power2.inOut' }, i * 7 + 6.2)
+          .to(slide, { autoAlpha: 0, duration: 1.6, ease: 'power2.inOut' }, i * 7 + 6.2);
       });
 
-      if (!prefersReduced) {
-        gsap.from('.hero-line-inner', {
-          yPercent: 110,
-          duration: 0.9,
-          stagger: 0.14,
-          ease: 'power3.out',
-          delay: 0.25,
-        });
-
-        gsap.from('.hero-fade', {
-          opacity: 0,
-          y: 20,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: 'power3.out',
-          delay: 0.45,
-        });
-
-        HERO_METRICS.forEach((metric, i) => {
-          const el = metricRefs.current[i];
-          if (!el) return;
-          const obj = { val: 0 };
-          gsap.to(obj, {
-            val: metric.target,
-            duration: 1.4,
-            delay: 0.6 + i * 0.12,
-            ease: 'power2.out',
-            onUpdate: () => {
-              el.textContent = `${metric.prefix}${Math.round(obj.val)}${metric.suffix}`;
-            },
+      // Entrada cinematográfica
+      const intro = gsap.timeline({ delay: 0.2 });
+      intro
+        .from('.hero-curtain', { scaleY: 1, duration: 1.4, ease: 'expo.inOut' })
+        .from('.hero-media', { scale: 1.25, filter: 'brightness(0.2)', duration: 2.2, ease: 'expo.out' }, 0.2)
+        .from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.9)
+        .from('.hero-line-inner', { yPercent: 115, rotate: 2, duration: 1.3, stagger: 0.12, ease: 'expo.out' }, 1.0)
+        .from('.hero-fade', { y: 26, opacity: 0, duration: 1, stagger: 0.1, ease: 'expo.out' }, 1.3)
+        .from('.hero-metric', { y: 40, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out' }, 1.5)
+        .add(() => {
+          HERO_METRICS.forEach((m, i) => {
+            const el = metricRefs.current[i];
+            if (!el) return;
+            const o = { v: 0 };
+            gsap.to(o, { v: m.target, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = `${Math.round(o.v)}${m.suffix}`; } });
           });
-        });
+        }, 1.6);
+
+      // Parallax con el ratón (solo punteros finos)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const qx = gsap.quickTo('.hero-media', 'x', { duration: 1.2, ease: 'power3' });
+        const qy = gsap.quickTo('.hero-media', 'y', { duration: 1.2, ease: 'power3' });
+        const qfx = gsap.quickTo('.hero-flare', 'x', { duration: 1.6, ease: 'power3' });
+        const qfy = gsap.quickTo('.hero-flare', 'y', { duration: 1.6, ease: 'power3' });
+        const onMove = (e: PointerEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          qx(nx * -24); qy(ny * -16); qfx(nx * 60); qfy(ny * 40);
+        };
+        section.addEventListener('pointermove', onMove);
       }
+
+      // Scroll: la imagen se acerca y oscurece, el texto sube
+      gsap.to('.hero-parallax', {
+        scale: 1.15, yPercent: 12, ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.to('.hero-content', {
+        yPercent: -25, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.to('.hero-vignette', {
+        opacity: 1, ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true },
+      });
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [prefersReduced]);
 
   return (
     <section
       ref={sectionRef}
       id="inicio"
-      className="relative min-h-[100svh] flex items-end pt-28 pb-12 sm:pb-16 overflow-hidden bg-forest"
+      className="relative min-h-[100svh] flex items-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-forest"
     >
-      <Hero3DScene scrollProgressRef={scrollProgressRef} />
+      {/* Fotos */}
+      <div className="hero-parallax absolute inset-0 z-0 will-change-transform">
+        <div className="hero-media absolute -inset-8 will-change-transform">
+          {HERO_SLIDES.map((s, i) => (
+            <div key={s.src} className="hero-slide absolute inset-0" style={{ opacity: i === 0 ? 1 : 0 }}>
+              <img
+                src={s.src}
+                alt={i === 0 ? s.alt : ''}
+                aria-hidden={i !== 0}
+                className="h-full w-full object-cover will-change-transform"
+                style={{ transformOrigin: s.origin }}
+                fetchPriority={i === 0 ? 'high' : 'low'}
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
 
-      <div
-        aria-hidden="true"
-        className="hero-grain pointer-events-none absolute inset-0 z-[2]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-forest via-forest/55 to-forest/20"
-      />
+      {/* Luz cinematográfica */}
+      <div aria-hidden="true" className="hero-flare pointer-events-none absolute z-[1] right-[-10%] top-[-15%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(255,196,110,0.55),rgba(255,150,60,0.18)_40%,transparent_70%)] mix-blend-screen" />
+      <div aria-hidden="true" className="hero-rays pointer-events-none absolute z-[1] inset-0 mix-blend-screen opacity-60" />
+      <canvas ref={dustRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] h-full w-full" />
 
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8">
+      {/* Gradientes para legibilidad */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-forest via-forest/45 to-forest/10" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-r from-forest/80 via-forest/25 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-40 bg-gradient-to-b from-forest/70 to-transparent" />
+      <div aria-hidden="true" className="hero-vignette pointer-events-none absolute inset-0 z-[3] bg-forest opacity-0" />
+      <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0 z-[3]" />
+      {/* Cortina de entrada */}
+      <div aria-hidden="true" className="hero-curtain pointer-events-none absolute inset-0 z-[4] origin-top bg-forest" style={{ transform: 'scaleY(0)' }} />
+
+      <div className="hero-content relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8">
         <div className="max-w-4xl">
-          <p className="hero-fade text-xs sm:text-sm font-medium text-lime mb-4">
-            Más de {COMPANY_INFO.installationsCount} hogares en {COMPANY_INFO.city} y Andalucía confían en nosotros
+          <p className="hero-eyebrow mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs sm:text-sm font-medium text-ink-light backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+            </span>
+            Energía solar en {COMPANY_INFO.city} y toda Andalucía
           </p>
 
-          <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.02] text-[clamp(2.4rem,5.6vw,4.9rem)] text-ink-light mb-6">
-            <span className="block overflow-hidden">
-              <span className="hero-line-inner block">
-                Energía solar real
-              </span>
+          <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.98] text-[clamp(2.7rem,7vw,6.2rem)] text-ink-light mb-6 drop-shadow-[0_10px_40px_rgba(0,0,0,0.35)]">
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="hero-line-inner block">El sol de Jaén,</span>
             </span>
-            <span className="block overflow-hidden">
-              <span className="hero-line-inner block text-gradient-solar">
-                para vuestro hogar.
-              </span>
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="hero-line-inner block text-gradient-solar">trabajando para vosotros.</span>
             </span>
           </h1>
 
-          <p className="hero-fade text-base sm:text-lg text-ink-light-muted leading-relaxed max-w-2xl mb-8">
-            Instalad placas solares de autoconsumo en {COMPANY_INFO.city} con equipo
-            propio, tramitación integral de IBI e IRPF y compensación de excedentes.
+          <p className="hero-fade text-base sm:text-lg text-ink-light/85 leading-relaxed max-w-2xl mb-8">
+            Placas solares de autoconsumo con equipo propio, tramitación de ayudas de IBI e IRPF y
+            compensación de excedentes. Reducid vuestra factura de la luz desde el primer mes.
           </p>
 
-          <div className="hero-fade flex flex-wrap items-center gap-4 mb-12">
-            <MagneticButton
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="primary"
-            >
+          <div className="hero-fade flex flex-wrap items-center gap-3 sm:gap-4 mb-10 sm:mb-12">
+            <MagneticButton href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" variant="primary">
               Estudio gratuito por WhatsApp
             </MagneticButton>
-
             <MagneticButton href="#calculadora" variant="secondary">
               Calcular vuestro ahorro
             </MagneticButton>
           </div>
         </div>
 
-        <div className="hero-fade grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-4xl">
           {HERO_METRICS.map((metric, idx) => {
             const Icon = metric.icon;
             return (
-              <div
-                key={metric.id}
-                className="glass-dark rounded-[22px] px-5 py-4 flex items-center gap-4 shadow-deep"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime/15 text-lime">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+              <div key={metric.id} className="hero-metric glass-dark rounded-[18px] sm:rounded-[22px] px-3 py-3 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 shadow-deep">
+                <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-amber/20 text-amber">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <span
-                    ref={(el) => {
-                      metricRefs.current[idx] = el;
-                    }}
-                    className="font-display text-2xl font-bold tabular-nums text-ink-light block leading-tight"
+                    ref={(el) => { metricRefs.current[idx] = el; }}
+                    className="font-display text-lg sm:text-2xl font-bold tabular-nums text-ink-light block leading-tight whitespace-nowrap"
                   >
-                    {metric.prefix}
-                    {metric.target}
-                    {metric.suffix}
+                    {metric.target}{metric.suffix}
                   </span>
-                  <span className="text-xs text-ink-light-muted">
-                    {metric.label}
-                  </span>
+                  <span className="text-[11px] sm:text-xs text-ink-light-muted leading-tight block">{metric.label}</span>
                 </div>
               </div>
             );
           })}
         </div>
       </div>
+
+      <a href="#quienes-somos" aria-label="Bajar" className="hidden md:flex absolute z-10 bottom-8 right-8 h-12 w-12 items-center justify-center rounded-full border border-white/25 text-ink-light backdrop-blur-md hover:bg-white/10 transition-colors">
+        <ArrowDown className="h-5 w-5 animate-bounce" aria-hidden="true" />
+      </a>
     </section>
   );
 }

@@ -291,7 +291,7 @@ export function ContactSection({ prefillData }: ContactSectionProps) {
                 </div>
 
                 <MagneticButton type="submit" variant="primary" className="w-full">
-                  Enviar y abrir estudio gratuito en WhatsApp
+                  Enviar por WhatsApp
                 </MagneticButton>
 
                 {submittedUrl && (

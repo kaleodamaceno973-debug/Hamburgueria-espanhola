@@ -1,0 +1,26 @@
+import { useState } from 'react';
+import { X } from 'lucide-react';
+
+/** Aviso de que es una propuesta de diseño (no la web oficial). Se puede cerrar. */
+export function DemoNotice() {
+  const [open, setOpen] = useState(true);
+  if (!open) return null;
+  return (
+    <div
+      role="note"
+      className="fixed bottom-5 left-5 z-40 flex max-w-[calc(100vw-12.5rem)] items-start gap-2 rounded-[14px] border border-white/15 bg-forest/90 py-2 pl-3 pr-2 text-[10.5px] leading-snug text-ink-light/90 backdrop-blur-md shadow-deep sm:max-w-xs sm:text-[11px]"
+    >
+      <span>
+        <strong className="text-lime">Propuesta de diseño</strong> · Web no oficial creada por Kaleu. Cifras y opiniones de ejemplo.
+      </span>
+      <button
+        type="button"
+        onClick={() => setOpen(false)}
+        aria-label="Cerrar aviso"
+        className="-mr-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-ink-light/70 hover:bg-white/10 hover:text-ink-light"
+      >
+        <X className="h-3.5 w-3.5" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}

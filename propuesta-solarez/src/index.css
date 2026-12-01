@@ -146,3 +146,12 @@
 
 /* Evita scroll horizontal (marquee girado) */
 main { overflow-x: hidden; overflow-x: clip; }
+
+/* Rayos de luz giratorios del hero */
+.hero-rays {
+  background: conic-gradient(from 200deg at 85% 5%, transparent 0deg, rgba(255, 200, 120, 0.16) 8deg, transparent 16deg, rgba(255, 200, 120, 0.1) 26deg, transparent 34deg, rgba(255, 200, 120, 0.14) 46deg, transparent 56deg);
+  animation: hero-rays 18s ease-in-out infinite alternate;
+  transform-origin: 85% 5%;
+}
+@keyframes hero-rays { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-rays { animation: none; } }

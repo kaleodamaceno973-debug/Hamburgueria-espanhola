@@ -171,9 +171,9 @@ export function SolarDiscoverySection() {
               >
                 <defs>
                   <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0f3527" />
-                    <stop offset="65%" stopColor="#1c5c43" />
-                    <stop offset="100%" stopColor="#2e7b56" />
+                    <stop offset="0%" stopColor="#1d6fa3" />
+                    <stop offset="60%" stopColor="#7fc6ea" />
+                    <stop offset="100%" stopColor="#ffd9a0" />
                   </linearGradient>
                   <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stopColor="#ffb547" stopOpacity="0.95" />
@@ -216,10 +216,10 @@ export function SolarDiscoverySection() {
                 {/* Distant hills */}
                 <path
                   d="M0 305 Q160 250 320 295 T640 285 L640 390 L0 390 Z"
-                  fill="#0b281e"
+                  fill="#1f5a3c"
                 />
                 {/* Ground */}
-                <rect x="0" y="325" width="640" height="65" fill="#08231a" />
+                <rect x="0" y="325" width="640" height="65" fill="#174a32" />
 
                 {/* Dashed sun rays striking panels */}
                 <g
@@ -243,15 +243,15 @@ export function SolarDiscoverySection() {
                     width="245"
                     height="113"
                     rx="4"
-                    fill="#143d2e"
-                    stroke="#285e49"
+                    fill="#efe9de"
+                    stroke="#d8cfbf"
                     strokeWidth="2"
                   />
                   {/* Pitched Roof */}
                   <polygon
                     points="126,214 268,132 410,214"
-                    fill="#0d2b20"
-                    stroke="#33735a"
+                    fill="#2b3140"
+                    stroke="#1d222d"
                     strokeWidth="2"
                   />
 
@@ -270,8 +270,8 @@ export function SolarDiscoverySection() {
                           points={`${px},${py} ${px + 32},${py + 18} ${
                             px + 18
                           },${py + 28} ${px - 14},${py + 10}`}
-                          fill="#081c16"
-                          stroke="#86e05b"
+                          fill="#1b3f8c"
+                          stroke="#b9cdf5"
                           strokeWidth="1.6"
                         />
                       </g>
@@ -285,8 +285,8 @@ export function SolarDiscoverySection() {
                     width="36"
                     height="60"
                     rx="3"
-                    fill="#0a2219"
-                    stroke="#2c634e"
+                    fill="#5b3a26"
+                    stroke="#3f2819"
                     strokeWidth="1.5"
                   />
 
@@ -298,9 +298,9 @@ export function SolarDiscoverySection() {
                       width="48"
                       height="38"
                       rx="4"
-                      fill={windowsT > 0.1 ? '#ffb547' : '#0b2119'}
+                      fill={windowsT > 0.1 ? '#ffb547' : '#33414a'}
                       fillOpacity={0.25 + windowsT * 0.75}
-                      stroke="#397860"
+                      stroke="#c9bfae"
                       strokeWidth="2"
                     />
                     <rect
@@ -309,9 +309,9 @@ export function SolarDiscoverySection() {
                       width="48"
                       height="38"
                       rx="4"
-                      fill={windowsT > 0.1 ? '#ffb547' : '#0b2119'}
+                      fill={windowsT > 0.1 ? '#ffb547' : '#33414a'}
                       fillOpacity={0.25 + windowsT * 0.75}
-                      stroke="#397860"
+                      stroke="#c9bfae"
                       strokeWidth="2"
                     />
                   </g>
