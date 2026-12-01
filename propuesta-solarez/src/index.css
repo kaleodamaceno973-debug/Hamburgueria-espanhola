@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --forest-deep: 160 63% 8%;
+  --forest-mid: 158 56% 13%;
+  --forest-elevated: 158 46% 17%;
+  --lime: 101 69% 62%;
+  --lime-hover: 101 69% 54%;
+  --amber: 36 100% 64%;
+  --cream: 84 22% 95%;
+  --cream-card: 84 20% 98%;
+  --ink-dark: 160 60% 9%;
+  --ink-dark-muted: 160 22% 34%;
+  --ink-light: 84 22% 96%;
+  --ink-light-muted: 156 18% 74%;
+  --border-dark: 158 36% 22%;
+  --border-light: 158 16% 84%;
+  --danger: 0 78% 58%;
+}
+
+@theme {
+  --color-forest: hsl(var(--forest-deep));
+  --color-forest-mid: hsl(var(--forest-mid));
+  --color-forest-elevated: hsl(var(--forest-elevated));
+  --color-lime: hsl(var(--lime));
+  --color-lime-hover: hsl(var(--lime-hover));
+  --color-amber: hsl(var(--amber));
+  --color-cream: hsl(var(--cream));
+  --color-cream-card: hsl(var(--cream-card));
+  --color-ink-dark: hsl(var(--ink-dark));
+  --color-ink-dark-muted: hsl(var(--ink-dark-muted));
+  --color-ink-light: hsl(var(--ink-light));
+  --color-ink-light-muted: hsl(var(--ink-light-muted));
+  --color-line-dark: hsl(var(--border-dark));
+  --color-line-light: hsl(var(--border-light));
+  --color-danger: hsl(var(--danger));
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: hsl(var(--forest-deep));
+    color: hsl(var(--ink-light));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: hsl(var(--forest-deep));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: hsl(var(--lime));
+    color: hsl(var(--ink-dark));
+  }
+}
+
+.text-gradient-solar {
+  background-image: linear-gradient(
+    115deg,
+    hsl(var(--lime)) 0%,
+    hsl(var(--amber)) 55%,
+    hsl(var(--lime)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-solar-light {
+  background-image: linear-gradient(
+    115deg,
+    hsl(var(--forest-mid)) 0%,
+    hsl(132 58% 34%) 48%,
+    hsl(30 92% 44%) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.glass-dark {
+  background: hsla(160, 63%, 8%, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid hsla(84, 22%, 96%, 0.14);
+}
+
+.shadow-deep {
+  box-shadow: 0 24px 60px -18px hsla(160, 70%, 3%, 0.45);
+}
+
+.shadow-soft-light {
+  box-shadow: 0 20px 50px -18px hsla(160, 45%, 10%, 0.12);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee-infinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-infinite 36s linear infinite;
+}
+
+.pause-on-hover:hover .animate-marquee-slow,
+.pause-on-hover:focus-within .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow {
+    animation: none;
+  }
+}
+
+/* Evita scroll horizontal (marquee girado) */
+main { overflow-x: hidden; overflow-x: clip; }
