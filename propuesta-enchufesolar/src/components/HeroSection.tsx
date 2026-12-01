@@ -14,7 +14,7 @@ const isSmall = typeof window !== 'undefined' && window.innerWidth < 768;
 const HERO_SLIDES = [
   { src: isSmall ? '/videos/villa-piscina-m.mp4' : '/videos/villa-piscina.mp4', poster: '/videos/villa-piscina.jpg', label: 'Villa con autoconsumo' },
   { src: '/videos/instaladores-tejado.mp4', poster: '/videos/instaladores-tejado.jpg', label: 'Montaje con equipo propio' },
-  { src: '/videos/olivar-bombeo.mp4', poster: '/videos/olivar-bombeo.jpg', label: 'Bombeo solar en olivar' },
+  { src: '/videos/bateria-inversor.mp4', poster: '/videos/bateria-inversor.jpg', label: 'Almacenamiento con baterías' },
   { src: '/videos/cargador-ve.mp4', poster: '/videos/cargador-ve.jpg', label: 'Recarga solar del coche' },
 ];
 const SLIDE_SECONDS = 6;
@@ -217,7 +217,7 @@ export function HeroSection() {
       </div>
 
       {/* Luz cinematográfica */}
-      <div aria-hidden="true" className="hero-flare pointer-events-none absolute z-[1] right-[-10%] top-[-15%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(255,150,70,0.5),rgba(134,224,91,0.16)_40%,transparent_70%)] mix-blend-screen" />
+      <div aria-hidden="true" className="hero-flare pointer-events-none absolute z-[1] right-[-10%] top-[-15%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(circle,rgba(255,150,70,0.5),rgba(255,102,34,0.16)_40%,transparent_70%)] mix-blend-screen" />
       <div aria-hidden="true" className="hero-rays pointer-events-none absolute z-[1] inset-0 mix-blend-screen opacity-60" />
       <canvas ref={dustRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] h-full w-full" />
 
@@ -237,26 +237,26 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
             </span>
-            Sede en {COMPANY_INFO.city} (Córdoba) · Delegaciones en toda España
+            Multiplica tu rentabilidad · Delegaciones en {COMPANY_INFO.city}
           </p>
 
           <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.98] text-[clamp(2.4rem,6.2vw,5.6rem)] text-ink-light mb-6 drop-shadow-[0_10px_40px_rgba(0,0,0,0.35)]">
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line-inner block text-ink-light/90">Energía solar real</span>
+              <span className="hero-line-inner block text-ink-light/90">Fotovoltaica +</span>
             </span>
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line-inner block text-gradient-solar">para vuestro hogar.</span>
+              <span className="hero-line-inner block text-gradient-solar">Almacenamiento.</span>
             </span>
           </h1>
 
           <p className="hero-fade text-base sm:text-lg text-ink-light/85 leading-relaxed max-w-2xl mb-8">
-            Placas solares de autoconsumo con equipo propio, baterías, cargadores para coche eléctrico
-            y tramitación integral de IBI, IRPF y compensación de excedentes.
+            Toma el control total de tu energía con una gestión inteligente sin precedentes.{' '}
+            <strong className="text-ink-light font-semibold">Maximiza el retorno de tu inversión día y noche.</strong>
           </p>
 
           <div className="hero-fade flex flex-wrap items-center gap-3 sm:gap-4 mb-10 sm:mb-12">
             <MagneticButton href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" variant="primary">
-              Estudio gratuito por WhatsApp
+              Quiero más información
             </MagneticButton>
             <MagneticButton href="#calculadora" variant="secondary">
               Calcular vuestro ahorro

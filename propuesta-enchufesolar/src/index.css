@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Paleta de la referencia EnchufeSolar: verde bosque + verde enchufe + ámbar solar */
-  --forest-deep: 160 63% 8%;
-  --forest-mid: 158 56% 13%;
-  --forest-elevated: 158 46% 17%;
-  --lime: 101 69% 62%;
-  --lime-hover: 101 69% 54%;
-  --amber: 36 100% 64%;
-  --cream: 84 22% 95%;
-  --cream-card: 84 20% 98%;
-  --ink-dark: 160 60% 9%;
-  --ink-dark-muted: 160 22% 34%;
-  --ink-light: 84 22% 96%;
-  --ink-light-muted: 156 18% 74%;
-  --border-dark: 158 36% 22%;
-  --border-light: 158 16% 84%;
+  /* Marca EnchufeSolar: grafito + naranja enchufe (#ff6622) + dorado (#d28f00) + gris del logo */
+  --forest-deep: 220 6% 7%;
+  --forest-mid: 220 5% 11%;
+  --forest-elevated: 220 4% 15%;
+  --lime: 19 100% 57%;
+  --lime-hover: 19 100% 63%;
+  --amber: 40 100% 45%;
+  --cream: 0 0% 96%;
+  --cream-card: 0 0% 100%;
+  --ink-dark: 220 8% 16%;
+  --ink-dark-muted: 0 0% 40%;
+  --ink-light: 0 0% 96%;
+  --ink-light-muted: 300 2% 70%;
+  --border-dark: 220 4% 20%;
+  --border-light: 0 0% 86%;
   --danger: 0 78% 58%;
 }
 
@@ -74,8 +74,8 @@
   background-image: linear-gradient(
     115deg,
     hsl(var(--lime)) 0%,
-    hsl(var(--amber)) 55%,
-    hsl(var(--lime)) 100%
+    hsl(30 100% 55%) 50%,
+    hsl(var(--amber)) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -85,9 +85,9 @@
 .text-gradient-solar-light {
   background-image: linear-gradient(
     115deg,
-    hsl(var(--forest-mid)) 0%,
-    hsl(132 58% 34%) 48%,
-    hsl(30 92% 44%) 100%
+    hsl(19 100% 50%) 0%,
+    hsl(28 100% 48%) 55%,
+    hsl(40 100% 40%) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -99,7 +99,7 @@
 }
 
 .glass-dark {
-  background: hsla(160, 63%, 8%, 0.56);
+  background: hsla(220, 6%, 6%, 0.58);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid hsla(84, 22%, 96%, 0.14);

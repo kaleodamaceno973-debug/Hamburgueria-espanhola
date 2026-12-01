@@ -35,7 +35,7 @@ export function DemoNotice() {
       className="fixed bottom-5 left-5 z-40 flex max-w-[calc(100vw-12.5rem)] items-start gap-2 rounded-[14px] border border-white/15 bg-forest/90 py-2 pl-3 pr-2 text-[10.5px] leading-snug text-ink-light/90 backdrop-blur-md shadow-deep sm:max-w-xs sm:text-[11px]"
     >
       <span>
-        <strong className="text-lime">Propuesta de diseño</strong> · Web no oficial creada por Kaleu para EnchufeSolar. Vídeos, cifras y opiniones de ejemplo.
+        <strong className="text-lime">Propuesta de diseño</strong> · Web no oficial creada por Kaleu para EnchufeSolar. Fotos y textos de su web; vídeos, cifras y opiniones de ejemplo.
       </span>
       <button
         type="button"

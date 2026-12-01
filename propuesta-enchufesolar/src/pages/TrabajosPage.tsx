@@ -427,7 +427,7 @@ export function TrabajosPage() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-ink-light/80">Estudio gratuito y sin compromiso. Os respondemos por WhatsApp en el día.</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center gap-2 rounded-full bg-lime px-8 font-display text-base font-bold text-ink-dark shadow-[0_18px_40px_-12px_rgba(134,224,91,0.6)] transition-transform hover:scale-105">
+            <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[56px] items-center gap-2 rounded-full bg-lime px-8 font-display text-base font-bold text-ink-dark shadow-[0_18px_40px_-12px_rgba(255,102,34,0.6)] transition-transform hover:scale-105">
               Pedir estudio gratuito <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
             </a>
             <a href="/#calculadora" className="inline-flex min-h-[56px] items-center gap-2 rounded-full border border-white/30 px-7 font-display text-base font-semibold text-white hover:bg-white/10">

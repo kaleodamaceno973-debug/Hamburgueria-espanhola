@@ -179,13 +179,13 @@ export function SolarDiscoverySection() {
                     <stop offset="100%" stopColor="#ffd9a0" />
                   </linearGradient>
                   <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#ffb547" stopOpacity="0.95" />
-                    <stop offset="50%" stopColor="#ffb547" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#ffb547" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#f0a512" stopOpacity="0.95" />
+                    <stop offset="50%" stopColor="#f0a512" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="#f0a512" stopOpacity="0" />
                   </radialGradient>
                   <linearGradient id="energyLine" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#ffb547" />
-                    <stop offset="100%" stopColor="#86e05b" />
+                    <stop offset="0%" stopColor="#f0a512" />
+                    <stop offset="100%" stopColor="#ff6622" />
                   </linearGradient>
                 </defs>
 
@@ -213,7 +213,7 @@ export function SolarDiscoverySection() {
                 {/* Rising Sun + Halo */}
                 <g transform={`translate(${sunX}, ${sunY})`} opacity={0.3 + dawnT * 0.7}>
                   <circle cx="0" cy="0" r="56" fill="url(#sunGlow)" />
-                  <circle cx="0" cy="0" r="21" fill="#ffb547" />
+                  <circle cx="0" cy="0" r="21" fill="#f0a512" />
                 </g>
 
                 {/* Distant hills */}
@@ -226,7 +226,7 @@ export function SolarDiscoverySection() {
 
                 {/* Dashed sun rays striking panels */}
                 <g
-                  stroke="#ffb547"
+                  stroke="#f0a512"
                   strokeWidth="2"
                   strokeDasharray="6 6"
                   strokeLinecap="round"
@@ -310,7 +310,7 @@ export function SolarDiscoverySection() {
                       width="48"
                       height="38"
                       rx="4"
-                      fill={windowsT > 0.1 ? '#ffb547' : '#33414a'}
+                      fill={windowsT > 0.1 ? '#f0a512' : '#33414a'}
                       fillOpacity={0.25 + windowsT * 0.75}
                       stroke="#c9bfae"
                       strokeWidth="2"
@@ -321,7 +321,7 @@ export function SolarDiscoverySection() {
                       width="48"
                       height="38"
                       rx="4"
-                      fill={windowsT > 0.1 ? '#ffb547' : '#33414a'}
+                      fill={windowsT > 0.1 ? '#f0a512' : '#33414a'}
                       fillOpacity={0.25 + windowsT * 0.75}
                       stroke="#c9bfae"
                       strokeWidth="2"
@@ -355,7 +355,7 @@ export function SolarDiscoverySection() {
                     width="44"
                     height="56"
                     rx="7"
-                    fill="#0f3527"
+                    fill="#17181c"
                     stroke="#6b4a2e"
                     strokeWidth="2"
                   />
@@ -363,14 +363,14 @@ export function SolarDiscoverySection() {
                     cx="22"
                     cy="20"
                     r="5"
-                    fill={inverterLedOn ? '#86e05b' : '#3a3a3d'}
+                    fill={inverterLedOn ? '#ff6622' : '#3a3a3d'}
                   />
                   <line
                     x1="12"
                     y1="36"
                     x2="32"
                     y2="36"
-                    stroke="#86e05b"
+                    stroke="#ff6622"
                     strokeOpacity={inverterLedOn ? 0.85 : 0.2}
                     strokeWidth="2"
                   />
@@ -392,7 +392,7 @@ export function SolarDiscoverySection() {
                   y1="284"
                   x2="504"
                   y2="284"
-                  stroke={batteryT > 0.02 ? '#86e05b' : '#3a3a3d'}
+                  stroke={batteryT > 0.02 ? '#ff6622' : '#3a3a3d'}
                   strokeWidth="3"
                 />
 
@@ -410,7 +410,7 @@ export function SolarDiscoverySection() {
                     width="52"
                     height="82"
                     rx="8"
-                    fill="#0f3527"
+                    fill="#17181c"
                     stroke="#6b4a2e"
                     strokeWidth="2"
                   />
@@ -427,7 +427,7 @@ export function SolarDiscoverySection() {
                     x="26"
                     y="48"
                     textAnchor="middle"
-                    fill={batteryPct > 45 ? '#08231a' : '#f4f6f1'}
+                    fill={batteryPct > 45 ? '#101114' : '#f4f6f1'}
                     fontSize="13"
                     fontWeight="700"
                     fontFamily="Sora, sans-serif"
@@ -452,9 +452,9 @@ export function SolarDiscoverySection() {
                     width="212"
                     height="66"
                     rx="14"
-                    fill="#08231a"
+                    fill="#101114"
                     fillOpacity="0.82"
-                    stroke="#86e05b"
+                    stroke="#ff6622"
                     strokeOpacity="0.35"
                   />
                   <text
@@ -469,7 +469,7 @@ export function SolarDiscoverySection() {
                   <text
                     x="16"
                     y="50"
-                    fill="#86e05b"
+                    fill="#ff6622"
                     fontSize="24"
                     fontWeight="700"
                     fontFamily="Sora, sans-serif"

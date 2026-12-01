@@ -1,3 +1,5 @@
+import { SecuritySection } from './components/SecuritySection';
+import { NewsSection } from './components/NewsSection';
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import Lenis from 'lenis';
@@ -95,10 +97,12 @@ export default function App() {
           <CinematicReveal />
           <SolarDiscoverySection />
           <ServicesCarousel />
+          <SecuritySection />
           <SavingsCalculator onApplyToContact={setCalculatorPrefill} />
           <ProcessSection />
           <ProjectsGallery />
           <TestimonialsMarquee />
+          <NewsSection />
           <FaqSection />
           <ContactSection prefillData={calculatorPrefill} />
         </main>

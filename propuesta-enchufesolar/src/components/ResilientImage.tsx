@@ -32,7 +32,7 @@ export function ResilientImage({
           <path
             d="M12 66L36 30H86L62 66H12Z"
             fill="hsl(160 63% 8%)"
-            stroke="hsl(101 69% 62%)"
+            stroke="hsl(19 100% 57%)"
             strokeWidth="2"
           />
           <path

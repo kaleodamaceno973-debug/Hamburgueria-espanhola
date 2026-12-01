@@ -7,8 +7,8 @@ export function Footer() {
       <div className="mx-auto max-w-3xl px-5 pb-14 mb-12 text-center border-b border-line-dark/70">
         <SolarezLogoStacked />
         <p className="mt-8 font-display text-xl sm:text-2xl font-bold leading-snug">
-          Enchufa tu casa al sol: produce tu propia energía y{' '}
-          <span className="text-gradient-solar">deja de depender de la factura.</span>
+          Te ayudamos a dar un paso más hacia un consumo energético{' '}
+          <span className="text-gradient-solar">más económico, limpio y eficiente.</span>
         </p>
       </div>
       <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ABOUT_IMAGES, COMPANY_INFO, DIFFERENTIALS, getWhatsAppUrl } from '../data/solarez';
+import { ABOUT_IMAGES, COMPANY_INFO, DELEGACIONES, DIFFERENTIALS, getWhatsAppUrl } from '../data/solarez';
 import { ResilientImage } from './ResilientImage';
 import { MagneticButton } from './MagneticButton';
 
@@ -129,24 +129,30 @@ export function AboutSection() {
 
           <div className="lg:col-span-6 lg:pl-6">
             <p className="text-xs sm:text-sm font-semibold text-forest-mid mb-3">
-              Quiénes somos
+              Tu aliado energético 360º
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2rem,3.8vw,3.3rem)] leading-[1.06] text-ink-dark mb-6">
-              Ingeniería solar cercana,{' '}
+              Gestión inteligente,{' '}
               <span className="text-gradient-solar-light">
-                sin intermediarios.
+                impacto real.
               </span>
             </h2>
             <div className="space-y-4 text-base sm:text-lg text-ink-dark-muted leading-relaxed mb-8">
               <p>
-                En <strong className="text-ink-dark font-semibold">EnchufeSolar</strong> ayudamos a familias,
-                comunidades y empresas de Lucena, Córdoba y toda España a producir su propia electricidad
-                con placas solares de primeras marcas.
+                Pide tu estudio gratuito: analizamos tu consumo y te ofrecemos una propuesta con{' '}
+                <strong className="text-ink-dark font-semibold">soluciones energéticas a medida</strong>, combinando
+                autoconsumo, asesoría energética, optimización y seguimiento para reducir costes y ganar control.
+                Nos encargamos de todo el proceso, de principio a fin.
               </p>
-              <p>
-                Nuestro equipo se encarga de todo: estudio, instalación limpia, baterías, puntos de recarga,
-                aerotermia, gestión de subvenciones, IBI, IRPF y mantenimiento con SolarSafe.
-              </p>
+              <p>Estamos presentes en toda España a través de nuestras delegaciones:</p>
+              <ul className="flex flex-wrap gap-2 pt-1" aria-label="Delegaciones">
+                {DELEGACIONES.map((d) => (
+                  <li key={d} className="inline-flex items-center gap-1.5 rounded-full border border-line-light bg-cream-card px-3.5 py-1.5 text-sm font-semibold text-ink-dark">
+                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-lime" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <MagneticButton

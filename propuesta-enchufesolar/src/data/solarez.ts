@@ -1,5 +1,6 @@
 export interface SolarServiceCard {
   id: string;
+  subbrand?: string;
   rating: string;
   title: string;
   description: string;
@@ -47,16 +48,16 @@ export interface FaqItem {
 
 export const COMPANY_INFO = {
   name: 'EnchufeSolar',
-  city: 'Lucena',
-  region: 'Córdoba, Andalucía y toda España',
-  address: 'Sede central en Lucena (Córdoba) · Delegaciones en España',
+  city: 'toda España',
+  region: 'Andalucía, Castilla y León, A Coruña, Norte y Valencia',
+  address: 'Delegaciones en Andalucía, Castilla y León, A Coruña, Norte y Valencia',
   hours: 'Lunes a viernes: 9:00h - 14:00h / 17:00h - 20:00h',
   // Pendiente de los datos reales de la empresa
   email: '',
   phoneDisplay: '',
   phoneHref: '',
   whatsappNumber: '',
-  yearsExperience: '10',
+  yearsExperience: '15',
   installationsCount: '1.450',
   warrantyYears: '25',
 } as const;
@@ -67,7 +68,7 @@ export const HAS_WHATSAPP = COMPANY_INFO.whatsappNumber.length > 0;
 export function getWhatsAppUrl(message?: string): string {
   if (!HAS_WHATSAPP) return '#contacto';
   const defaultMessage =
-    'Hola, me gustaría solicitar un estudio gratuito de placas solares con EnchufeSolar.';
+    'Hola, quiero más información y un estudio gratuito con EnchufeSolar.';
   const encoded = encodeURIComponent(message ?? defaultMessage);
   return `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encoded}`;
 }
@@ -78,159 +79,131 @@ export const HERO_FALLBACK_IMAGE = {
 };
 
 export const MARQUEE_SERVICES = [
-  'Autoconsumo Residencial',
-  'Autoconsumo Compartido y PPA',
-  'Naves Industriales y Pymes',
-  'Baterías Inteligentes',
-  'Aerotermia y Eficiencia',
-  'Cargadores Coche Eléctrico',
-  'Subvenciones IBI e IRPF',
-  'Compensación de Excedentes',
-  'Programa SolarSafe 24/7',
+  'solarhome',
+  'solarbusiness',
+  'solarPPA',
+  'clubsolar',
+  'solarstorage',
+  'solarsafe',
+  'inmoVE',
+  'energymanager',
+  'ecoheat',
 ];
 
+export const DELEGACIONES = ['Andalucía', 'Castilla y León', 'A Coruña', 'Norte', 'Valencia'];
+
 export const ABOUT_IMAGES = [
-  {
-    src: '/src/assets/images/service_projeto_fotovoltaico_1796121536331.jpg',
-    alt: 'Ingeniería solar diseñando proyecto de autoconsumo sobre cubierta en Lucena',
-  },
-  {
-    src: '/src/assets/images/service_instalacao_solar_1796121538716.jpg',
-    alt: 'Equipo propio de montadores instalando placas solares con seguridad certificada',
-  },
-  {
-    src: '/src/assets/images/service_homologacao_tecnica_1796121537883.jpg',
-    alt: 'Cuadro de protecciones e inversor fotovoltaico legalizado',
-  },
+  { src: '/img/industrial.jpg', alt: 'Cubierta industrial con autoconsumo fotovoltaico de EnchufeSolar' },
+  { src: '/img/almacenamiento.jpg', alt: 'Baterías solarstorage BUSINESS instaladas por EnchufeSolar' },
+  { src: '/img/mantenimiento.jpg', alt: 'Técnico de EnchufeSolar realizando mantenimiento de placas solares' },
 ];
 
 export const DIFFERENTIALS: DifferentialItem[] = [
-  {
-    id: 'equipo',
-    metric: '100% Propio',
-    title: 'Equipo técnico en plantilla',
-    description:
-      'Sin subcontratas ni intermediarios: nuestros ingenieros y montadores responden de principio a fin.',
-  },
-  {
-    id: 'rapidez',
-    metric: '1 Día',
-    title: 'Instalación residencial rápida',
-    description:
-      'Montaje limpio en viviendas unifamiliares en una sola jornada con acabado arquitectónico impecable.',
-  },
-  {
-    id: 'subvenciones',
-    metric: 'IBI + IRPF',
-    title: 'Gestionamos vuestras ayudas',
-    description:
-      'Tramitamos bonificaciones de IBI, deducciones de IRPF, legalización y compensación de excedentes.',
-  },
-  {
-    id: 'financiacion',
-    metric: 'A medida',
-    title: 'Financiación flexible',
-    description:
-      'Cuotas adaptadas para que el ahorro mensual en la factura de la luz pague vuestra instalación.',
-  },
+  { id: 'viabilidad', metric: 'Estudio', title: 'Estudio de viabilidad', description: 'Elaboramos la mejor propuesta posible para adaptarnos a tus necesidades.' },
+  { id: 'financiacion', metric: 'Ayudas', title: 'Financiación y subvenciones', description: 'Gestionamos tu solicitud de ayuda para poner placas solares y conseguimos la mejor financiación.' },
+  { id: 'tramites', metric: '100% legal', title: 'Instalación y trámites legales', description: 'Completamos el proceso para que tu instalación esté totalmente legalizada.' },
+  { id: 'garantia', metric: '+15 años', title: 'Garantía profesional', description: 'Combinamos la experiencia de más de 15 años en el sector con materiales de primera calidad.' },
 ];
 
 export const SERVICES_CAROUSEL: SolarServiceCard[] = [
   {
+    id: 'industrial',
+    subbrand: 'solarbusiness',
+    rating: '',
+    title: 'Autoconsumo industrial',
+    description: 'Reduce los gastos de tu empresa. Los paneles solares son la herramienta perfecta para mantener la competitividad de tu negocio.',
+    priceFrom: '',
+    image: '/img/industrial.jpg',
+    imageAlt: 'Cubierta industrial con paneles solares',
+    whatsappMessage: 'Hola, quiero información sobre autoconsumo industrial (solarbusiness).',
+  },
+  {
     id: 'residencial',
+    subbrand: 'solarhome',
     rating: '',
-    title: 'Autoconsumo Residencial',
-    description:
-      'Placas solares de alta eficiencia para chalets y viviendas. Bajad vuestra factura de la luz desde el primer día.',
+    title: 'Autoconsumo residencial',
+    description: 'Genera tu propia energía gracias al autoconsumo solar fotovoltaico. Instala placas solares y comienza a ahorrar en tu factura de la luz.',
     priceFrom: '',
-    image: '/src/assets/images/hero_solar_architecture_1796121537428.jpg',
-    imageAlt: 'Instalación de placas solares en vivienda unifamiliar al atardecer',
-    whatsappMessage:
-      'Hola, quiero un estudio gratuito para Autoconsumo Residencial con EnchufeSolar.',
+    image: '/img/residencial.jpg',
+    imageAlt: 'Tejado de vivienda con placas solares',
+    whatsappMessage: 'Hola, quiero información sobre autoconsumo residencial (solarhome).',
   },
   {
-    id: 'empresas',
+    id: 'ppa',
+    subbrand: 'solarPPA',
     rating: '',
-    title: 'Empresas y Naves Industriales',
-    description:
-      'Sistemas fotovoltaicos de media y alta potencia o modelos PPA para rentabilizar cubiertas industriales.',
+    title: 'Autoconsumo por PPA',
+    description: 'Instala una planta solar en tu tejado y benefíciate de su energía sin realizar ninguna inversión.',
     priceFrom: '',
-    image: '/src/assets/images/gallery_sobre_solarez_1796121538851.jpg',
-    imageAlt: 'Planta solar fotovoltaica de alta capacidad en Andalucía',
-    whatsappMessage:
-      'Hola, nos interesa un estudio gratuito de placas solares para Empresa o Nave Industrial.',
-  },
-  {
-    id: 'baterias',
-    rating: '',
-    title: 'Baterías Inteligentes',
-    description:
-      'Almacenad vuestros excedentes solares del día para consumir energía gratuita durante la noche.',
-    priceFrom: '',
-    image: '/src/assets/images/service_homologacao_tecnica_1796121537883.jpg',
-    imageAlt: 'Inversor híbrido y sistema de gestión energética residencial',
-    whatsappMessage:
-      'Hola, me gustaría pedir estudio gratuito para instalar Baterías solares.',
-  },
-  {
-    id: 'cargador',
-    rating: '',
-    title: 'Cargador Coche Eléctrico',
-    description:
-      'Puntos de recarga integrados con vuestras placas solares para cargar el vehículo usando excedentes del sol.',
-    priceFrom: '',
-    image: '/src/assets/images/service_projeto_fotovoltaico_1796121536331.jpg',
-    imageAlt: 'Planificación técnica de punto de recarga y autoconsumo solar',
-    whatsappMessage:
-      'Hola, quiero un estudio gratuito para instalar un Cargador de coche eléctrico.',
-  },
-  {
-    id: 'instalacion-rapida',
-    rating: '',
-    title: 'Instalación Certificada',
-    description:
-      'Estructuras coplanares o inclinadas en aluminio anodizado, cableado solar UV y puesta en marcha en 1 día.',
-    priceFrom: '',
-    image: '/src/assets/images/service_instalacao_solar_1796121538716.jpg',
-    imageAlt: 'Montadores especializados instalando paneles monocristalinos en cubierta',
-    whatsappMessage:
-      'Hola, quiero solicitar un estudio gratuito para instalar placas solares en casa.',
+    image: '/img/ppa.jpg',
+    imageAlt: 'Gran cubierta con planta solar en modalidad PPA',
+    whatsappMessage: 'Hola, me interesa el autoconsumo por PPA (solarPPA).',
   },
   {
     id: 'compartido',
+    subbrand: 'clubsolar',
     rating: '',
-    title: 'Autoconsumo Compartido y PPA',
-    description:
-      'Energía solar colectiva para comunidades de vecinos o contratos PPA sin inversión inicial para grandes cubiertas.',
+    title: 'Autoconsumo compartido',
+    description: 'La solución perfecta para beneficiarte del autoconsumo sin necesidad de disponer de superficie para acometer tu instalación.',
     priceFrom: '',
-    image: '/src/assets/images/gallery_sobre_solarez_1796121538851.jpg',
-    imageAlt: 'Instalación fotovoltaica compartida para comunidades y naves industriales',
-    whatsappMessage:
-      'Hola, queremos información sobre Autoconsumo Compartido o contrato PPA con EnchufeSolar.',
+    image: '/img/compartido.jpg',
+    imageAlt: 'Instalación solar compartida junto a un barrio residencial',
+    whatsappMessage: 'Hola, me interesa el autoconsumo compartido (clubsolar).',
   },
   {
-    id: 'aerotermia',
+    id: 'almacenamiento',
+    subbrand: 'solarstorage',
     rating: '',
-    title: 'Aerotermia y Climatización Solar',
-    description:
-      'Combinad vuestras placas solares con aerotermia para calefacción, refrigeración y agua caliente sanitaria todo el año.',
+    title: 'Almacenamiento',
+    description: 'Aprovecha los excedentes de tu instalación de placas solares añadiendo baterías y utiliza la energía que no consumas en cualquier momento.',
     priceFrom: '',
-    image: '',
-    imageAlt: 'Sistema de climatización eficiente integrado con energía fotovoltaica',
-    whatsappMessage:
-      'Hola, me gustaría pedir estudio gratuito para combinar Aerotermia y placas solares.',
+    image: '/img/almacenamiento.jpg',
+    imageAlt: 'Armarios de baterías solarstorage BUSINESS',
+    whatsappMessage: 'Hola, quiero información sobre baterías (solarstorage).',
   },
   {
     id: 'mantenimiento',
+    subbrand: 'solarsafe',
     rating: '',
-    title: 'Mantenimiento SolarSafe',
-    description:
-      'Revisión preventiva, monitorización en tiempo real, limpieza técnica con agua osmotizada y bombeo solar agrícola.',
+    title: 'Mantenimiento',
+    description: 'Nos encargamos de la monitorización y mantenimiento de tu instalación solar, garantizando la máxima producción en todo momento.',
     priceFrom: '',
-    image: '/src/assets/images/service_manutencao_limpeza_1796121539115.jpg',
-    imageAlt: 'Técnico realizando mantenimiento y limpieza de paneles solares al amanecer',
-    whatsappMessage:
-      'Hola, necesito presupuesto para Mantenimiento Integral de placas solares o Bombeo solar.',
+    image: '/img/mantenimiento.jpg',
+    imageAlt: 'Técnico fijando un panel solar',
+    whatsappMessage: 'Hola, quiero información sobre mantenimiento (solarsafe).',
+  },
+  {
+    id: 'recarga',
+    subbrand: 'inmoVE',
+    rating: '',
+    title: 'Puntos de recarga',
+    description: 'Recarga fácilmente tu coche eléctrico con total tranquilidad gracias a las mejores soluciones de recarga del mercado. No tendrás que preocuparte de nada.',
+    priceFrom: '',
+    image: '/img/recarga.jpg',
+    imageAlt: 'Cargador inmoVE conectado a un coche eléctrico',
+    whatsappMessage: 'Hola, quiero instalar un punto de recarga (inmoVE).',
+  },
+  {
+    id: 'facturas',
+    subbrand: 'energymanager',
+    rating: '',
+    title: 'Optimización de facturas',
+    description: 'Olvídate de pagar más en tu factura de la luz. Te ayudamos a encontrar la comercializadora que mejor se adapta a tu consumo energético.',
+    priceFrom: '',
+    image: '/img/facturas.jpg',
+    imageAlt: 'Asesor energético revisando facturas',
+    whatsappMessage: 'Hola, quiero optimizar mi factura de la luz (energymanager).',
+  },
+  {
+    id: 'aerotermia',
+    subbrand: 'ecoheat',
+    rating: '',
+    title: 'ACS por aerotermia',
+    description: 'Instala un aerotermo y disfruta de agua caliente sanitaria en tu vivienda o negocio pagando hasta un 70% menos en tu factura de energía.',
+    priceFrom: '',
+    image: '/img/aerotermia.jpg',
+    imageAlt: 'Agua caliente sanitaria con aerotermia',
+    whatsappMessage: 'Hola, quiero información sobre ACS por aerotermia (ecoheat).',
   },
 ];
 
@@ -265,7 +238,7 @@ export const PROJECTS_GALLERY: ProjectGalleryItem[] = [
   {
     id: 'proj-1',
     title: 'Vivienda unifamiliar coplanar',
-    location: 'Lucena',
+    location: 'Andalucía',
     power: '6,6 kWp',
     image: '/src/assets/images/hero_solar_architecture_1796121537428.jpg',
     imageAlt: 'Instalación solar residencial en cubierta inclinada en Lucena',
@@ -322,82 +295,59 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 't1',
     name: 'Ana Pérez',
-    location: 'Lucena',
+    location: 'Valencia',
     quote:
       'Muy buenos profesionales y una gran instalación. Todo limpio y funcionando desde el primer día.',
   },
   {
     id: 't2',
     name: 'Rubén Vilchez',
-    location: 'Lucena',
+    location: 'A Coruña',
     quote:
       'Los recomiendo al 100%. El trato técnico y el trabajo de los montadores fue excepcional de principio a fin.',
   },
   {
     id: 't3',
     name: 'David Montaño',
-    location: 'Andalucía',
+    location: 'Castilla y León',
     quote:
       'Equipo profesional, cercano y sin complicaciones. Nos explicaron cada paso y el ahorro en la factura es real.',
   },
   {
     id: 't4',
     name: 'María Galán',
-    location: 'Lucena',
+    location: 'Norte',
     quote:
       'Jóvenes muy atentos que se encargaron de todos los trámites, legalización e IBI. Los volvería a elegir.',
   },
   {
     id: 't5',
     name: 'Juan A. Fernández',
-    location: 'Lucena',
+    location: 'Andalucía',
     quote:
       'Llevo toda la vida en la construcción y nunca había visto un montaje tan cuidado y profesional en cubierta.',
   },
   {
     id: 't6',
     name: 'Ana Moreno',
-    location: 'Lucena',
+    location: 'Andalucía',
     quote:
       'Asesoramiento honesto desde la primera llamada hasta la activación de excedentes con la comercializadora.',
   },
 ];
 
 export const FAQS: FaqItem[] = [
-  {
-    id: 'subvenciones',
-    question: '¿Qué subvenciones, bonificaciones de IBI e IRPF podemos aprovechar?',
-    answer:
-      'Según vuestro municipio en Córdoba o Andalucía, podéis acceder a bonificaciones del IBI de hasta el 50% durante varios años y a deducciones estatales en el IRPF de entre el 20% y el 60% por mejora de eficiencia energética. Nuestro equipo prepara y presenta todo el expediente por vosotros.',
-  },
-  {
-    id: 'plazo',
-    question: '¿Cuánto tardáis en instalar las placas solares?',
-    answer:
-      'El montaje físico en una vivienda unifamiliar suele completarse en 1 solo día gracias a nuestro equipo propio. Antes coordinamos la visita técnica y, tras el montaje, gestionamos la legalización para activar los excedentes.',
-  },
-  {
-    id: 'excedentes',
-    question: '¿Cómo funciona la compensación de excedentes en la factura de la luz?',
-    answer:
-      'La energía que generan vuestras placas solares y no consumís al instante se vierte a la red eléctrica. Vuestra comercializadora descuenta ese valor directamente de la parte de consumo de la factura mensual.',
-  },
-  {
-    id: 'mantenimiento',
-    question: '¿Qué mantenimiento necesita una instalación de autoconsumo?',
-    answer:
-      'Es mínimo. Los paneles tienen 25 años de garantía de rendimiento. Recomendamos una limpieza anual suave para retirar polvo o polen y una revisión preventiva de protecciones e inversor, servicio que también cubrimos.',
-  },
-  {
-    id: 'compartido-aerotermia',
-    question: '¿Ofrecéis autoconsumo compartido para pisos o integración con aerotermia?',
-    answer:
-      'Sí. Diseñamos instalaciones colectivas para comunidades de propietarios con reparto horario de energía, contratos PPA para naves industriales y sistemas combinados de fotovoltaica con aerotermia para multiplicar el ahorro anual.',
-  },
-  {
-    id: 'financiacion',
-    question: '¿Ofrecéis financiación para no pagar todo al contado?',
-    answer:
-      'Sí. Disponemos de planes de financiación flexibles sin entrada o con cuotas mensuales cómodas, pensadas para que el ahorro en vuestra factura de la luz cubra gran parte de la cuota.',
-  },
+  { id: 'bateria-sin-placas', question: '¿Puedo instalar una batería en casa o en mi empresa sin tener placas solares?', answer: 'Sí. La disposición adicional tercera del RD 1063/2026 crea las modalidades de autoconsumo con almacenamiento distribuido. Esto permite instalar baterías detrás del contador sin paneles fotovoltaicos bajo las reglas del Real Decreto 244/2019. Sus trámites de alta y condiciones económicas siguen pendientes de desarrollo reglamentario.' },
+  { id: 'v2g', question: '¿Qué es un punto de recarga bidireccional (V2G) y qué necesito para usarlo?', answer: 'Es un cargador capaz de enviar electricidad en dos direcciones. Carga la batería del coche eléctrico y devuelve parte de esa energía a la vivienda (V2H), al edificio (V2B) o a la red (V2G). Tanto el vehículo como el cargador deben ser bidireccionales.' },
+  { id: 'kwp-kwh', question: '¿Qué diferencia hay entre kWp y kWh al dimensionar una instalación industrial?', answer: 'El kilovatio pico (kWp) indica la potencia máxima del campo fotovoltaico en condiciones estándar. El kilovatio hora (kWh) mide la energía real generada o consumida a lo largo del tiempo. Una planta de 100 kWp producirá más o menos kWh según la provincia, la orientación de la cubierta y las sombras.' },
+  { id: 'normativa', question: '¿Qué normativa regula el autoconsumo solar en empresas en España?', answer: 'Principalmente el Real Decreto 244/2019, que establece las condiciones administrativas, técnicas y económicas tanto para modalidades sin excedentes como con excedentes acogidos a compensación o venta a red.' },
+  { id: 'amortizacion', question: '¿En cuánto tiempo se amortiza una planta fotovoltaica en una pyme o industria?', answer: 'El periodo de retorno estimado suele situarse entre 3 y 6 años en instalaciones industriales bien dimensionadas, aunque nunca es un plazo fijo: depende del autoconsumo directo, el precio del kWh, la radiación de la zona y las ayudas vigentes.' },
+  { id: 'contador', question: '¿Qué ocurre si la distribuidora retrasa la instalación del contador de generación neta?', answer: 'Si alquilas el contador a la distribuidora, la compañía tiene un plazo máximo de un mes para instalarlo. Si existe alguna incidencia técnica, se fija una única revisión adicional en un plazo máximo de otro mes.' },
+];
+
+export const NEWS = [
+  { id: 'rd1063', date: '1 diciembre, 2026', title: 'Nuevas reglas para baterías, contadores y factura de la luz – RD 1063/2026', image: '/img/blog-rd1063.jpg' },
+  { id: 'compartido', date: '26 noviembre, 2026', title: 'Autoconsumo compartido y comunidades energéticas: qué cambia con la nueva ley', image: '/img/blog-compartido.jpg' },
+  { id: 'electrointensivos', date: '25 noviembre, 2026', title: 'Consumidores electrointensivos 2027: cambios del RD 978/2026', image: '/img/blog-electrointensivos.jpg' },
+  { id: 'costes', date: '20 noviembre, 2026', title: 'Costes energéticos en empresas e impagos B2B: cómo proteger tu margen en 2027', image: '/img/blog-costes.jpg' },
 ];

@@ -1,59 +1,51 @@
 /**
- * Logo provisional de EnchufeSolar (vector): un sol con un enchufe dentro.
- * Se sustituye fácilmente por el logo oficial cuando la empresa lo facilite.
+ * Logo de EnchufeSolar redibujado en vector: "enchufe" en gris y "solar" en naranja,
+ * con la "o" convertida en un enchufe (como en su web). Nítido a cualquier tamaño.
  * (Se mantienen los nombres de exportación para no tocar el resto del código.)
  */
-const GREEN = '#86e05b';
-const AMBER = '#ffb547';
-const DARK = '#08231a';
+const GREY = '#8f8a8e';
+const ORANGE_A = '#ff7a1a';
+const ORANGE_B = '#ff5a1f';
+const GOLD = '#f0a512';
 
-/** Marca: sol con rayos + enchufe. */
+/** La "o" con enchufe: aro + clavija con cable hacia abajo. */
+export function PlugO({ className = '', color = ORANGE_B }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 40 52" className={className} aria-hidden="true">
+      <circle cx="20" cy="20" r="13" fill="none" stroke={color} strokeWidth="7" />
+      <path d="M11 30h18v7a9 9 0 0 1-18 0z" fill={GOLD} />
+      <rect x="14" y="44" width="4" height="7" rx="1.5" fill={GOLD} />
+      <rect x="22" y="44" width="4" height="7" rx="1.5" fill={GOLD} />
+    </svg>
+  );
+}
+
+/** Marca grande (pantalla de entrada). */
 export function CompassMark({ className = '' }: { className?: string; letters?: boolean }) {
-  const rays = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6;
-    const r1 = 41, r2 = i % 2 === 0 ? 55 : 50;
-    return (
-      <line
-        key={i}
-        x1={60 + Math.cos(a) * r1}
-        y1={60 + Math.sin(a) * r1}
-        x2={60 + Math.cos(a) * r2}
-        y2={60 + Math.sin(a) * r2}
-        stroke={AMBER}
-        strokeWidth={i % 2 === 0 ? 5 : 3.5}
-        strokeLinecap="round"
-      />
-    );
-  });
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
-      {rays}
-      <circle cx="60" cy="60" r="34" fill={GREEN} />
-      <circle cx="60" cy="60" r="34" fill="url(#es-shine)" />
       <defs>
-        <radialGradient id="es-shine" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.45" />
-          <stop offset="60%" stopColor="#ffffff" stopOpacity="0" />
-        </radialGradient>
+        <linearGradient id="es-o" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={ORANGE_A} />
+          <stop offset="100%" stopColor={ORANGE_B} />
+        </linearGradient>
       </defs>
-      {/* Enchufe */}
-      <rect x="49" y="35" width="6" height="13" rx="2.5" fill={DARK} />
-      <rect x="65" y="35" width="6" height="13" rx="2.5" fill={DARK} />
-      <path d="M42 47h36v9c0 10-8 17-18 17s-18-7-18-17z" fill={DARK} />
-      <path d="M60 73v8c0 6 4 8 9 8" fill="none" stroke={DARK} strokeWidth="5" strokeLinecap="round" />
-      {/* Rayo */}
-      <path d="M62 51l-8 11h6l-3 8 9-12h-6z" fill={AMBER} />
+      <circle cx="60" cy="50" r="30" fill="none" stroke="url(#es-o)" strokeWidth="15" />
+      <path d="M39 76h42v14a21 21 0 0 1-42 0z" fill={GOLD} />
+      <rect x="47" y="104" width="8" height="14" rx="3" fill={GOLD} />
+      <rect x="65" y="104" width="8" height="14" rx="3" fill={GOLD} />
     </svg>
   );
 }
 
 function Wordmark({ size }: { size: string }) {
+  const orange = { backgroundImage: `linear-gradient(180deg, ${ORANGE_A}, ${ORANGE_B})`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' } as const;
   return (
-    <span className={`font-display font-extrabold tracking-[-0.02em] leading-none ${size}`}>
-      <span className="text-ink-light">Enchufe</span>
-      <span style={{ backgroundImage: `linear-gradient(100deg, ${GREEN}, ${AMBER})`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
-        Solar
-      </span>
+    <span className={`inline-flex items-baseline font-display font-extrabold lowercase tracking-[-0.045em] leading-none ${size}`}>
+      <span style={{ color: GREY }}>enchufe</span>
+      <span style={orange}>s</span>
+      <PlugO className="mx-[0.01em] h-[0.78em] w-[0.6em] self-center translate-y-[0.14em]" />
+      <span style={orange}>lar</span>
     </span>
   );
 }
@@ -61,9 +53,8 @@ function Wordmark({ size }: { size: string }) {
 /** Logo horizontal (menú). */
 export function SolarezLogo({ className = '', compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <CompassMark className={compact ? 'h-8 w-8' : 'h-9 w-9 sm:h-10 sm:w-10'} />
-      <Wordmark size="text-[19px] sm:text-[22px]" />
+    <span className={`inline-flex items-center ${className}`}>
+      <Wordmark size={compact ? 'text-[22px]' : 'text-[24px] sm:text-[28px]'} />
     </span>
   );
 }
@@ -72,10 +63,33 @@ export function SolarezLogo({ className = '', compact = false }: { className?: s
 export function SolarezLogoStacked({ className = '' }: { className?: string }) {
   return (
     <span className={`flex flex-col items-center ${className}`}>
-      <Wordmark size="text-[clamp(2.4rem,9vw,4.4rem)]" />
-      <span className="mt-3 font-display text-[clamp(0.7rem,2vw,0.95rem)] font-semibold uppercase tracking-[0.35em] text-ink-light/60">
-        Autoconsumo fotovoltaico
-      </span>
+      <Wordmark size="text-[clamp(2.6rem,11vw,5rem)]" />
     </span>
+  );
+}
+
+/** Submarcas de servicio: "solar" + home, "club" + solar, "in" + mo + VE… */
+export function SubBrand({ name }: { name: string }) {
+  const orange = { color: ORANGE_B };
+  const light = 'font-light text-[#9a9599]';
+  const map: Record<string, [string, string, boolean]> = {
+    // [parte naranja, parte gris, naranja delante]
+    solarhome: ['solar', 'home', true],
+    solarbusiness: ['solar', 'business', true],
+    solarPPA: ['solar', 'PPA', true],
+    solarstorage: ['solar', 'storage', true],
+    solarsafe: ['solar', 'safe', true],
+    clubsolar: ['solar', 'club', false],
+    energymanager: ['energy', 'manager', true],
+    ecoheat: ['eco', 'heat', true],
+    inmoVE: ['moVE', 'in', false],
+  };
+  const [o, g, first] = map[name] ?? [name, '', true];
+  const O = <span className="font-extrabold" style={orange}>{o}</span>;
+  const G = <span className={light}>{g}</span>;
+  return (
+    <p className="mb-1.5 font-display text-[22px] leading-none tracking-[-0.03em]" aria-label={name}>
+      {first ? <>{O}{G}</> : <>{G}{O}</>}
+    </p>
   );
 }

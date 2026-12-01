@@ -79,7 +79,7 @@ export function ProjectsGallery() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-6">
             <p className="text-xs sm:text-sm font-semibold text-lime mb-2">
-              Proyectos · Lucena y toda España
+              Proyectos · Toda España
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.08]">
               Nuestros trabajos,{' '}

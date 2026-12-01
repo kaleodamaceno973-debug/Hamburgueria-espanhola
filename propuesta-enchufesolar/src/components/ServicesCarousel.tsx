@@ -3,15 +3,9 @@ import { ChevronLeft, ChevronRight, ArrowUpRight, Wind, Snowflake, Sun } from 'l
 import { SERVICES_CAROUSEL, getWhatsAppUrl } from '../data/solarez';
 import { LazyVideo } from './LazyVideo';
 import { sfx } from '../lib/sfx';
+import { SubBrand } from './SolarezLogo';
 
-const SERVICE_VIDEOS: Record<string, { src: string; poster: string }> = {
-  residencial: { src: '/videos/villa-piscina-m.mp4', poster: '/videos/villa-piscina.jpg' },
-  empresas: { src: '/videos/finca-agricola.mp4', poster: '/videos/finca-agricola.jpg' },
-  baterias: { src: '/videos/bateria-inversor.mp4', poster: '/videos/bateria-inversor.jpg' },
-  cargador: { src: '/videos/cargador-ve.mp4', poster: '/videos/cargador-ve.jpg' },
-  'instalacion-rapida': { src: '/videos/instaladores-tejado.mp4', poster: '/videos/instaladores-tejado.jpg' },
-  mantenimiento: { src: '/videos/olivar-bombeo.mp4', poster: '/videos/olivar-bombeo.jpg' },
-};
+const SERVICE_VIDEOS: Record<string, { src: string; poster: string }> = {};
 
 export function ServicesCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -131,7 +125,7 @@ export function ServicesCarousel() {
                   ) : item.image ? (
                     <img src={item.image} alt={item.imageAlt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                   ) : (
-                    <div aria-hidden="true" className="relative h-full w-full overflow-hidden bg-[radial-gradient(circle_at_30%_30%,#ffb547_0%,#86e05b_35%,#0f3527_80%)]">
+                    <div aria-hidden="true" className="relative h-full w-full overflow-hidden bg-[radial-gradient(circle_at_30%_30%,#f0a512_0%,#ff6622_35%,#17181c_80%)]">
                       <Wind className="absolute left-[12%] top-[22%] h-20 w-20 text-white/85 animate-pulse" />
                       <Snowflake className="absolute right-[16%] top-[18%] h-12 w-12 text-white/70" />
                       <Sun className="absolute right-[26%] bottom-[16%] h-14 w-14 text-amber" />
@@ -142,6 +136,7 @@ export function ServicesCarousel() {
                 </div>
 
                 <div className="p-6">
+                  {item.subbrand && <SubBrand name={item.subbrand} />}
                   <h3 className="font-display text-xl font-bold text-ink-dark mb-2">
                     {item.title}
                   </h3>

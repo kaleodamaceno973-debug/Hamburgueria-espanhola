@@ -117,7 +117,7 @@ export function EntryGate() {
       aria-modal="true"
       aria-label="Bienvenida a EnchufeSolar"
       onPointerDown={() => progress > 60 && enter()}
-      className="fixed inset-0 z-[200] overflow-hidden bg-[radial-gradient(ellipse_at_50%_120%,#1c4a33_0%,#08231a_55%,#04140e_100%)] text-ink-light"
+      className="fixed inset-0 z-[200] overflow-hidden bg-[radial-gradient(ellipse_at_50%_120%,#2a1a10_0%,#101114_55%,#050506_100%)] text-ink-light"
     >
       {/* Estrellas */}
       <div aria-hidden="true" className="gate-stars absolute inset-0 opacity-60" />
@@ -127,17 +127,17 @@ export function EntryGate() {
       {/* Sol */}
       <div aria-hidden="true" className="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2">
         <div className="gate-sun relative h-36 w-36 sm:h-44 sm:w-44">
-          <span className="gate-glow pointer-events-none absolute inset-[-90%] rounded-full bg-[radial-gradient(circle,rgba(134,224,91,0.45)_0%,rgba(236,170,60,0.12)_38%,transparent_65%)]" />
-          <span className="gate-ring absolute inset-[-10%] rounded-full border border-[#86e05b]/40" />
-          <span className="gate-ring gate-ring-2 absolute inset-[-40%] rounded-full border border-[#86e05b]/20" />
-          <CompassMark className="gate-compass relative h-full w-full" />
+          <span className="gate-glow pointer-events-none absolute inset-[-90%] rounded-full bg-[radial-gradient(circle,rgba(255,102,34,0.45)_0%,rgba(236,170,60,0.12)_38%,transparent_65%)]" />
+          <span className="gate-ring absolute inset-[-10%] rounded-full border border-[#ff6622]/40" />
+          <span className="gate-ring gate-ring-2 absolute inset-[-40%] rounded-full border border-[#ff6622]/20" />
+          <CompassMark className="relative h-full w-full" />
         </div>
       </div>
 
       <div className="gate-ui absolute inset-x-0 bottom-[8%] sm:bottom-[12%] flex flex-col items-center px-6 text-center">
         <h1 className="sr-only">EnchufeSolar</h1>
         <SolarezLogoStacked />
-        <p className="mt-4 text-sm text-ink-light-muted">Enchufa tu casa <span className="text-lime font-semibold">al sol.</span></p>
+        <p className="mt-4 text-sm text-ink-light-muted">Tu aliado energético <span className="text-lime font-semibold">360º</span></p>
 
         <div className="mt-8 w-56">
           <div className="h-1 overflow-hidden rounded-full bg-white/10">
@@ -147,7 +147,7 @@ export function EntryGate() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="gate-flash pointer-events-none absolute inset-0 bg-[radial-gradient(circle,#fff8e1_0%,#ffd27a_60%,#ffb547_100%)] opacity-0" />
+      <div aria-hidden="true" className="gate-flash pointer-events-none absolute inset-0 bg-[radial-gradient(circle,#fff8e1_0%,#ffd27a_60%,#f0a512_100%)] opacity-0" />
     </div>
   );
 }
