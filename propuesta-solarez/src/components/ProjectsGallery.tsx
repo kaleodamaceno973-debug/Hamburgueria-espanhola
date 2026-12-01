@@ -5,6 +5,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/solarez';
 import { CATEGORY_LABEL, TRABAJOS_URL, WORK_VIDEOS } from '../data/videos';
 import { LazyVideo } from './LazyVideo';
+import { sfx } from '../lib/sfx';
 import { MagneticButton } from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -46,9 +47,22 @@ export function ProjectsGallery() {
           },
         });
       });
-      gsap.from('.project-tile', {
-        y: 70, opacity: 0, scale: 0.94, duration: 1.1, ease: 'expo.out', stagger: 0.09,
-        scrollTrigger: { trigger: '.project-tile', start: 'top 88%', once: true },
+      // Cada vídeo se revela al entrar en pantalla: cortina de abajo arriba,
+      // el vídeo se acerca y el texto sube (efecto "estreno de cine")
+      const tiles = gsap.utils.toArray<HTMLElement>('.project-tile');
+      gsap.set(tiles, { clipPath: 'inset(100% 0% 0% 0% round 22px)' });
+      gsap.set('.project-tile video', { scale: 1.35 });
+      gsap.set('.project-tile .tile-text', { y: 40, opacity: 0 });
+      ScrollTrigger.batch(tiles, {
+        start: 'top 88%',
+        once: true,
+        onEnter: (batch) => {
+          const els = batch as HTMLElement[];
+          gsap.to(els, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.3, ease: 'expo.inOut', stagger: 0.15 });
+          gsap.to(els.map((e) => e.querySelector('video')), { scale: 1, duration: 2, ease: 'expo.out', stagger: 0.15 });
+          gsap.to(els.map((e) => e.querySelector('.tile-text')), { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.15, delay: 0.5 });
+          if ((window.__solarezEntered ?? true)) sfx.play('whoosh');
+        },
       });
     }, section);
 
@@ -128,7 +142,7 @@ export function ProjectsGallery() {
               <span aria-hidden="true" className="absolute right-3 top-3 sm:right-4 sm:top-4 grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-full bg-white/90 text-ink-dark opacity-0 scale-75 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100">
                 <Play className="h-4 w-4 translate-x-[1px] fill-current" />
               </span>
-              <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5">
+              <div className="tile-text absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5">
                 <h3 className="font-display text-sm sm:text-xl font-bold leading-tight text-ink-light">{v.title}</h3>
                 <p className="mt-1 hidden sm:block text-sm text-ink-light/75">{v.description}</p>
               </div>

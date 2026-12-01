@@ -26,6 +26,8 @@ import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 gsap.registerPlugin(ScrollTrigger);
+// Evita saltos en iPhone cuando aparece/desaparece la barra del navegador
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function App() {
   const [calculatorPrefill, setCalculatorPrefill] =
