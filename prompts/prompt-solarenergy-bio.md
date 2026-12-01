@@ -59,7 +59,17 @@ Texto "SOLAR" en amarillo/dorado degradado (peso fino-medio) + "ENERGY" en negro
    - Jose Miguel (hace 2 meses, 5★): "Me hicieron una instalación fantástica, sigue funcionando perfecto tras años de uso, no es una empresa que se desentienda tras haberlo montado. Están ahí durante todo el proceso, me atendió Fran"
    Cada tarjeta con enlace "Leer esta reseña en Google". Nota: "Puntuación y reseñas obtenidas directamente de Google Maps."
 
-8. **Nuestros Proyectos Reales** (sección oscura #141414): "Selección de obras y casos publicados en Málaga, la Costa del Sol y Granada." Tarjetas grandes con foto, etiqueta "INSTALACIÓN REAL · ARMILLA, GRANADA", título "Una pérgola solar integrada en la terraza", texto "Estructura blanca, paneles de doble vidrio y un espacio exterior que conserva la luz." y botón amarillo "Ver el proyecto y sus fotografías". Segundo proyecto: carrusel "Detalle Construcción – Calidad en cada detalle • Acabado premium" con botón "Ver Más →". Revelado de cada foto con clip-path al hacer scroll y zoom suave.
+8. **Nuestros Proyectos Reales** (sección oscura #141414): "Selección de obras y casos publicados en Málaga, la Costa del Sol y Granada. No constituye un inventario completo ni una cifra auditada de proyectos."
+   - Tarjeta destacada blanca: foto de pérgola solar, etiqueta "INSTALACIÓN REAL · ARMILLA, GRANADA", título "Una pérgola solar integrada en la terraza", texto "Estructura blanca, paneles de doble vidrio y un espacio exterior que conserva la luz. Recorre esta instalación de SolarEnergy.bio en una galería de fotografías reales." y botón amarillo "Ver el proyecto y sus fotografías".
+   - Debajo, **carrusel de casos** (foto grande, flechas redondas semitransparentes, puntos de paginación con el activo en forma de píldora amarilla, swipe táctil). Cada slide: título blanco, línea de datos y botón amarillo:
+     - Detalle Construcción – Calidad en cada detalle • Acabado premium – "Ver Más →"
+     - Villa Unifamiliar - Marbella – 20 kWp • 83% ahorro anual estimado • Trina Full Black – "Ver Caso Completo →"
+     - Casa Atrio - Elviria – 20 kW Híbrido • Pérgola BIPV • Solitek Frameless – "Ver Caso Completo →"
+     - Pérgola Ático - Mijas – 6,63 kWp • Diseño BIPV • Solitek Vidrio-Vidrio – "Ver Caso Completo →"
+     - Gran Villa - Sotogrande – 23.4 kWp • Integración Total – "Ver Caso Completo →"
+     - Proceso de Instalación – Estructura a medida • Ingeniería propia – "Ver Proceso →"
+     - Resultado Final - Ático Mijas – Estética + Energía • Valor añadido – "Ver Proyecto →"
+   - Revelado de cada foto con clip-path y zoom suave (Ken Burns) al cambiar de slide.
 
 9. **Nuestro equipo – "Personas a tu lado"**: "Conoce a las personas que te acompañan en tu proyecto solar. Elige con quién hablar sobre el estudio inicial, tus dudas o los siguientes pasos." Tarjetas con foto redonda, nombre, "Asesor energético" y botón verde WhatsApp:
    - Rodolfo Mansilla – WhatsApp +34 681 88 96 46
@@ -76,10 +86,40 @@ Texto "SOLAR" en amarillo/dorado degradado (peso fino-medio) + "ENERGY" en negro
 
 13. **Cobertura, diseño y trámites de tu instalación**: acordeón amarillo "Ver detalles de cobertura y trámites".
 
-14. **Footer** negro con el logo, enlaces, aviso legal, política de privacidad y "Configurar cookies".
+14. **Guía 2026 del Autoconsumo Solar en Málaga** (sección de fondo amarillo #FDB813 → #F2A900): etiquetas "📖 GUÍA COMPLETA" (píldora negra) y "Gratis · 2026" (píldora dorada). Título blanco grande. Texto: "Todo lo que necesitas saber sobre instalaciones fotovoltaicas en Andalucía: trámites, subvenciones, compensación de excedentes y buenas prácticas para maximizar tu ahorro." Caja "ⓘ Contenidos de la guía:" con checks: Dimensionado preciso y simulación anual (PVGIS) · Incentivos municipales vigentes y ayudas aplicables · Legalización y compensación de excedentes · Inscripción PSE en IDAE nº 2025-03854-E-001 y recursos oficiales · FAQ completo sobre autoconsumo solar. Botones: negro "📖 Leer Guía Completa" y dorado con borde "💬 Pedir Asesoramiento". Portada de la guía ("Guía para el fomento del autoconsumo en los municipios andaluces", Junta de Andalucía) en tarjeta con borde negro y ligera inclinación 3D al hacer scroll. Nota: "🔄 Actualizada para 2026 · Gratis y sin registro".
+
+15. **Incentivos municipales: solo cuando sigan vigentes** (tarjeta con borde izquierdo amarillo): "Algunos ayuntamientos mantienen bonificaciones de IBI o ICIO para instalaciones solares. Cambian con frecuencia y dependen de la ordenanza municipal; comprobamos su vigencia para tu dirección antes de incluirlas en el estudio." Enlace "Consultar información municipal" · Zonas habituales: Málaga, Marbella, Fuengirola, Mijas, Estepona y Sotogrande.
+
+16. **Por qué confiar en SolarEnergy.bio**: 4 tarjetas grises con borde izquierdo amarillo que entran una a una:
+    - Ingeniería vs Comercial – No enviamos comerciales agresivos. Te atiende un técnico que dimensiona según tu curva de carga real.
+    - Garantía y SAT Local – 4 años de garantía en instalación (doble legal). Si surge un problema, estamos aquí, no en un call center.
+    - Componentes Tier-1 – Solo trabajamos con Huawei, Fronius, Victron, Aiko y marcas de primera línea. Nada de "marca blanca".
+    - Transparencia Total – Legalización incluida. Sin sorpresas. El precio del presupuesto es el precio final.
+
+17. **Datos solares en Málaga – Radiación, ahorro y amortización** ("Sobre esta estimación (Fuente PVGIS) ⓘ"): desplegables en amarillo "ⓘ Ver Resumen rápido (Málaga)" y "Ver Supuestos del cálculo (ilustrativo)". Tabla "Escenarios de rentabilidad (ejemplo ilustrativo)" con cabecera amarilla y scroll horizontal en móvil:
+    | Nº placas (600W) | Producción anual ilustrativa | Inversión aprox.* |
+    | 6 placas | 5,94 MWh | ~4.500 € |
+    | 10 placas | 9,90 MWh | ~6.500 € |
+    | 14 placas | 13,86 MWh | ~8.900 € |
+    Enlaces: "Ver notas sobre el cálculo (*)", "? ¿Qué significan estos términos? (Glosario)", "▶ Ver metodología y fuentes oficiales".
+
+18. **Preguntas Frecuentes**: "Resolvemos tus dudas sobre coste, ahorro, trámites y legalización. Elige tu perfil para ver respuestas personalizadas." Buscador redondeado "🔍 Buscar duda (ej: precio, baterías, subvenciones)" que filtra en vivo. Filtros en píldoras (activa en negro): 🏡 Residencial · 🏭 Industrial / Empresa · 🏢 Comunidades · 🔋 Baterías. Acordeones blancos con "+" amarillo, agrupados con títulos amarillos:
+    - A. Coste y Rentabilidad: ¿Cuánto cuesta una instalación de placas solares? · ¿Cuánto puedo ahorrar con fotovoltaica? · ¿En cuánto tiempo se amortiza la inversión? · ¿Puedo llegar a 'factura 0€'?
+    - B. Subvenciones e Incentivos: ¿Están disponibles las ayudas INEA e INCEA? · ¿Gestionáis vosotros las subvenciones? · ¿Qué deducción IRPF puede tener una instalación solar? · ¿Hay bonificación de IBI en mi pueblo?
+    - C. Permisos y Trámites: ¿Es legal el autoconsumo en España? · ¿Qué permisos necesito? · ¿Cuánto tardan los trámites?
+    - D. Diseño e Instalación: ¿Mi tejado es apto para solar? · ¿Qué pasa si tengo sombras? · ¿Cuántas placas necesito?
+    - E. Baterías y Excedentes: ¿Qué son los excedentes? · ¿Cómo funciona la compensación?
+    - F. Ejecución y Obra: ¿Cuánto tarda la obra? · ¿Se corta la luz al instalar?
+    - G. Mantenimiento y Garantías: ¿Qué mantenimiento requiere? · ¿Hay que limpiar las placas? · ¿Puedo ver la producción en el móvil? · ¿Qué garantías tienen?
+    Escribe respuestas breves, prudentes y sin prometer cifras exactas.
+    Caja final crema con borde amarillo: "¿No encuentras tu respuesta? Nuestros ingenieros analizan tu caso gratis." Botones "Solicitar Estudio Gratuito" (amarillo) y "💬 WhatsApp Directo" (verde #25D366).
+
+19. **Visítanos en Fuengirola**: "**Solarenergy.bio** (Solarenergy Sur SL) · CIF: B01955145 · Calle Isla Gomera, locales 2–3, 29640 Fuengirola, Málaga, España". Teléfono **+34 687 177 127** (enlace tel: y WhatsApp) | **info@solarenergy.bio** (en amarillo). "Lunes a viernes: 09:00 – 19:00". Botón amarillo "Ver en Google Maps" y mapa embebido.
+
+20. **Footer** negro con el logo, enlaces, aviso legal, política de privacidad y "Configurar cookies".
 
 ## Efectos y experiencia
-- Botón flotante de WhatsApp (#25D366) siempre visible abajo a la derecha.
+- Botón flotante de WhatsApp (#25D366) siempre visible abajo a la derecha, que abre WhatsApp al +34 687 177 127.
 - Sonidos sutiles y satisfactorios al pulsar botones (Web Audio API, activados tras el primer toque) con botón para silenciar.
 - Animaciones de entrada por sección (fade + slide), contadores animados, carruseles con swipe táctil, parallax suave en el hero.
 - Header fijo que se vuelve blanco con sombra al hacer scroll.
