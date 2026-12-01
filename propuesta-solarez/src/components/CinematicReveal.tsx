@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { sfx } from '../lib/sfx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,9 +61,23 @@ export function CinematicReveal() {
       items.forEach((el, i) => {
         const at = 2 + i * 1.3;
         tl.to(el, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, at);
+        // Golpe sonoro cuando aparece cada cifra (solo bajando)
+        tl.add(() => {
+          if ((tl.scrollTrigger?.direction ?? 1) > 0) sfx.play('impact');
+        }, at + 0.05);
         if (i < items.length - 1) tl.to(el, { autoAlpha: 0, y: -60, duration: 0.6, ease: 'power2.in' }, at + 0.9);
       });
       tl.to({}, { duration: 0.6 });
+
+      // El vídeo solo se reproduce mientras la sección está en pantalla
+      const vid = section.querySelector<HTMLVideoElement>('.reveal-video');
+      ScrollTrigger.create({
+        trigger: section, start: 'top bottom', end: 'bottom top',
+        onToggle: (st) => {
+          if (!vid) return;
+          if (st.isActive) { if (!vid.currentSrc) vid.load(); vid.play().catch(() => {}); } else vid.pause();
+        },
+      });
     }, section);
 
     return () => ctx.revert();
@@ -78,12 +93,16 @@ export function CinematicReveal() {
       </div>
 
       <div className="reveal-frame absolute inset-0 overflow-hidden will-change-[clip-path]" style={{ clipPath: 'inset(24% 18% 20% 18% round 32px)' }}>
-        <img
-          src="/src/assets/images/hero_solar_architecture_1796121537428.jpg"
-          alt="Casa andaluza con placas solares en el tejado al anochecer"
-          loading="lazy"
-          decoding="async"
-          className="reveal-img h-full w-full object-cover will-change-transform"
+<video
+          src="/videos/paneles-detalle.mp4"
+          poster="/videos/paneles-detalle.jpg"
+          muted
+          loop
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          aria-hidden="true"
+          className="reveal-img reveal-video h-full w-full object-cover will-change-transform"
         />
         <div className="reveal-shade absolute inset-0 bg-gradient-to-t from-forest via-forest/50 to-forest/20 opacity-30" />
         <div aria-hidden="true" className="reveal-sun absolute right-[8%] top-[6%] h-[45vh] w-[45vh] rounded-full bg-[radial-gradient(circle,rgba(255,200,120,0.6),rgba(255,150,60,0.15)_45%,transparent_70%)] mix-blend-screen opacity-40" />

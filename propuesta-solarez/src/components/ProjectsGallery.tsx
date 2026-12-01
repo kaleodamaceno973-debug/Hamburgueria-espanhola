@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { MapPin, Zap } from 'lucide-react';
-import { PROJECTS_GALLERY, getWhatsAppUrl } from '../data/solarez';
-import { ResilientImage } from './ResilientImage';
+import { ArrowUpRight, Play } from 'lucide-react';
+import { getWhatsAppUrl } from '../data/solarez';
+import { CATEGORY_LABEL, TRABAJOS_URL, WORK_VIDEOS } from '../data/videos';
+import { LazyVideo } from './LazyVideo';
 import { MagneticButton } from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -45,6 +46,10 @@ export function ProjectsGallery() {
           },
         });
       });
+      gsap.from('.project-tile', {
+        y: 70, opacity: 0, scale: 0.94, duration: 1.1, ease: 'expo.out', stagger: 0.09,
+        scrollTrigger: { trigger: '.project-tile', start: 'top 88%', once: true },
+      });
     }, section);
 
     return () => ctx.revert();
@@ -60,11 +65,11 @@ export function ProjectsGallery() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-6">
             <p className="text-xs sm:text-sm font-semibold text-lime mb-2">
-              Proyectos realizados
+              Proyectos realizados · Jaén y Andalucía
             </p>
             <h2 className="font-display font-extrabold text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.08]">
-              Obras reales en{' '}
-              <span className="text-gradient-solar">Jaén y Andalucía.</span>
+              Nuestros trabajos,{' '}
+              <span className="text-gradient-solar">en vídeo.</span>
             </h2>
           </div>
 
@@ -93,53 +98,56 @@ export function ProjectsGallery() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 auto-rows-[240px] sm:auto-rows-[270px]">
-          {PROJECTS_GALLERY.map((proj) => (
-            <article
-              key={proj.id}
-              className={`group relative overflow-hidden rounded-[22px] border border-line-dark bg-forest-mid shadow-deep ${proj.spanClass}`}
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-5 auto-rows-[200px] sm:auto-rows-[260px]">
+          {WORK_VIDEOS.slice(0, 5).map((v, i) => (
+            <a
+              key={v.id}
+              href={`${TRABAJOS_URL}#${v.id}`}
+              target="_blank"
+              rel="noopener"
+              data-sfx="whoosh"
+              className={`project-tile group relative overflow-hidden rounded-[22px] border border-line-dark bg-forest-mid shadow-deep ${
+                [
+                  'col-span-2 md:col-span-7 md:row-span-2',
+                  'col-span-1 md:col-span-5',
+                  'col-span-1 md:col-span-5',
+                  'col-span-1 md:col-span-6',
+                  'col-span-1 md:col-span-6',
+                ][i]
+              }`}
             >
-              <ResilientImage
-                src={proj.image}
-                alt={proj.imageAlt}
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              <LazyVideo
+                src={v.src}
+                poster={v.poster}
+                className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-forest/85 via-transparent to-transparent"
-              />
-
-              <div className="glass-dark absolute inset-x-4 bottom-4 rounded-[18px] px-4 py-3 flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <h3 className="font-display text-sm sm:text-base font-bold text-ink-light truncate">
-                    {proj.title}
-                  </h3>
-                  <p className="flex items-center gap-1.5 text-xs text-ink-light-muted mt-0.5 truncate">
-                    <MapPin className="h-3.5 w-3.5 text-lime shrink-0" aria-hidden="true" />
-                    <span>{proj.location}</span>
-                  </p>
-                </div>
-
-                <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-display font-bold tabular-nums text-amber shrink-0">
-                  <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{proj.power}</span>
-                </span>
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/10 to-transparent" />
+              <span className="absolute left-3 top-3 sm:left-4 sm:top-4 rounded-full bg-black/35 px-2.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-ink-light backdrop-blur-md">
+                {CATEGORY_LABEL[v.category]}
+              </span>
+              <span aria-hidden="true" className="absolute right-3 top-3 sm:right-4 sm:top-4 grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-full bg-white/90 text-ink-dark opacity-0 scale-75 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100">
+                <Play className="h-4 w-4 translate-x-[1px] fill-current" />
+              </span>
+              <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5">
+                <h3 className="font-display text-sm sm:text-xl font-bold leading-tight text-ink-light">{v.title}</h3>
+                <p className="mt-1 hidden sm:block text-sm text-ink-light/75">{v.description}</p>
               </div>
-            </article>
+            </a>
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <MagneticButton
-            href={getWhatsAppUrl(
-              'Hola, he visto vuestros proyectos en Jaén y quiero un estudio gratuito para mi cubierta.'
-            )}
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <MagneticButton href={TRABAJOS_URL} target="_blank" rel="noopener" variant="primary">
+            Ver todos los trabajos en vídeo
+          </MagneticButton>
+          <a
+            href={getWhatsAppUrl('Hola, he visto vuestros trabajos y quiero un estudio gratuito para mi cubierta.')}
             target="_blank"
             rel="noopener noreferrer"
-            variant="primary"
+            className="inline-flex items-center gap-1.5 min-h-[48px] px-5 rounded-[22px] border border-line-dark text-sm font-semibold text-ink-light hover:bg-forest-mid transition-colors"
           >
-            Solicitar estudio gratuito
-          </MagneticButton>
+            Pedir estudio gratuito <ArrowUpRight className="h-4 w-4 text-lime" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

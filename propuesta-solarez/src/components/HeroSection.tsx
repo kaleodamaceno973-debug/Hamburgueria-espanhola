@@ -1,25 +1,23 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ShieldCheck, Sun, Zap } from 'lucide-react';
+import { ArrowDown, Play, ShieldCheck, Sun, Zap } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/solarez';
 import { MagneticButton } from './MagneticButton';
+import { onEntered } from './EntryGate';
+import { TRABAJOS_URL } from '../data/videos';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Fotos del hero: crossfade con efecto Ken Burns
+// Vídeos del hero: se van encadenando con fundido, como un tráiler
+const isSmall = typeof window !== 'undefined' && window.innerWidth < 768;
 const HERO_SLIDES = [
-  {
-    src: '/src/assets/images/gallery_sobre_solarez_1796121538851.jpg',
-    alt: 'Huerto solar entre olivos de Jaén al atardecer',
-    origin: '70% 30%',
-  },
-  {
-    src: '/src/assets/images/hero_solar_architecture_1796121537428.jpg',
-    alt: 'Vivienda andaluza con placas solares en la cubierta al anochecer',
-    origin: '45% 55%',
-  },
+  { src: isSmall ? '/videos/villa-piscina-m.mp4' : '/videos/villa-piscina.mp4', poster: '/videos/villa-piscina.jpg', label: 'Villa con autoconsumo' },
+  { src: '/videos/instaladores-tejado.mp4', poster: '/videos/instaladores-tejado.jpg', label: 'Montaje con equipo propio' },
+  { src: '/videos/olivar-bombeo.mp4', poster: '/videos/olivar-bombeo.jpg', label: 'Bombeo solar en olivar' },
+  { src: '/videos/cargador-ve.mp4', poster: '/videos/cargador-ve.jpg', label: 'Recarga solar del coche' },
 ];
+const SLIDE_SECONDS = 6;
 
 const HERO_METRICS = [
   { id: 'saving', target: -70, suffix: '%', label: 'en tu factura de la luz', icon: Zap },
@@ -93,27 +91,51 @@ export function HeroSection() {
 
     const ctx = gsap.context(() => {
       const slides = gsap.utils.toArray<HTMLElement>('.hero-slide');
-      const imgs = gsap.utils.toArray<HTMLElement>('.hero-slide img');
+      const vids = gsap.utils.toArray<HTMLVideoElement>('.hero-slide video');
+      const caption = section.querySelector<HTMLElement>('.hero-caption-text');
+      const bars = gsap.utils.toArray<HTMLElement>('.hero-bar-fill');
 
       if (prefersReduced) {
         gsap.set(slides[0], { autoAlpha: 1 });
+        vids[0]?.pause();
         return;
       }
 
-      // Crossfade + Ken Burns infinito
+      // Tráiler: cada vídeo ~6 s con zoom lento y fundido al siguiente
       gsap.set(slides, { autoAlpha: 0 });
       gsap.set(slides[0], { autoAlpha: 1 });
-      const loop = gsap.timeline({ repeat: -1 });
+      const loop = gsap.timeline({ repeat: -1, paused: true });
       slides.forEach((slide, i) => {
-        const next = slides[(i + 1) % slides.length];
+        const next = (i + 1) % slides.length;
+        const at = i * SLIDE_SECONDS;
         loop
-          .fromTo(imgs[i], { scale: 1.18 }, { scale: 1.02, duration: 8, ease: 'none' }, i * 7)
-          .to(next, { autoAlpha: 1, duration: 1.6, ease: 'power2.inOut' }, i * 7 + 6.2)
-          .to(slide, { autoAlpha: 0, duration: 1.6, ease: 'power2.inOut' }, i * 7 + 6.2);
+          .add(() => {
+            if (caption) caption.textContent = HERO_SLIDES[i].label;
+            gsap.fromTo(caption, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out' });
+          }, at)
+          .fromTo(vids[i], { scale: 1.14 }, { scale: 1, duration: SLIDE_SECONDS + 1.2, ease: 'none' }, at)
+          .fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: SLIDE_SECONDS, ease: 'none' }, at)
+          .set(bars[i], { scaleX: 0 }, at + SLIDE_SECONDS)
+          .add(() => {
+            const v = vids[next];
+            v.currentTime = 0;
+            v.play().catch(() => {});
+          }, at + SLIDE_SECONDS - 1.2)
+          .to(slides[next], { autoAlpha: 1, duration: 1.2, ease: 'power2.inOut' }, at + SLIDE_SECONDS - 1.2)
+          .to(slide, { autoAlpha: 0, duration: 1.2, ease: 'power2.inOut' }, at + SLIDE_SECONDS - 1.2)
+          .add(() => vids[i].pause(), at + SLIDE_SECONDS + 0.05);
+      });
+      // Pausar el tráiler cuando el hero no se ve
+      ScrollTrigger.create({
+        trigger: section, start: 'top bottom', end: 'bottom top',
+        onToggle: (st) => {
+          if (!window.__solarezEntered) return;
+          if (st.isActive) { loop.play(); } else { loop.pause(); vids.forEach((v) => v.pause()); }
+        },
       });
 
       // Entrada cinematográfica
-      const intro = gsap.timeline({ delay: 0.2 });
+      const intro = gsap.timeline({ paused: true });
       intro
         .from('.hero-curtain', { scaleY: 1, duration: 1.4, ease: 'expo.inOut' })
         .from('.hero-media', { scale: 1.25, filter: 'brightness(0.2)', duration: 2.2, ease: 'expo.out' }, 0.2)
@@ -129,6 +151,11 @@ export function HeroSection() {
             gsap.to(o, { v: m.target, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = `${Math.round(o.v)}${m.suffix}`; } });
           });
         }, 1.6);
+      onEntered(() => {
+        intro.play(0.25);
+        vids[0]?.play().catch(() => {});
+        loop.play(0);
+      });
 
       // Parallax con el ratón (solo punteros finos)
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -171,16 +198,18 @@ export function HeroSection() {
       {/* Fotos */}
       <div className="hero-parallax absolute inset-0 z-0 will-change-transform">
         <div className="hero-media absolute -inset-8 will-change-transform">
-          {HERO_SLIDES.map((s, i) => (
-            <div key={s.src} className="hero-slide absolute inset-0" style={{ opacity: i === 0 ? 1 : 0 }}>
-              <img
-                src={s.src}
-                alt={i === 0 ? s.alt : ''}
-                aria-hidden={i !== 0}
-                className="h-full w-full object-cover will-change-transform"
-                style={{ transformOrigin: s.origin }}
-                fetchPriority={i === 0 ? 'high' : 'low'}
-                decoding="async"
+          {HERO_SLIDES.map((sl, i) => (
+            <div key={sl.src} className="hero-slide absolute inset-0" style={{ opacity: i === 0 ? 1 : 0 }}>
+              <video
+                className={`${i === 0 ? 'hero-video ' : ''}h-full w-full object-cover will-change-transform`}
+                src={sl.src}
+                poster={sl.poster}
+                muted
+                playsInline
+                loop
+                preload={i === 0 ? 'auto' : 'metadata'}
+                disablePictureInPicture
+                aria-hidden="true"
               />
             </div>
           ))}
@@ -232,6 +261,19 @@ export function HeroSection() {
             <MagneticButton href="#calculadora" variant="secondary">
               Calcular vuestro ahorro
             </MagneticButton>
+            <a
+              href={TRABAJOS_URL}
+              target="_blank"
+              rel="noopener"
+              data-sfx="whoosh"
+              className="group inline-flex items-center gap-3 rounded-full py-2 pr-3 text-sm font-semibold text-ink-light"
+            >
+              <span className="relative grid h-11 w-11 place-items-center rounded-full bg-white text-ink-dark transition-transform duration-300 group-hover:scale-110">
+                <span aria-hidden="true" className="absolute inset-0 rounded-full bg-white/60 animate-ping" />
+                <Play className="relative h-4 w-4 translate-x-[1px] fill-current" aria-hidden="true" />
+              </span>
+              Ver nuestros trabajos
+            </a>
           </div>
         </div>
 
@@ -256,6 +298,20 @@ export function HeroSection() {
             );
           })}
         </div>
+      </div>
+
+      {/* Rótulo del vídeo actual + barras tipo "stories" */}
+      <div aria-hidden="true" className="hidden md:block absolute z-10 right-8 bottom-28 w-72">
+        <div className="mb-3 flex gap-1.5">
+          {HERO_SLIDES.map((sl) => (
+            <span key={sl.src} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
+              <span className="hero-bar-fill block h-full w-full origin-left scale-x-0 bg-white" />
+            </span>
+          ))}
+        </div>
+        <p className="overflow-hidden text-right text-xs font-semibold uppercase tracking-[0.2em] text-ink-light/80">
+          <span className="hero-caption-text inline-block">{HERO_SLIDES[0].label}</span>
+        </p>
       </div>
 
       <a href="#quienes-somos" aria-label="Bajar" className="hidden md:flex absolute z-10 bottom-8 right-8 h-12 w-12 items-center justify-center rounded-full border border-white/25 text-ink-light backdrop-blur-md hover:bg-white/10 transition-colors">

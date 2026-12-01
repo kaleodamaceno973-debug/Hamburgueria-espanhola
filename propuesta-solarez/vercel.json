@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|src/assets/).*)",
+      "source": "/((?!assets/|src/assets/|videos/|trabajos).*)",
       "destination": "/index.html"
     }
   ],

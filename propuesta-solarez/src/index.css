@@ -155,3 +155,28 @@ main { overflow-x: hidden; overflow-x: clip; }
 }
 @keyframes hero-rays { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 @media (prefers-reduced-motion: reduce) { .hero-rays { animation: none; } }
+
+/* ---------- Puerta de entrada ---------- */
+.gate-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 32%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 26%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 36%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 36% 52%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 48%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 58%, #fff 50%, transparent 51%);
+  animation: gate-twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes gate-twinkle { from { opacity: 0.35; } to { opacity: 0.8; } }
+.gate-ring { animation: gate-ring 3.2s ease-out infinite; }
+.gate-ring-2 { animation-delay: 1.6s; }
+@keyframes gate-ring { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+.gate-glow { animation: gate-breathe 3.2s ease-in-out infinite; }
+@keyframes gate-breathe { 50% { opacity: 0.6; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) {
+  .gate-stars, .gate-ring, .gate-glow { animation: none; }
+}

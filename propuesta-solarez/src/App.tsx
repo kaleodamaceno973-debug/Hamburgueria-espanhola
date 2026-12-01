@@ -3,7 +3,8 @@ import { MotionConfig } from 'motion/react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SolarLoader } from './components/SolarLoader';
+import { EntryGate } from './components/EntryGate';
+import { installGlobalSfx } from './lib/sfx';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesMarquee } from './components/ServicesMarquee';
@@ -30,6 +31,8 @@ export default function App() {
   const [calculatorPrefill, setCalculatorPrefill] =
     useState<CalculatorPrefill | null>(null);
 
+  useEffect(() => installGlobalSfx(), []);
+
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -43,6 +46,8 @@ export default function App() {
     });
 
     lenis.on('scroll', ScrollTrigger.update);
+    window.__lenis = lenis;
+    if (!window.__solarezEntered) lenis.stop();
 
     const rafTick = (time: number) => {
       lenis.raf(time * 1000);
@@ -54,6 +59,7 @@ export default function App() {
     return () => {
       gsap.ticker.remove(rafTick);
       lenis.destroy();
+      window.__lenis = undefined;
     };
   }, []);
 
@@ -68,7 +74,7 @@ export default function App() {
         </a>
 
         <DemoNotice />
-        <SolarLoader />
+        <EntryGate />
         <Navbar />
 
         <main>

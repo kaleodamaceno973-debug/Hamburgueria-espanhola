@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/solarez';
+import { TRABAJOS_URL } from '../data/videos';
+import { SoundToggle } from './SoundToggle';
 
 const NAV_LINKS = [
   { label: 'Inicio', href: '#inicio' },
@@ -66,7 +68,7 @@ export function Navbar() {
 
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-5 xl:gap-6"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -77,9 +79,19 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href={TRABAJOS_URL}
+              target="_blank"
+              rel="noopener"
+              data-sfx="whoosh"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-amber hover:text-lime transition-colors whitespace-nowrap py-1"
+            >
+              Trabajos <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <SoundToggle />
             <a
               href={whatsappUrl}
               target="_blank"
@@ -93,9 +105,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
+              data-sfx="whoosh"
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-              className="md:hidden inline-flex items-center justify-center h-11 w-11 rounded-[22px] border border-line-dark bg-forest/70 text-ink-light hover:border-lime transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+              className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-[22px] border border-line-dark bg-forest/70 text-ink-light hover:border-lime transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -114,7 +127,7 @@ export function Navbar() {
             animate={{ clipPath: 'circle(150% at 92% 4%)', opacity: 1 }}
             exit={{ clipPath: 'circle(0% at 92% 4%)', opacity: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 md:hidden bg-forest flex flex-col justify-between px-6 pt-24 pb-10"
+            className="fixed inset-0 z-40 lg:hidden bg-forest flex flex-col justify-between px-6 pt-24 pb-10"
           >
             <nav aria-label="Menú móvil" className="flex flex-col gap-4">
               {NAV_LINKS.map((link, idx) => (
@@ -133,6 +146,16 @@ export function Navbar() {
             </nav>
 
             <div className="space-y-4">
+              <a
+                href={TRABAJOS_URL}
+                target="_blank"
+                rel="noopener"
+                data-sfx="whoosh"
+                onClick={() => setMobileOpen(false)}
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 border border-amber/50 text-amber font-display font-semibold text-base px-6 py-3.5 rounded-[22px]"
+              >
+                <span>▶ Ver nuestros trabajos en vídeo</span>
+              </a>
               <a
                 href={whatsappUrl}
                 target="_blank"

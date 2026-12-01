@@ -1,3 +1,4 @@
+import { sfx } from '../lib/sfx';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   MapPin,
@@ -55,7 +56,10 @@ export function ContactSection({ prefillData }: ContactSectionProps) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate()) {
+      sfx.play('close');
+      return;
+    }
 
     const lines = [
       `Hola, somos ${name.trim()} y queremos solicitar un Estudio Gratuito con ${COMPANY_INFO.name}.`,
@@ -72,6 +76,7 @@ export function ContactSection({ prefillData }: ContactSectionProps) {
 
     const url = getWhatsAppUrl(lines.join('\n'));
     setSubmittedUrl(url);
+    sfx.play('chime');
 
     const anchor = document.createElement('a');
     anchor.href = url;
