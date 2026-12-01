@@ -1,0 +1,86 @@
+Crea una landing page premium, cinematográfica y 100% responsive (mobile-first) para la empresa de energía solar **SolarEnergy.bio** (Málaga y la Costa del Sol). Es una PROPUESTA DE DISEÑO: añade un aviso pequeño y discreto "Propuesta de diseño · Web no oficial" y la etiqueta `<meta name="robots" content="noindex, nofollow">`. Todo el texto de la web en español de España.
+
+## Stack
+React + Vite + TypeScript + Tailwind CSS. Animaciones con GSAP + ScrollTrigger y scroll suave con Lenis. Imágenes optimizadas (WebP, lazy loading). Todos los botones y enlaces deben funcionar.
+
+## Identidad visual (colores EXACTOS de la marca)
+- Amarillo solar principal (botones, acentos, cifras): **#FDB813**
+- Dorado del logo (degradado de "SOLAR"): **#F5B317 → #FCC02A**
+- Negro de "ENERGY" y títulos: **#131313**
+- Verde confianza (botones de Google y WhatsApp del equipo, etiquetas "Opiniones reales"): **#0B6B45**, hover **#137D4D**, fondo suave **#E4F3EC**
+- Verde éxito ("Objetivo: respuesta en un día laborable"): **#137D4D**
+- Fondo claro: **#FFFFFF** y **#F7F8F9**; secciones oscuras: **#141414**
+- Botón flotante de WhatsApp: verde WhatsApp **#25D366**
+- NO usar morado, azul ni otros colores fuera de esta paleta.
+- Tipografía: Inter (texto) y Sora o Manrope extrabold (títulos). Esquinas redondeadas 16–24 px, sombras suaves.
+
+## Logo
+Texto "SOLAR" en amarillo/dorado degradado (peso fino-medio) + "ENERGY" en negro #131313 (peso medio), todo en mayúsculas, sin espacio visual grande. En el header: logo a la izquierda y menú hamburguesa a la derecha.
+
+## Secciones (en este orden)
+
+1. **Pantalla de entrada (2 s)**: logo SOLAR ENERGY que aparece con un brillo dorado de sol y entra solo, sin botones.
+
+2. **Hero** con vídeo/foto de fondo de una villa de la Costa del Sol con placas solares y el mar al atardecer (overlay oscuro degradado).
+   - H1: "Ingeniería e instalación de placas solares"
+   - Subtítulo: "en Málaga y la Costa del Sol"
+   - Texto en negrita: "Diseño, instalación, legalización y monitorización para viviendas, comunidades y empresas."
+   - "Descubre en 1 minuto si la energía solar encaja en tu proyecto."
+   - **Tarjeta-formulario blanca** encima del hero: select "🏡 ¿Qué tipo de vivienda es?" (Casa / Chalet / Adosado · Comunidad de Vecinos · Nave / Empresa), campos "Código Postal" y "Teléfono móvil", botón amarillo grande **"QUE ME DIGÁIS SI COMPENSA"**. Debajo: "🔒 Sin factura • Sin compromiso • **Para empezar: tipo de vivienda, CP y teléfono de contacto**" y en verde "⚡ Objetivo: respuesta en un día laborable". Al enviar, abrir WhatsApp con los datos rellenados.
+
+3. **Cifras de confianza** (contadores animados al hacer scroll, cifras en #FDB813):
+   - "2025-03854-E-001" – Inscripción PSE en IDAE
+   - "900.000 €" – Límite RC documentado por siniestro y anualidad
+   - "26/03/2027" – Fin de vigencia de la copia de RC aportada
+   - "4 años" – Garantía contractual de instalación
+   - Nota pequeña: "IDAE y BORME son fuentes oficiales. La póliza de RC es documentación aportada por la empresa y la garantía es una condición contractual."
+   - Cinta deslizante con iconos: "Garantía contractual de instalación: 4 años", "Trámites incluidos", etc.
+
+4. **"¿Vale la pena poner placas en mi casa?"**: 3 píldoras amarillas suaves (💰 Si pagas > 80€/mes de luz · 🏠 Si tienes tejado propio · ☀️ Si vives en Málaga) que aparecen una a una. Texto: "Si cumples estas condiciones, merece la pena estudiar tu caso. Revisaremos consumo, tejado y costes antes de estimar el ahorro."
+
+5. **"Antes de instalar nada, hacemos esto:"** 4 pasos con iconos animados y una línea de progreso que se dibuja al hacer scroll:
+   1. 📡 Revisión Satélite – Miramos tu tejado por Google Earth para ver espacio y sombras.
+   2. ⚡ Estimación Producción – Calculamos cuánto generarás con datos reales de tu zona.
+   3. 💶 Cálculo Ahorro – Te decimos cuánto te vas a ahorrar al mes en tu factura.
+   4. 🤝 Honestidad – Si no te compensa o es complicado, te lo decimos claro.
+   Botón con borde amarillo: "Quiero que reviséis mi caso gratis".
+
+6. **Calculadora "Diseña tu instalación en el acto"** (subtítulo naranja-dorado "La hacemos en 1 día"):
+   - A) Potencia contratada (kW), ej. 4.6
+   - B) O tipo de vivienda (si no sabes la potencia)
+   - C) Batería opcional en tarjetas seleccionables: Sin batería 0€ · 5 kWh +30€/mes · 10 kWh +40€/mes · 16 kWh +50€/mes (*Cylex LFP Premium)
+   - Resultado en tarjeta blanca: Energía anual estimada (kWh/año), Nº paneles recomendados, y con candado 🔒 difuminado: Precio instalación est., Valor energía anual, Amortización, Financiación (10 años).
+   - Botón grande con degradado verde agua → amarillo: "🔒 DESBLOQUEAR PRECIO Y OFERTA" (abre el formulario). "*Oferta orientativa válida por 15 días".
+
+7. **Opiniones reales de Google**: tarjeta "Google Maps · 4,8 ★★★★★ · 66 reseñas en Google" con botón verde "Ver todas en Google ↗". Título "Lo que dicen nuestros clientes" con carrusel deslizable (flechas + swipe) de reseñas:
+   - Francisco Andrey periago (hace una semana, 5★): "Extraordinarios en los servicios, siempre atentos a cualquier duda sobre la instalación, recomendable 100%"
+   - Javier Rodríguez Fernández (hace 8 meses, 5★): "Espectacular el tiempo de respuesta en una semana, cerramos presupuesto y la ejecución. Todo perfecto. Muy buenos profesionales muy atentos serios. los recomiendo 100%. Materiales de primera calidad…"
+   - Victor Romo (hace 6 meses, 5★): "Me hicieron una instalación de placas solares y no puedo estar más satisfecho. Ha sido todo de 10, tanto la atención comercial de José Ramón como todas las explicaciones y detalles técnicos con Domingo…"
+   - Jose Miguel (hace 2 meses, 5★): "Me hicieron una instalación fantástica, sigue funcionando perfecto tras años de uso, no es una empresa que se desentienda tras haberlo montado. Están ahí durante todo el proceso, me atendió Fran"
+   Cada tarjeta con enlace "Leer esta reseña en Google". Nota: "Puntuación y reseñas obtenidas directamente de Google Maps."
+
+8. **Nuestros Proyectos Reales** (sección oscura #141414): "Selección de obras y casos publicados en Málaga, la Costa del Sol y Granada." Tarjetas grandes con foto, etiqueta "INSTALACIÓN REAL · ARMILLA, GRANADA", título "Una pérgola solar integrada en la terraza", texto "Estructura blanca, paneles de doble vidrio y un espacio exterior que conserva la luz." y botón amarillo "Ver el proyecto y sus fotografías". Segundo proyecto: carrusel "Detalle Construcción – Calidad en cada detalle • Acabado premium" con botón "Ver Más →". Revelado de cada foto con clip-path al hacer scroll y zoom suave.
+
+9. **Nuestro equipo – "Personas a tu lado"**: "Conoce a las personas que te acompañan en tu proyecto solar. Elige con quién hablar sobre el estudio inicial, tus dudas o los siguientes pasos." Tarjetas con foto redonda, nombre, "Asesor energético" y botón verde WhatsApp:
+   - Rodolfo Mansilla – WhatsApp +34 681 88 96 46
+   - Julien – WhatsApp +34 633 37 47 39
+
+10. **"Pero es que…" (Dudas habituales)** con ❌ y respuesta:
+    - "No tengo factura a mano" → No pasa nada. No hace falta para decirte si encaja o no en una primera valoración.
+    - "No sé cuánto consumo" → Lo estimamos por el tamaño de tu vivienda y personas. Es suficiente para empezar.
+    - "No quiero perder tiempo" → Objetivo: respuesta en un día laborable. Sin compromiso.
+
+11. **Deducciones IRPF para tu instalación solar** (bloque con borde izquierdo amarillo): "En 2026 existen deducciones IRPF por autoconsumo y por mejoras de eficiencia energética, con requisitos y límites diferentes. Revisamos la documentación técnica de tu proyecto para que puedas valorar con tu asesor fiscal la opción aplicable, sin contar con subvenciones no confirmadas."
+
+12. **Solicita tu Estudio Solar Gratuito**: "Nuestro objetivo es responder en un día laborable (lunes a viernes)." Campos: Nombre completo, Teléfono, Correo electrónico, Dirección o Municipio; desplegable opcional "⊕ ¿Quieres una oferta más profesional? Añade más datos aquí (OPCIONAL)"; checkbox "Acepto la política de privacidad"; botón amarillo "Pedir Estudio Ahora". Validación y mensaje de éxito con animación.
+
+13. **Cobertura, diseño y trámites de tu instalación**: acordeón amarillo "Ver detalles de cobertura y trámites".
+
+14. **Footer** negro con el logo, enlaces, aviso legal, política de privacidad y "Configurar cookies".
+
+## Efectos y experiencia
+- Botón flotante de WhatsApp (#25D366) siempre visible abajo a la derecha.
+- Sonidos sutiles y satisfactorios al pulsar botones (Web Audio API, activados tras el primer toque) con botón para silenciar.
+- Animaciones de entrada por sección (fade + slide), contadores animados, carruseles con swipe táctil, parallax suave en el hero.
+- Header fijo que se vuelve blanco con sombra al hacer scroll.
+- Accesible (contraste AA, foco visible), rápido (Lighthouse > 90) y sin scroll horizontal en móvil.
